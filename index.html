@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#e8f8f1" />
-  <title>Get Well Soon, Ellen! 💐</title>
+  <meta name="theme-color" content="#153f3d" />
+  <title>Merry Christmas, Ellen! 🎄</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap');
 
@@ -113,7 +113,7 @@
     }
 
     .rainbow::after {
-      content: "Tap the rainbow for fun pictures!";
+      content: "🎁 Tap for Christmas pictures!";
       position: absolute;
       left: 70px;
       top: 30px;
@@ -453,7 +453,7 @@
     }
 
     .dog::after {
-      content: "Tap me for Portland fun!";
+      content: "🎄 Tap for holiday events!";
       position: absolute;
       left: -26px;
       top: -34px;
@@ -868,30 +868,48 @@ h1 {color:#fff!important;text-shadow:0 6px 0 #ff91b8,0 11px 0 #8d8ce4,0 16px 24p
 @media(prefers-reduced-motion:reduce){.sparkles,.floater,.phrase,.balloon{animation:none!important;}}
 
 .rainbow::after{content:"Tap for happy memories!";}
-</style>
+
+/* Christmas 2026 seasonal makeover */
+:root{--pink:#cf283e;--purple:#176348;--yellow:#f2cb70;--ink:#19372f}
+body{background:radial-gradient(circle at 82% 12%,#fff6cb 0 5%,transparent 5.5%),linear-gradient(140deg,#153f3d 0%,#12614f 55%,#9d253f 100%);color:#fff5df}
+.christmas-snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:#fff;opacity:.7;font-size:clamp(26px,6vw,54px);word-spacing:10vw;line-height:22vh;text-shadow:0 0 15px #fff9;animation:xSnow 10s linear infinite}
+@keyframes xSnow{to{transform:translateY(20vh)}}
+h1{text-shadow:0 6px 0 #c5293b,0 12px 0 #1d7758,0 18px 25px #0006!important}
+.back,.getwell-nav a,.game-link,.holiday-link{background:#c82b3e!important;color:white!important;border-color:#f4d990!important}
+.subtitle,.getwell-note{color:#fff7e8}
+.updated,.filters,.note{background:#fff8e7;color:#214a3c}
+.photo:nth-child(3n+1){--frame:#f4c9c9!important}.photo:nth-child(3n+2){--frame:#b5dec9!important}.photo:nth-child(3n){--frame:#f9e7a5!important}
+.photo{border-color:#f8dc91!important}.photo figcaption,.card{color:#19372f}
+.card{border-color:#244d40;background:var(--card)}
+.meta,.filter-status{color:#476256}
+.holiday-link{display:inline-block;padding:8px 18px;border:3px solid #f4d990;border-radius:999px;text-decoration:none;font-weight:800;margin:8px 3px;box-shadow:0 4px #143b32}
+@media(prefers-reduced-motion:reduce){.christmas-snow{animation:none}}
+
+ .dress{background:linear-gradient(135deg,#c7273c,#f14f53)!important}.dress::after{content:"❄️";position:absolute;top:42px;left:32px;font-size:25px}.hair::after{box-shadow:0 -5px 0 #e7f2e5}.rainbow{filter:hue-rotate(160deg)}.sun{background:#f9f7e8;box-shadow:0 0 35px #fff8}.getwell-note{background:#e9f6e7!important;color:#1d5543!important}.getwell-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px} </style>
 </head>
 <body>
+<div class="christmas-snow" aria-hidden="true">❄️　✦　❄️　✧　❄️　✦　❄️</div>
   <div class="sparkles" aria-hidden="true"></div>
   <div class="background-fun" aria-hidden="true">
     <div class="sun"></div>
     <div class="cloud one"></div>
     <div class="cloud two"></div>
     <div class="cloud three"></div>
-    <a class="rainbow" href="gallery.html" aria-label="Open fun pictures gallery"></a>
+    <a class="rainbow" href="gallery.html" aria-label="Open Christmas pictures"></a>
     <div class="balloon b1"></div>
     <div class="balloon b2"></div>
     <div class="balloon b3"></div>
     <div class="balloon b4"></div>
-    <div class="floater" style="--x:12%;--size:30px;--speed:10s;--delay:-4s">💖</div>
+    <div class="floater" style="--x:12%;--size:30px;--speed:10s;--delay:-4s">🎄</div>
     <div class="floater" style="--x:34%;--size:27px;--speed:13s;--delay:-9s">⭐</div>
-    <div class="floater" style="--x:64%;--size:31px;--speed:12s;--delay:-2s">🌸</div>
-    <div class="floater" style="--x:91%;--size:34px;--speed:15s;--delay:-11s">🦋</div>
-    <div class="phrase" style="--x:5%;--bubble:#ffc9df;--speed:14s;--delay:-2s;--drift:28px">You got this! 💗</div>
-    <div class="phrase" style="--x:68%;--bubble:#ffe898;--speed:17s;--delay:-9s;--drift:-34px">Rest up, Ellen 🌷</div>
-    <div class="phrase" style="--x:13%;--bubble:#bceee7;--speed:19s;--delay:-13s;--drift:46px">Sending hugs 🫶</div>
-    <div class="phrase" style="--x:76%;--bubble:#d7c8ff;--speed:15s;--delay:-5s;--drift:-22px">Feel better soon!</div>
-    <div class="phrase" style="--x:38%;--bubble:#c9e8ff;--speed:18s;--delay:-16s;--drift:31px">Puppy cuddles 🐶</div>
-    <div class="phrase" style="--x:56%;--bubble:#fff0b8;--speed:13s;--delay:-7s;--drift:-38px">You are loved 💕</div>
+    <div class="floater" style="--x:64%;--size:31px;--speed:12s;--delay:-2s">❄️</div>
+    <div class="floater" style="--x:91%;--size:34px;--speed:15s;--delay:-11s">🎁</div>
+    <div class="phrase" style="--x:5%;--bubble:#ffc9df;--speed:14s;--delay:-2s;--drift:28px">Merry Christmas! 🎄</div>
+    <div class="phrase" style="--x:68%;--bubble:#ffe898;--speed:17s;--delay:-9s;--drift:-34px">Ho ho ho! 🎅</div>
+    <div class="phrase" style="--x:13%;--bubble:#bceee7;--speed:19s;--delay:-13s;--drift:46px">Let it snow! ❄️</div>
+    <div class="phrase" style="--x:76%;--bubble:#d7c8ff;--speed:15s;--delay:-5s;--drift:-22px">Jingle bells! 🔔</div>
+    <div class="phrase" style="--x:38%;--bubble:#c9e8ff;--speed:18s;--delay:-16s;--drift:31px">Santa Paws 🐶</div>
+    <div class="phrase" style="--x:56%;--bubble:#fff0b8;--speed:13s;--delay:-7s;--drift:-38px">Warm wishes ❤️</div>
     <div class="shooting-star"></div>
   </div>
 
@@ -902,9 +920,9 @@ h1 {color:#fff!important;text-shadow:0 6px 0 #ff91b8,0 11px 0 #8d8ce4,0 16px 24p
     <div class="basketball"></div>
   </div>
   <main>
-    <nav class="getwell-nav" aria-label="Explore Ellen's pages"><a href="events.html">🌷 Fun plans</a><a href="gallery.html">💗 Happy memories</a></nav>
-    <h1>Get Well<br />Soon, Ellen! 💐</h1>
-    <p class="getwell-note">💖 Sending you sunshine, puppy cuddles, cozy blankets & a million hugs. Feel better soon! 🥰</p>
+    <nav class="getwell-nav" aria-label="Explore Ellen's pages"><a href="events.html">🎁 Holiday events</a><a href="gallery.html">📸 Christmas memories</a><a href="ornament-pop.html">🎄 Ornament Pop game</a></nav>
+    <h1>Merry<br />Christmas, Ellen! 🎄</h1>
+    <p class="getwell-note">🎅 Wishing you cozy days, puppy cuddles, sparkling lights &amp; a magical Christmas! ❤️</p>
     <div class="girl" role="img" aria-label="A cute stick figure girl waving">
       <div class="hair"></div>
       <div class="head">
@@ -918,7 +936,7 @@ h1 {color:#fff!important;text-shadow:0 6px 0 #ff91b8,0 11px 0 #8d8ce4,0 16px 24p
       <div class="arm wave"><span class="hand"></span></div>
       <div class="leg left"><span class="shoe"></span></div>
       <div class="leg right"><span class="shoe"></span></div>
-      <div class="heart">💖</div>
+      <div class="heart">🎄</div>
       <div class="dog" role="link" tabindex="0" aria-label="Open fun Portland events" onclick="window.location.href='events.html'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='events.html'}">
         <div class="dog-tail"></div>
         <div class="dog-body"></div>
@@ -948,7 +966,7 @@ h1 {color:#fff!important;text-shadow:0 6px 0 #ff91b8,0 11px 0 #8d8ce4,0 16px 24p
     <div class="ground" aria-hidden="true"></div>
   </main>
   <script>
-    const colors = ["#ff91b8", "#8d8ce4", "#ffe7a1", "#a5ead6", "#bde7ff"];
+    const colors = ["#c82b3e", "#176348", "#f4d990", "#ffffff", "#e1b859"];
     function confettiBurst() {
       for (let i = 0; i < 18; i++) {
         const piece = document.createElement("i");
