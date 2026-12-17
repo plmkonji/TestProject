@@ -1,7 +1,19 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#0b1b32"><title>Ellen’s Christmas Village</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff4db;background:radial-gradient(ellipse at 50% 38%,#24485a,transparent 65%),#0b1b32;background-attachment:fixed;font:16px/1.5 system-ui;text-align:center}button,a,input{font:inherit;color:inherit;touch-action:manipulation}button,a{cursor:pointer;text-decoration:none;border:none;background:none;padding:10px}button:active,a:active{transform:scale(.96)}header,main,nav{max-width:680px;margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between}header{padding:10px 18px}small,header b{font: bold 11px system-ui;letter-spacing:2px;color:#ffda96;text-transform:uppercase}header button,.pill{background:#ffffff10;border:1px solid #ffffff30;border-radius:32px;font-size:14px;padding:8px 14px}main{padding:12px 18px calc(110px + env(safe-area-inset-bottom))}h1,h2,h3{font:normal 42px/1.06 Georgia;margin:12px 0}h2{font-size:28px}h3{font-size:21px}h1 em{color:#ffda96;font-size:1.35em}p{margin:10px auto 18px;color:#e0e8ea}nav{position:fixed;bottom:0;left:0;right:0;background:#0b1b32f7;border-top:1px solid #ffffff26;z-index:3;padding:4px 4px env(safe-area-inset-bottom);border-radius:24px 24px 0 0}nav a{flex:1;font-size:12px;color:#bdd2db}nav svg{display:block;margin:auto auto 3px}nav [aria-current]{color:#ffcf80}#sky{pointer-events:none;position:fixed;inset:0;overflow:hidden}i{position:absolute;background:white;border-radius:100%;animation:snow linear infinite}@keyframes snow{from{transform:translate(0,-5vh)}to{transform:translate(45px,105vh)}}@keyframes glow{to{opacity:.42}}.twinkle{animation:glow 2s infinite alternate}.scene{display:block;width:calc(100% + 36px);margin:-22px -18px -12px;pointer-events:none}.cta{display:inline-block;background:#a52c40;border:1px solid #ffab85;box-shadow:0 6px 24px #08152970,inset 0 0 0 3px #942339;border-radius:40px;padding:13px 24px;font-weight:650;color:#fff6e3}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.card{background:#153348;border:1px solid #e8c78d47;border-radius:20px;padding:16px;overflow:hidden}.photo{background:#fff5db;color:#542d25;border-radius:5px;padding:7px;font:17px Georgia}.photo img,.board img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:8px}.photo:nth-child(odd){rotate:-2deg}.photo:nth-child(even){rotate:2deg}.panel{margin:15px 0;padding:24px 16px}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px auto;max-width:430px}.board button{border-radius:10px;background:radial-gradient(#bc4551,#791c32);border:1px solid #eabe85;padding:0;aspect-ratio:1;overflow:hidden;font-size:28px}.board img{margin:0}.board :disabled{opacity:.55}dialog{border:1px solid #f4c782;background:#fff5df;color:#512635;border-radius:19px;padding:18px;width:min(92%,470px)}dialog::backdrop{background:#020918cf}dialog p{color:inherit}dialog img{max-width:100%;max-height:54dvh;border-radius:8px}.letter{font:21px/1.5 Georgia;text-align:left;padding:0 10px}input{background:#0b2135;border:1px solid #ffffff44;border-radius:14px;padding:12px;width:100%}.saved{color:#ffbd9d}.wide{grid-column:1/-1}.hero{font-size:clamp(35px,9vw,58px)}@media(prefers-reduced-motion:reduce){*{animation:none!important}#sky{display:none}}
-dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-events:all;cursor:pointer}</style>
+dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-events:all;cursor:pointer}.pal *{pointer-events:none}.pal>rect{pointer-events:all}.pal:focus-visible rect:last-of-type{stroke:white;stroke-width:5}
+.breathe{animation:bob 2.5s ease-in-out infinite alternate}
+.wave{animation:wave 5s ease-in-out infinite}.wag{animation:wag .38s ease-in-out infinite alternate}
+.tilt{transform-origin:0 -48px;animation:tilt 4s ease-in-out infinite}
+.pal:nth-child(even) .wave,.pal:nth-child(even) .tilt{animation-delay:-2s}
+.love{opacity:0}.happy .love{opacity:1;animation:love 1.8s both}.happy .jump{animation:jump .45s ease-out 2}
+@keyframes bob{to{transform:translateY(-4px)}}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%,86%{transform:rotate(-106deg)}78%,94%{transform:rotate(-76deg)}}
+@keyframes wag{to{transform:rotate(36deg)}}
+@keyframes tilt{0%,55%,100%{transform:rotate(0)}70%,85%{transform:rotate(12deg)}}
+@keyframes love{0%{opacity:0}25%,65%{opacity:1}100%{opacity:0;transform:translateY(-55px)}}
+@keyframes jump{50%{transform:translateY(-19px)}}
+</style>
 <div id=sky></div><header><b>✦ &nbsp; Ellen’s Village</b><button id=music>♫ Play music</button></header><main id=page></main><nav></nav><dialog id=modal><div style="text-align:right"><button onclick="modal.close()" aria-label="Close">Close ×</button></div><div id=inside></div></dialog>
 <script>
 const photos=[["images/gallery/01-IMG_7712.jpg","Nick and Ellen taking a playful nighttime selfie in Las Vegas","Vegas energy ✨"],["images/gallery/02-IMG_5483.jpg","Nick and Ellen laughing together in a flower garden","Garden party laughs"],["images/gallery/03-IMG_5362.jpg","Nick and Ellen smiling together outdoors","Blue skies &amp; big smiles"],["images/gallery/04-IMG_6395.jpg","Nick and Ellen standing together on dramatic ocean cliffs in Hawaii","Hawaii adventures"],["images/gallery/05-IMG_6305.jpg","Nick and Ellen smiling inside an open-top Jeep","Jeep exploring"],["images/gallery/06-IMG_9248.jpg","Nick and Ellen reflected together in a glowing honeycomb mirror","Sweet as honey"],["images/gallery/07-FullSizeRender.jpg","Nick and Ellen taking a selfie at a Colorado Rockies baseball game","Ballpark silliness"],["images/gallery/08-FullSizeRender.jpg","Nick and Ellen skiing together at Mt. Hood","Mt. Hood snow day"],["images/gallery/09-IMG_4436.jpg","Nick and Ellen sitting on a bench made of skis in a winter scene","Winter wonderland"]]
@@ -16,7 +28,59 @@ return `<g transform="translate(${x} ${y}) scale(${s})">
 <circle cy="-64" r="10" fill="#ffdd73"/><path d="M-11 0v-29a11 11 0 0 1 22 0V0" fill="#412937"/><circle cy="-24" r="7" stroke="#32926f" stroke-width="4"/>
 ${[-29,29].map(a=>`<rect x="${a-10}" y="-37" width="20" height="25" rx="2" fill="#ffe28b"/><path d="M${a} -37v25m-10 -13h20" stroke="#934528" stroke-width="2"/><circle cx="${a}" cy="-25" r="40" fill="url(#light)"/>`).join('')}
 ${repeat(13,i=>`<circle cx="${i*8-48}" cy="${-91+Math.abs(i-6)*8}" r="2.5" fill="#ffeb99"/>`)}</g>`}
-const scene=`<svg class="scene" viewBox="0 0 600 340" aria-label="A snowy Christmas village under Mount Hood" role="group">
+function reactToTap(el){
+ el.classList.remove('happy')
+ el.getBoundingClientRect()
+ el.classList.add('happy')
+ clearTimeout(el.reset)
+ el.reset=setTimeout(()=>el.classList.remove('happy'),1800)
+}
+function villager(name,x,art,high){
+ return `<g transform="translate(${x} 342)" class="pal" role="button" aria-label="Say hello to ${name}" tabindex="0" onclick="reactToTap(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();reactToTap(this)}">
+ <rect x="-51" y="-${high}" width="102" height="${high+44}" fill="transparent"/>
+ <ellipse rx="46" ry="8" fill="#416580" opacity=".35"/>
+ <g class="jump"><g class="breathe" style="animation-delay:-${x%7/3}s">${art}</g></g>
+ <g transform="translate(0 -${high})"><text class="love" text-anchor="middle" font-size="45" fill="#ff4961" stroke="#fff5d8" stroke-width="2">♥</text></g>
+ <rect x="-46" y="11" width="92" height="34" rx="17" fill="#112b40" stroke="#eeca8e" stroke-width="1.6"/>
+ <text text-anchor="middle" y="35" font-size="22" font-weight="600" fill="#fff5db">${name}</text></g>`
+}
+function eyes(y,d){
+ return [-d,d].map(x=>`<g transform="translate(${x} ${y})"><circle r="4.7" fill="#251b23"/><circle cx="-1" cy="-2" r="1.6" fill="white"/></g>`).join('')
+}
+function person(ellen){
+ const coat=ellen?'#bd2e49':'#12635b',scarf=ellen?'#fff4d9':'#f4b843',hair=ellen?'#e5ac53':'#533328'
+ return `<g transform="scale(${ellen?-.94:1} ${ellen ? .94 : 1})" stroke-linecap="round">
+ ${ellen?'<path fill="#c88c39" d="M-36 -99Q-50 -41 -37 -36H36Q46 -54 36 -99Z"/>':''}
+ ${[-1,1].map(s=>`<g transform="scale(${s} 1)"><path d="M12 -28V-8" stroke="#253149" stroke-width="17"/><path d="M11 -5H21" stroke="#54312c" stroke-width="13"/>
+ <g transform="translate(21 -58)"><g class="${s>0?'wave':''}"><path d="M0 0L17 19" stroke="${coat}" stroke-width="18"/><circle cx="19" cy="22" r="10" fill="${scarf}"/></g></g></g>`).join('')}
+ <path fill="${coat}" d="M-20 -73Q-28 -68 -30 -23Q0 -17 30 -23L20 -73Z"/>
+ <path d="M-27 -27H27" stroke="#fff6df" stroke-width="6"/>
+ <circle cy="-40" r="3" fill="gold"/><path d="M16 -62L23 -37M-23 -60H23" stroke="${scarf}" stroke-width="13"/>
+ <ellipse cy="-96" rx="39" ry="38" fill="${hair}"/>
+ <ellipse cy="-94" rx="34" ry="31" fill="#ffc799"/>
+ ${ellen?'<path fill="#ffcf78" d="M-36 -82Q-50 -132 0 -132Q45 -135 38 -75L41 -45Q22 -58 27 -96Q10 -99 5 -117Q-8 -98 -28 -98L-34 -54Z"/>':'<path fill="#633b2d" d="M-34 -91Q-25 -72 0 -80Q26 -72 34 -91Q33 -61 0 -61Q-33 -62 -34 -91M-34 -97L-34 -121L30 -126Q14 -109 -20 -110Z"/>'}
+ ${eyes(-93,14)}
+ <path d="M-8 -80Q0 -71 8 -80" stroke="${ellen?'#a33b42':'#fff'}" stroke-width="3.6" fill="none"/>
+ <path d="M-39 -116Q-37 -154 0 -154Q37 -154 39 -116" fill="${coat}"/>
+ <circle cy="-155" r="12" fill="#fff5dc"/><path d="M-36 -117H36" stroke="${scarf}" stroke-width="15"/>
+ <path d="M-16 -139L-10 -133L-4 -139L2 -133L8 -139L14 -133L20 -139" stroke="white" stroke-width="3" fill="none"/></g>`
+}
+function pup(gold){
+ const fur=gold?'#e9a542':'#302b30',ear=gold?'#b76325':'#181820',tan=gold?'#ffda8b':'#c4834d'
+ return `<g transform="scale(${gold?-1:1} 1)">
+ <g transform="translate(-21 -19)"><path class="wag" d="M0 0Q-36 0 -39 -32Q-24 -17 0 -20" fill="${fur}"/></g>
+ <ellipse cy="-27" rx="36" ry="29" fill="${fur}"/>
+ <path d="M-17 -39L0 -7L17 -39" fill="${tan}"/>
+ ${[-1,1].map(s=>`<g transform="scale(${s} 1)"><ellipse cx="29" cy="-6" rx="11" ry="7" fill="${ear}"/><ellipse cx="14" cy="-7" rx="11" ry="10" fill="${tan}"/></g>`).join('')}
+ <path d="M-29 -47L4 -20L29 -47" fill="${gold?'#bb2440':'#128479'}"/><circle cy="-28" r="4" fill="#ffdf72"/>
+ <g class="tilt"><ellipse cy="-71" rx="38" ry="33" fill="${fur}"/>
+ ${[-1,1].map(s=>`<g transform="scale(${s} 1)"><path d="M24 -99Q53 -96 46 -58Q30 -43 24 -99" fill="${ear}"/><ellipse cx="15" cy="-83" rx="6" ry="3" fill="${tan}"/></g>`).join('')}
+ ${eyes(-72,15)}
+ <ellipse cy="-47" rx="8" ry="12" fill="#ff8393"/>
+ <ellipse cy="-56" rx="20" ry="12" fill="${tan}"/><ellipse cy="-61" rx="10" ry="7" fill="#201c21"/><ellipse cx="-3" cy="-64" rx="3" ry="1.5" fill="white"/></g></g>`
+}
+const family='<ellipse cx="300" cy="323" rx="282" ry="48" fill="url(#ice)"/>'+villager('Tucker',106,pup(false),110)+villager('Ellen',243,person(true),164)+villager('Nick',357,person(false),176)+villager('Blaze',494,pup(true),110)
+const scene=`<svg class="scene" viewBox="0 0 600 408" aria-label="A snowy Christmas village under Mount Hood" role="group">
 <defs><radialGradient id="light"><stop stop-color="#ffd571" stop-opacity=".66"/><stop offset="1" stop-color="#ffd571" stop-opacity="0"/></radialGradient>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#86acc6"/></linearGradient>
 <g id="fir"><path d="M0 -110L-21 -65H-13L-33 -36H-22L-44 0H44L22 -36H33L13 -65H21Z" fill="#0b3941"/><path d="M0 -110L-21 -65L-3 -75L15 -68L4 -88L21 -65ZM-13 -65L-33 -36L-6 -48L18 -42L0 -57L-16 -50ZM-22 -36L-44 0L-9 -15L35 -3L0 -26L-23 -17Z" fill="#d5e9ef"/></g></defs>
@@ -31,7 +95,7 @@ ${house(115,232,.85,'#be5545')}${house(470,226,.96,'#956146')}${house(210,248,.6
 <path fill="#fff4dc" d="M330 248Q420 257 325 281Q265 293 350 322L235 322Q188 289 314 271Q395 260 330 248"/>
 ${forest(320,259,1.55)}${forest(19,269,1.38)}${forest(580,268,1.43)}${forest(523,292,.82)}${forest(78,290,.72)}
 ${repeat(42,i=>{let w=13+i*1.1,x=320+Math.sin(i*2.4)*w,y=128+2.94*i;return `<g class="twinkle" style="animation-delay:-${i*.14}s"><circle cx="${x}" cy="${y}" r="12" fill="url(#light)"/><circle cx="${x}" cy="${y}" r="3.6" fill="${i%3?'#ffe184':'#fe5454'}"/></g>`})}
-<circle cx="320" cy="90" r="48" fill="url(#light)"/><path fill="#ffdb69" d="M320 68L326 83L343 84L330 95L334 111L320 102L306 111L310 95L297 84L314 83Z"/><rect role="button" aria-label="Open the star’s secret" tabindex="0" onclick="secret()" onkeydown="if(event.key==='Enter')secret()" x="275" y="50" width="90" height="100" fill="transparent"/></svg>`
+<circle cx="320" cy="90" r="48" fill="url(#light)"/><path fill="#ffdb69" d="M320 68L326 83L343 84L330 95L334 111L320 102L306 111L310 95L297 84L314 83Z"/><rect role="button" aria-label="Open the star’s secret" tabindex="0" onclick="secret()" onkeydown="if(event.key==='Enter')secret()" x="275" y="50" width="90" height="100" fill="transparent"/>${family}</svg>`
 function secret(){show(`<h2>✦ You found my star!</h2><p>This little ticket is good for one Christmas lights walk, hand in hand, with a hot chocolate stop. ♥</p><button class="cta" onclick="view(8)">One more snowy memory →</button>`)}
 const routes=['Home','Photos','Dates','Games']
 document.querySelector('nav').innerHTML=routes.map((r,i)=>`<a href="#${r}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${['M2 11L12 2L22 11V22H15V15H9V22H2Z','M2 3H22V21H2ZM2 17L9 10L15 16L18 13L22 17M16 8h2','M2 5H22V22H2ZM7 2V8M17 2V8M2 10H22M8 15L12 19L16 15','M7 6H17Q21 6 23 18Q23 22 17 16H7Q1 22 1 18Q3 6 7 6ZM7 9V14M4.5 11.5H9.5M15 12h2M18 10h2'][i]}"/></svg>${r}</a>`).join('')
@@ -75,7 +139,6 @@ music.onclick=async()=>{
  }
 }
 function show(s){inside.innerHTML=s;if(!modal.open)modal.showModal()}
-function letter(){show(`<small style="color:#973343">Christmas • 2026</small><div class="letter"><p>Dear Ellen,</p><p>I was looking through our pictures and got stuck on the one of us laughing in the garden. I wish photos came with sound.</p><p>I’d do Hawaii and Vegas all over again with you. But tonight I’d be just as happy walking around the neighborhood, holding your hand and arguing over which house has the best lights.</p><p>Pick a date in here for us. I’m already looking forward to it.</p><p>Merry Christmas, beautiful.<br>Love, Nick ♥</p></div><button class="cta" onclick="view(1)">That garden photo →</button>`)}
 let slide,idx=0
 modal.onclose=()=>clearInterval(slide)
 function view(i){idx=(i+9)%9;let [src,alt,title]=photos[idx];show(`<img src="${src}" alt="${alt}"><h3>${title}</h3><div class=row><button onclick="view(idx-1)">← Prev</button><button onclick="play()">${slide?'Pause':'Play'} · ${idx+1}/9</button><button onclick="view(idx+1)">Next →</button></div>`)}
@@ -102,7 +165,7 @@ function draw(){let a=picks();if(a.length>1)a=a.filter(i=>i!==last);last=a[Math.
 function dates(){page.innerHTML=`<small>Portland • Just us</small><h1>Date night</h1><a class="cta" href="events.html">Explore Portland holiday events ↗</a><p>Check official listings for dates and closures.</p><h2>Our date jar</h2><div>${['All','Cozy','Outside','Saved'].map(x=>`<button class="${filter===x?'pill saved':''}" onclick="filter='${x}';dates()">${x}</button>`).join('')}</div>${picks().length?' <button onclick="draw()">✦ Surprise me</button>':'<p>Tap ♡ on a date to save it here.</p>'}${picks().map(dateCard).join('')}<small>Saved on this device</small>`}
 function home(){
 let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date.UTC(year,d.getMonth(),d.getDate()))/86400000)
-page.innerHTML=`<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<button class="cta" onclick="letter()">♡ &nbsp; Open your letter</button><p>With love, from Nick</p>
+page.innerHTML=`<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<p style="margin-top:20px;color:#ffda96">Tap us to say hello ♡</p>
 <div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
 <a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Memory Match</h2>Find the pairs in our pictures →</a></div>`}
 function gallery(){page.innerHTML=`<small>Nick & Ellen • 09 photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div><a href="gallery.html">Original scrapbook ↗</a>`}
