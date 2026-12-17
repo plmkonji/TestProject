@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff4db;background:radial-gradient(ellipse at 50% 38%,#24485a,transparent 65%),#0b1b32;background-attachment:fixed;font:16px/1.5 system-ui;text-align:center}button,a,input{font:inherit;color:inherit;touch-action:manipulation}button,a{cursor:pointer;text-decoration:none;border:none;background:none;padding:10px}button:active,a:active{transform:scale(.96)}header,main,nav{max-width:680px;margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between}header{padding:10px 18px}small,header b{font: bold 11px system-ui;letter-spacing:2px;color:#ffda96;text-transform:uppercase}header button,.pill{background:#ffffff10;border:1px solid #ffffff30;border-radius:32px;font-size:14px;padding:8px 14px}main{padding:12px 18px calc(110px + env(safe-area-inset-bottom))}h1,h2,h3{font:normal 42px/1.06 Georgia;margin:12px 0}h2{font-size:28px}h3{font-size:21px}h1 em{color:#ffda96;font-size:1.35em}p{margin:10px auto 18px;color:#e0e8ea}nav{position:fixed;bottom:0;left:0;right:0;background:#0b1b32f7;border-top:1px solid #ffffff26;z-index:3;padding:4px 4px env(safe-area-inset-bottom);border-radius:24px 24px 0 0}nav a{flex:1;font-size:12px;color:#bdd2db}nav svg{display:block;margin:auto auto 3px}nav [aria-current]{color:#ffcf80}#sky{pointer-events:none;position:fixed;inset:0;overflow:hidden}i{position:absolute;background:white;border-radius:100%;animation:snow linear infinite}@keyframes snow{from{transform:translate(0,-5vh)}to{transform:translate(45px,105vh)}}@keyframes glow{to{opacity:.42}}.twinkle{animation:glow 2s infinite alternate}.scene{display:block;width:calc(100% + 36px);margin:-22px -18px -12px;pointer-events:none}.cta{display:inline-block;background:#a52c40;border:1px solid #ffab85;box-shadow:0 6px 24px #08152970,inset 0 0 0 3px #942339;border-radius:40px;padding:13px 24px;font-weight:650;color:#fff6e3}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.card{background:#153348;border:1px solid #e8c78d47;border-radius:20px;padding:16px;overflow:hidden}.photo{background:#fff5db;color:#542d25;border-radius:5px;padding:7px;font:17px Georgia}.photo img,.board img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:8px}.photo:nth-child(odd){rotate:-2deg}.photo:nth-child(even){rotate:2deg}.panel{margin:15px 0;padding:24px 16px}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px auto;max-width:430px}.board button{border-radius:10px;background:radial-gradient(#bc4551,#791c32);border:1px solid #eabe85;padding:0;aspect-ratio:1;overflow:hidden;font-size:28px}.board img{margin:0}.board :disabled{opacity:.55}dialog{border:1px solid #f4c782;background:#fff5df;color:#512635;border-radius:19px;padding:18px;width:min(92%,470px)}dialog::backdrop{background:#020918cf}dialog p{color:inherit}dialog img{max-width:100%;max-height:54dvh;border-radius:8px}.letter{font:21px/1.5 Georgia;text-align:left;padding:0 10px}input{background:#0b2135;border:1px solid #ffffff44;border-radius:14px;padding:12px;width:100%}.saved{color:#ffbd9d}.wide{grid-column:1/-1}.hero{font-size:clamp(35px,9vw,58px)}@media(prefers-reduced-motion:reduce){*{animation:none!important}#sky{display:none}}
 dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-events:all;cursor:pointer}</style>
-<div id=sky></div><header><b>✦ &nbsp; Ellen’s Village</b><button id=music>♫ Sound off</button></header><main id=page></main><nav></nav><dialog id=modal><div style="text-align:right"><button onclick="modal.close()" aria-label="Close">Close ×</button></div><div id=inside></div></dialog>
+<div id=sky></div><header><b>✦ &nbsp; Ellen’s Village</b><button id=music>♫ Play music</button></header><main id=page></main><nav></nav><dialog id=modal><div style="text-align:right"><button onclick="modal.close()" aria-label="Close">Close ×</button></div><div id=inside></div></dialog>
 <script>
 const photos=[["images/gallery/01-IMG_7712.jpg","Nick and Ellen taking a playful nighttime selfie in Las Vegas","Vegas energy ✨"],["images/gallery/02-IMG_5483.jpg","Nick and Ellen laughing together in a flower garden","Garden party laughs"],["images/gallery/03-IMG_5362.jpg","Nick and Ellen smiling together outdoors","Blue skies &amp; big smiles"],["images/gallery/04-IMG_6395.jpg","Nick and Ellen standing together on dramatic ocean cliffs in Hawaii","Hawaii adventures"],["images/gallery/05-IMG_6305.jpg","Nick and Ellen smiling inside an open-top Jeep","Jeep exploring"],["images/gallery/06-IMG_9248.jpg","Nick and Ellen reflected together in a glowing honeycomb mirror","Sweet as honey"],["images/gallery/07-FullSizeRender.jpg","Nick and Ellen taking a selfie at a Colorado Rockies baseball game","Ballpark silliness"],["images/gallery/08-FullSizeRender.jpg","Nick and Ellen skiing together at Mt. Hood","Mt. Hood snow day"],["images/gallery/09-IMG_4436.jpg","Nick and Ellen sitting on a bench made of skis in a winter scene","Winter wonderland"]]
 const $=id=>document.getElementById(id),page=$('page'),modal=$('modal'),inside=$('inside')
@@ -35,12 +35,44 @@ ${repeat(42,i=>{let w=13+i*1.1,x=320+Math.sin(i*2.4)*w,y=128+2.94*i;return `<g c
 function secret(){show(`<h2>✦ You found my star!</h2><p>This little ticket is good for one Christmas lights walk, hand in hand, with a hot chocolate stop. ♥</p><button class="cta" onclick="view(8)">One more snowy memory →</button>`)}
 const routes=['Home','Photos','Dates','Games']
 document.querySelector('nav').innerHTML=routes.map((r,i)=>`<a href="#${r}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${['M2 11L12 2L22 11V22H15V15H9V22H2Z','M2 3H22V21H2ZM2 17L9 10L15 16L18 13L22 17M16 8h2','M2 5H22V22H2ZM7 2V8M17 2V8M2 10H22M8 15L12 19L16 15','M7 6H17Q21 6 23 18Q23 22 17 16H7Q1 22 1 18Q3 6 7 6ZM7 9V14M4.5 11.5H9.5M15 12h2M18 10h2'][i]}"/></svg>${r}</a>`).join('')
-let ctx,timer
-$('music').onclick=()=>{
- if(timer){clearInterval(timer);timer=null;ctx.close();$('music').textContent='♫ Sound off';return}
- ctx=new AudioContext();ctx.resume();let n=0
- const ring=()=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=440*2**([3,10,7,5,3,7,10,15,12,10,7,5,2,5,10,7][n++%16]/12);g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g).connect(ctx.destination);o.start();o.stop(t+2)}
- ring();timer=setInterval(ring,560);$('music').textContent='♫ Sound on'
+// Render the chimes once so mobile browsers can play them as ordinary media.
+function chimes(){
+ const rate=22050,beat=12348,notes=[3,10,7,5,3,7,10,15,12,10,7,5,2,5,10,7]
+ const size=beat*notes.length,buffer=new ArrayBuffer(44+size*2),v=new DataView(buffer)
+ function tag(offset,s){for(let i=0;i<s.length;i++)v.setUint8(offset+i,s.charCodeAt(i))}
+ tag(0,'RIFF');tag(8,'WAVEfmt ');tag(36,'data')
+ for(const [i,x] of [[4,36+size*2],[16,16],[24,rate],[28,rate*2],[40,size*2]])v.setUint32(i,x,true)
+ for(const [i,x] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(i,x,true)
+ const samples=new Float32Array(size)
+ notes.forEach((note,n)=>{
+  const freq=440*2**(note/12)
+  for(let i=0;i<rate*2;i++){
+   const t=i/rate,a=2*Math.PI*freq*t
+   samples[(n*beat+i)%size]+=Math.min(1,t*100)*Math.exp(-3.6*t)*(.32*Math.sin(a)+.055*Math.sin(2*a)+.06*Math.sin(a/2))
+  }
+ })
+ samples.forEach((x,i)=>v.setInt16(44+i*2,Math.round(x*32767),true))
+ return URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}))
+}
+const tune=new Audio(),music=$('music')
+tune.loop=true
+function soundLabel(on,label){
+ music.textContent='♫ '+label
+ music.setAttribute('aria-pressed',String(on))
+}
+soundLabel(false,'Play music')
+tune.onplaying=()=>soundLabel(true,'Pause music')
+tune.onpause=()=>soundLabel(false,'Play music')
+music.onclick=async()=>{
+ if(!tune.paused){tune.pause();soundLabel(false,'Play music');return}
+ try{
+  if(!tune.src||tune.error)tune.src=chimes()
+  await tune.play()
+ }catch(e){
+  if(e.name==='AbortError')return
+  soundLabel(false,'Try music')
+  show('<h2>Music couldn’t start</h2><p>Try opening the village in Safari and tapping Play music again.</p>')
+ }
 }
 function show(s){inside.innerHTML=s;if(!modal.open)modal.showModal()}
 function letter(){show(`<small style="color:#973343">Christmas • 2026</small><div class="letter"><p>Dear Ellen,</p><p>I was looking through our pictures and got stuck on the one of us laughing in the garden. I wish photos came with sound.</p><p>I’d do Hawaii and Vegas all over again with you. But tonight I’d be just as happy walking around the neighborhood, holding your hand and arguing over which house has the best lights.</p><p>Pick a date in here for us. I’m already looking forward to it.</p><p>Merry Christmas, beautiful.<br>Love, Nick ♥</p></div><button class="cta" onclick="view(1)">That garden photo →</button>`)}
