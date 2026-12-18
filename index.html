@@ -457,6 +457,38 @@ function skiParty(){
  <g transform="skewX(${i%2?-10:9})">${art.replace('class="wave"','')}</g></g></g></g>`
  }).join('')+'</svg>'
 }
+// Model the summit ridge and glacial valleys once in east/north coordinates.
+function buildHood(){
+ const {sin,cos,exp,PI}=Math
+ const rows=[]
+ for(let j=0;j<=38;j++){
+  const r=(j/38)**1.35, row=[]
+  for(let i=0;i<144;i++){
+   const a=i*PI/72,x=r*sin(a),y=r*cos(a)
+   const hill=(u,v,w,t)=>exp(-(((x-u)/w)**2+((y-v)/t)**2))
+   const rib=(az,width)=>exp((cos(a-az*PI/180)-1)/width)
+   const crown=hill(0,.031,.186,.075)
+   const bowl=hill(.005,-.153,.103,.093)
+   const rock=hill(-.025,-.244,.05,.05)
+   const west=hill(-.148,-.085,.057,.105)
+   const east=hill(.178,-.044,.067,.094)
+   const ribs=32*rib(226,.009)+29*rib(128,.008)+41*rib(352,.006)
+     +28*rib(75,.007)+24*rib(287,.012)-24*rib(48,.027)-20*rib(319,.016)
+   const flutes=sin(18*a+4*r)+.52*sin(32*a-6*r)+.25*cos(61*a+9*r)
+   const texture=sin(164*x+35*y)*cos(94*y)+.48*cos(261*x-187*y)
+   const h=300*(1-r)**1.61+41*hill(0,0,.19,.12)*Math.min(1,r*9)+25*crown+16*hill(.035,.032,.035,.045)
+    +34*west+42*east-43*bowl+60*rock
+    +Math.min(1,r*6)*(1-r)*(ribs+flutes*(14-9*r)*(1-rib(179,.065)))
+    +(1-r)**2*(5*texture+5*sin(86*x+27*y)*crown)
+   const stone=rock>.22||((west+east>.36||bowl>.47||ribs>22)&&r<.44&&texture>-.51)
+   row.push([x*580,y*580+16,h,stone])
+  }
+  row.push(row[0])
+  rows.push(row)
+ }
+ return rows
+}
+const hoodMesh=buildHood()
 function hood(c,degrees){
  const {sin,cos,PI}=Math, rad=PI/180
  c.clearRect(0,0,900,900)
@@ -465,39 +497,23 @@ function hood(c,degrees){
    for(const [x,y] of points)c.lineTo(x,y)
    c.closePath();c.fillStyle=c.strokeStyle=color;c.fill();c.stroke()
  }
- // Project radial ridges into the rotating view. Draw far facets first.
- const rings=[]
- for(let j=0;j<=30;j++){
-   const r=j/30,row=[]
-   for(let i=0;i<=144;i++){
-     const a=i*PI/72,b=a-degrees*rad
-     const ridge=sin(7*a+r*3)+.6*cos(13*a-r*2)+.3*sin(31*a+j*.4)
-     const d=506*r*(1+.068*ridge)
-     // South crater, Crater Rock, east buttress and the north cleaver.
-     const bump=(bearing,radius,width,depth)=>Math.exp((cos(a-bearing*rad)-1)/width-((r-radius)**2)/depth)
-     const crater=55*bump(178,.25,.09,.016)
-     const rock=65*bump(182,.32,.008,.002)
-     const spurs=48*bump(90,.29,.023,.024)+39*bump(351,.36,.014,.045)
-     const flutes=sin(39*a+r*6)*5+cos(57*a-r*11)*4+sin(19*a+j*1.7)*3
-     const h=j===0?302:302*(1-r)**1.58+sin(PI*r)*29*ridge+
-       32*Math.exp(-((r-.14)**2)/.008)*cos(3*a)+
-       Math.min(1,r*10)*(flutes+spurs+rock-crater+14*sin(5*a)*Math.exp(-5*r))
-     const z=d*cos(b)+36*(1-r)*cos(degrees*rad)
-     row.push([450+d*sin(b)-36*(1-r)*sin(degrees*rad),466-h+.17*z,z,rock>26||((h>173&&h<250)&&ridge>.65&&flutes>-4)])
-   }
-   rings.push(row)
- }
+ const cs=cos(degrees*rad),sn=sin(degrees*rad)
+ const rings=hoodMesh.map(row=>row.map(([x,y,h,rock])=>{
+   const z=x*sn+y*cs
+   return [450+y*sn-x*cs,466-h+.14*z,z,rock]
+ }))
  const faces=[]
  function face(a,b,d){
    const slope=(b[1]-a[1])*(d[2]-a[2])-(d[1]-a[1])*(b[2]-a[2])
    const area=(b[0]-a[0])*(d[2]-a[2])-(d[0]-a[0])*(b[2]-a[2])
-   const light=slope/(Math.abs(area)+1)
-   const tint=a[3]&&light>.08?(light>.7?'#303752':'#705e72'):light>1.25?'#384b71':light>.65?'#5473a0':light>.25?'#85a6ce':light>0?'#bed5ed':light>-.55?'#edf6ff':'#ffe2cc'
+   const rise=(b[0]-a[0])*(d[1]-a[1])-(d[0]-a[0])*(b[1]-a[1])
+   const light=(slope+.31*rise)/(area||1)-.17
+   const tint=a[3]&&light>-1.25?(light>.7?'#303752':'#655c72'):light>1.25?'#384b71':light>.65?'#5473a0':light>.25?'#85a6ce':light>0?'#bed5ed':light>-.55?'#edf6ff':'#ffe2cc'
    faces.push([(a[2]+b[2]+d[2])/3,tint,a,b,d])
  }
  for(let j=1;j<rings.length;j++)for(let i=0;i<144;i++){
    const a=rings[j-1],b=rings[j]
-   face(a[i],a[i+1],b[i]);face(b[i],a[i+1],b[i+1])
+   if(j>1)face(a[i],a[i+1],b[i]);face(b[i],a[i+1],b[i+1])
  }
  faces.sort((a,b)=>a[0]-b[0]).forEach(([,color,...p])=>poly(color,...p))
  const snow=c.createLinearGradient(0,440,0,900)
@@ -506,14 +522,14 @@ function hood(c,degrees){
  for(let i=0;i<120;i++){
    const a=i*PI/60-degrees*rad
    if(cos(a)<0)continue
-   const x=450+495*sin(a),y=454+62*cos(a)+17*sin(i*37),h=30+23*cos(i*13)
+   const x=450-495*sin(a),y=454+62*cos(a)+17*sin(i*37),h=30+23*cos(i*13)
    poly('#1c4b60',[x-h*.32,y],[x,y-h],[x+h*.32,y])
    poly('#daeeff',[x-h*.24,y-h*.38],[x,y-h],[x+h*.18,y-h*.48],[x,y-h*.6])
  }
  for(const [name,bearing] of [['Timberline Lodge',184],['Meadows Lodge',136]]){
    const a=(bearing-degrees)*rad
    if(cos(a)<.22)continue
-   c.save();c.translate(450+430*sin(a),455+75*cos(a))
+   c.save();c.translate(450-430*sin(a),455+75*cos(a))
    const timber=bearing===184
    c.fillStyle=timber?'#754636':'#244359';c.fillRect(-117,-66,234,66)
    poly('#fff7e7',[-128,-64],[-101,-91],[101,-91],[128,-64])
@@ -624,4 +640,5 @@ function globe(){
 function render(){modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
 onhashchange=render;render()
 </script></html>
+
 
