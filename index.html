@@ -25,7 +25,11 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 @media(prefers-reduced-motion:reduce){#veil,#orb *{animation:none!important}}
 @keyframes carve{0%,100%{transform:translate(-19px,-10px) rotate(-4deg)}50%{transform:translate(19px,10px) rotate(4deg)}}
 .carve{animation:carve 4s ease-in-out infinite}
-#orb.still .carve{animation-play-state:paused}
+@keyframes flight{0%{transform:translate(-720px,120px)}50%{transform:translate(0,0)}100%{transform:translate(720px,76px)}}
+.flight{animation:flight 19s linear -8s infinite}
+@keyframes gallop{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+.gallop{animation:gallop .48s ease-in-out infinite alternate}
+#orb.still .flight,#orb.still .gallop,#orb.still .carve{animation-play-state:paused}
 #orb{cursor:grab}
 #orb:active{cursor:grabbing}
 </style>
@@ -260,16 +264,44 @@ line.textContent=turns+(turns===1?' turn • ':' turns • ')+count+'/6 pairs'
 if(count===6){best=best?Math.min(turns,best):turns;try{localStorage.ellenBest=best}catch{}line.textContent='You did it, Ellen! ♥ '+turns+' turns • Best '+best}
 })
 }
+function sleigh(){
+ return `<svg viewBox="0 0 900 900" style="position:absolute;inset:0;width:100%;pointer-events:none" aria-hidden="true">
+ <g transform="translate(255 101)"><g class="flight" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M84 -8Q149 28 194 -4T363 -15" fill="none" stroke="#ffdb81" stroke-width="3"/>
+ <path d="M18 14L23 29M81 15L76 29M-6 29H96Q116 28 109 16" stroke="#ffd675" fill="none" stroke-width="5"/>
+ <circle cx="23" cy="-9" r="25" fill="#419677"/>
+ <path d="M36 6Q33 -40 64 -28L90 -9L83 1L69 -7V8" fill="#df253e" stroke="#951c37" stroke-width="3"/>
+ <circle cx="58" cy="-37" r="18" fill="#ffbd8b"/>
+ <path fill="white" d="M39 -42Q36 -14 62 -10L79 -29Q54 -24 49 -41Z"/>
+ <path fill="#ed3340" d="M28 -51Q55 -82 74 -46H40Z"/>
+ <path stroke="white" stroke-width="8" d="M41 -46H74"/><circle cx="28" cy="-51" r="7" fill="white"/>
+ <circle cx="66" cy="-38" r="2.8"/><circle cx="75" cy="-33" r="5" fill="#fa8164"/>
+ <path d="M-7 -17Q38 8 100 -6L88 18H13Z" fill="#c61c39" stroke="#ffcd65" stroke-width="4"/>
+ ${[0,1,2].map(i=>`<g transform="translate(${156+i*88} ${-3-i*5})">
+ <g stroke="#6b3423" stroke-width="7" fill="none" class="gallop" style="animation-delay:-${i*.22}s">
+ <path d="M-12 5L-25 17L-39 14M-6 6L-14 24M12 3L29 9L37 19M7 5L19 21"/></g>
+ <path d="M-18 0L-29 -10" stroke="white" stroke-width="6"/>
+ <ellipse rx="24" ry="12" fill="#bd6836"/>
+ <path d="M14 -1L25 -21" stroke="#c97a43" stroke-width="15"/>
+ <path d="M24 -25L13 -43M18 -34L8 -35M26 -25L29 -46M28 -36L37 -41" stroke="#ffce87" stroke-width="4"/>
+ <ellipse cx="31" cy="-22" rx="15" ry="10" fill="#d78d51"/>
+ <circle cx="31" cy="-25" r="2.6"/><circle cx="45" cy="-21" r="5" fill="${i===2?'#ff3046':'#321e25'}"/>
+ <path d="M13 -17L26 -10" stroke="#cc243e" stroke-width="5"/><circle cx="26" cy="-9" r="4" fill="gold"/>
+ </g>`).join('')}</g></g></svg>`
+}
 function skiParty(){
  return '<svg viewBox="0 0 900 900" style="position:absolute;inset:0;width:100%;pointer-events:none" aria-hidden="true">'+
  [pup(false),person(true),person(false),pup(true)].map((art,i)=>{
- const x=[202,360,536,698][i], y=[686,753,720,678][i]
+ const x=[202,360,536,698][i], y=[662,753,700,658][i]
  return `<g transform="translate(${x} ${y})"><g class="carve" style="animation-delay:-${i*1.3}s">
  <ellipse rx="76" ry="12" fill="#4978ab55"/>
  <g stroke-linecap="round" transform="rotate(${i%2?8:-8})">
  ${i===1?'<path d="M-80 -7Q-72 5 -56 5H57Q75 5 81 -7" stroke="#ac245c" stroke-width="18" fill="none"/>':
- '<path d="M-66 -6Q-60 1 -53 1H51Q61 1 66 -6M-57 6Q-51 12 -45 12H61Q71 12 76 6" fill="none" stroke="#15345c" stroke-width="7"/>'}
- ${i===2?'<path d="M-40 -42L-75 0M40 -42L70 0" stroke="#374960" stroke-width="5"/>':''}
+ [-1,1].map(side=>`<g transform="translate(${side*(i===2?15:24)} 0) scale(${side} 1)">
+ <path d="M-4 -30L-8 -24L-10 41Q0 69 10 41L7 -30Z" fill="#132f55" stroke="#fff" stroke-width="2"/>
+ <path d="M-7 36Q0 48 7 36L6 44Q0 57 -6 44Z" fill="${i===2?'#ffb84d':'#24d7cf'}"/>
+ <path d="M-6 17H6M-6 23H6" stroke="#e4f6ff" stroke-width="3"/></g>`).join('')}
+ ${i===2?'<path d="M-40 -42L-65 17M40 -42L65 17" stroke="#374960" stroke-width="5"/>':''}
  <g transform="skewX(${i%2?-10:9})">${art.replace('class="wave"','')}</g></g></g></g>`
  }).join('')+'</svg>'
 }
@@ -283,16 +315,23 @@ function hood(c,degrees){
  }
  // Project radial ridges into the rotating view. Draw far facets first.
  const rings=[]
- for(let j=0;j<=16;j++){
-   const r=j/16,row=[]
-   for(let i=0;i<=96;i++){
-     const a=i*PI/48,b=a-degrees*rad
+ for(let j=0;j<=30;j++){
+   const r=j/30,row=[]
+   for(let i=0;i<=144;i++){
+     const a=i*PI/72,b=a-degrees*rad
      const ridge=sin(7*a+r*3)+.6*cos(13*a-r*2)+.3*sin(31*a+j*.4)
      const d=506*r*(1+.068*ridge)
-     const h=j===0?365:365*(1-r)**1.65+Math.sin(PI*r)*36*ridge+
-       48*Math.exp(-((r-.16)**2)/.007)*cos(3*a)+22*sin(a*4)*Math.exp(-7*r)
+     // South crater, Crater Rock, east buttress and the north cleaver.
+     const bump=(bearing,radius,width,depth)=>Math.exp((cos(a-bearing*rad)-1)/width-((r-radius)**2)/depth)
+     const crater=55*bump(178,.25,.09,.016)
+     const rock=65*bump(182,.32,.008,.002)
+     const spurs=48*bump(90,.29,.023,.024)+39*bump(351,.36,.014,.045)
+     const flutes=sin(39*a+r*6)*5+cos(57*a-r*11)*4+sin(19*a+j*1.7)*3
+     const h=j===0?302:302*(1-r)**1.58+sin(PI*r)*29*ridge+
+       32*Math.exp(-((r-.14)**2)/.008)*cos(3*a)+
+       Math.min(1,r*10)*(flutes+spurs+rock-crater+14*sin(5*a)*Math.exp(-5*r))
      const z=d*cos(b)+36*(1-r)*cos(degrees*rad)
-     row.push([450+d*sin(b)-36*(1-r)*sin(degrees*rad),466-h+.17*z,z])
+     row.push([450+d*sin(b)-36*(1-r)*sin(degrees*rad),466-h+.17*z,z,rock>26||((h>173&&h<250)&&ridge>.65&&flutes>-4)])
    }
    rings.push(row)
  }
@@ -301,10 +340,10 @@ function hood(c,degrees){
    const slope=(b[1]-a[1])*(d[2]-a[2])-(d[1]-a[1])*(b[2]-a[2])
    const area=(b[0]-a[0])*(d[2]-a[2])-(d[0]-a[0])*(b[2]-a[2])
    const light=slope/(Math.abs(area)+1)
-   const tint=light>1.25?'#384b71':light>.65?'#5473a0':light>.25?'#85a6ce':light>0?'#bed5ed':light>-.55?'#edf6ff':'#ffe2cc'
+   const tint=a[3]&&light>.08?(light>.7?'#303752':'#705e72'):light>1.25?'#384b71':light>.65?'#5473a0':light>.25?'#85a6ce':light>0?'#bed5ed':light>-.55?'#edf6ff':'#ffe2cc'
    faces.push([(a[2]+b[2]+d[2])/3,tint,a,b,d])
  }
- for(let j=1;j<rings.length;j++)for(let i=0;i<96;i++){
+ for(let j=1;j<rings.length;j++)for(let i=0;i<144;i++){
    const a=rings[j-1],b=rings[j]
    face(a[i],a[i+1],b[i]);face(b[i],a[i+1],b[i+1])
  }
@@ -344,7 +383,7 @@ function hood(c,degrees){
 }
 function globe(){
  page.innerHTML=`<small>Mount Hood • Oregon</small><h1>Our snow globe</h1>
- <div style="margin:0 -18px"><div id="orb"><div id="veil"></div><canvas id="terrain" width="900" height="900"></canvas>${skiParty()}<canvas id="snow" width="900" height="900"></canvas></div>
+ <div style="margin:0 -18px"><div id="orb"><div id="veil"></div><canvas id="terrain" width="900" height="900"></canvas>${sleigh()}${skiParty()}<canvas id="snow" width="900" height="900"></canvas></div>
  <div class="plinth">Nick ♥ Ellen</div></div>
  <div><button class="pill" id="left" aria-label="Rotate left">←</button> <strong id="bearing"></strong> <button class="pill" id="right" aria-label="Rotate right">→</button></div>
  <button class="cta" id="shakeSnow">Shake it up</button> <button class="pill" id="lights" aria-pressed="true">Aurora on</button>
@@ -353,7 +392,7 @@ function globe(){
  const orb=$('orb'),ctx=$('snow').getContext('2d'),rand=Math.random
  const flakes=Array.from({length:380},()=>({x:rand()*900,y:rand()*900,r:1+rand()*4,vx:0,vy:0}))
  let last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,drag,turn=0
- let angle=160
+ let angle=160,pendingAngle=0,rotating=false
  function rotate(delta){
    angle=((angle+delta)%360+360)%360
    hood($('terrain').getContext('2d'),angle)
@@ -411,7 +450,15 @@ function globe(){
  orb.onpointermove=e=>{
    if(drag==null||Math.abs(e.clientX-drag)<2)return
    const box=orb.getBoundingClientRect()
-   rotate((drag-e.clientX)*180/box.width)
+   pendingAngle+=(drag-e.clientX)*180/box.width
+   if(!rotating){
+     rotating=true
+     requestAnimationFrame(()=>{
+       if(orb.isConnected)rotate(pendingAngle)
+       pendingAngle=0
+       rotating=false
+     })
+   }
    drag=e.clientX
  }
  orb.onpointercancel=orb.onpointerup=()=>drag=null
