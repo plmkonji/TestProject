@@ -247,32 +247,29 @@ function dateCard(i){let [type,title,desc]=ideas[i];return `<article class="card
 function picks(){return ideas.map((_,i)=>i).filter(i=>filter==='All'||filter===ideas[i][0]||filter==='Saved'&&saved.includes(i))}
 function draw(){let a=picks();if(a.length>1)a=a.filter(i=>i!==last);last=a[Math.floor(Math.random()*a.length)];show(dateCard(last))}
 function dates(){page.innerHTML=`<small>Portland • Just us</small><h1>Date night</h1><a class="cta" href="events.html">Explore Portland events ↗</a><p>Check official listings for dates and closures.</p><h2>Our date jar</h2><div>${['All','Cozy','Outside','Saved'].map(x=>`<button class="${filter===x?'pill saved':''}" onclick="filter='${x}';dates()">${x}</button>`).join('')}</div>${picks().length?' <button onclick="draw()">✦ Surprise me</button>':'<p>Tap ♡ on a date to save it here.</p>'}${picks().map(dateCard).join('')}<small>Saved on this device</small>`}
-const postcards=[
-[7,"One more run","You on your board, me on my skis. I like that we can take completely different lines down Hood and still end up right next to each other. My favorite part is spotting you at the bottom."],
-[17,"For the record","If anyone asks, we’re two very mature adults who can be trusted to take a normal picture in a parked car. Please destroy the enclosed evidence."],
-[3,"A little December sunshine","I’m sending you a few seconds of Hawaii for a gray Portland day. I can almost hear the ocean looking at this one. I wish I could step back into this picture and squeeze your hand."],
-[9,"Precious cargo","Two enormous packs and somehow we still had room for two more things. Tucker and Blaze would like it on record that those things should have been snacks. And more snacks."],
-[1,"That laugh","I love this picture because I can practically hear you laughing. If I get to be the reason you make that face today, I’m calling it a very good day."],
-[11,"A formal complaint","Dear Ellen, we’ve reviewed the photo of you with this enormous glowing panda. We are concerned about our job security. Please report to the couch for immediate snuggles. Yours, Tucker & Blaze 🐾"],
-[15,"My favorite destination","Hawaii, Vegas, the mountains… and here’s the photo that makes me want to drop whatever I’m doing and go be where you are. Save me that spot."],
-[8,"Christmas Eve wish","See that bench made of skis? Imagine us sitting there when we’re old, still arguing over whether skis or a snowboard are more fun. I hope we’re still taking goofy pictures, too."],
-[16,"Merry Christmas, Ellen","I went looking for a picture that said how I feel about you and found one with a giant glowing heart doing most of the work. But I want to say it myself, too. I love you, Ellen. I’m so glad it’s you I get to do all these little things with."]]
+// Add Nick's letters as [photo index, title, message] before enabling.
+const mailEnabled=false
+const postcards=[]
+const mailGift=''
 let readMail=[]
-try{readMail=postcards.map((_,i)=>localStorage.getItem('ellen.post26.'+i)==='yes')}catch{}
+try{readMail=postcards.map((_,i)=>localStorage.getItem('ellen.nick26.'+i)==='yes')}catch{}
 function mailbox(){
+if(!mailEnabled || postcards.length!==9)return
 const today=new Date(), day=today.getMonth()===11?today.getDate()-17:-1
 show(`<section class="post"><b>PORTLAND, OR · DECEMBER</b><h2>Letters for Ellen</h2>One for each day until Christmas.<br>Open early if you can’t wait ♥<div class="stamps">${postcards.map((_,i)=>`<button aria-label="December ${17+i}, ${readMail[i]?'opened':'unopened'}" onclick="readPost(${i})" class="${readMail[i]?'seen':''} ${day===i?'today':''}"><span>${readMail[i]?'♥':'✉'}</span>Dec ${17+i}</button>`).join('')}</div>${readMail.filter(Boolean).length} of 9 opened · From Nick</section>`)
 modal.scrollTop=0
 }
 function readPost(i){
+if(!mailEnabled || !postcards[i])return
 readMail[i]=true
-try{localStorage.setItem('ellen.post26.'+i,'yes')}catch{}
+try{localStorage.setItem('ellen.nick26.'+i,'yes')}catch{}
 const [pic,title,note]=postcards[i], [src,alt]=photos[pic]
-show(`<section class="post"><b>DEC ${17+i} · FOR ELLEN</b><br><img src="${src}" alt="${alt}"><h2>${title}</h2><div class="message">${note}<br><i>♥ Nick</i></div>${i===8?'<button class="seal" onclick="unwrapPost(this)">Open your Christmas present ✦</button>':''}<button class="backmail" onclick="mailbox()">← All letters</button></section>`)
+show(`<section class="post"><b>DEC ${17+i} · FOR ELLEN</b><br><img src="${src}" alt="${alt}"><h2>${title}</h2><div class="message">${note}<br><i>♥ Nick</i></div>${i===8 && mailGift?'<button class="seal" onclick="unwrapPost(this)">Open your Christmas present ✦</button>':''}<button class="backmail" onclick="mailbox()">← All letters</button></section>`)
 modal.scrollTop=0
 }
 function unwrapPost(btn){
-btn.outerHTML='<div class="ticket" tabindex="-1"><b>THE ELLEN EXPRESS · ADMIT TWO</b><h2>Christmas lights in pajamas</h2>You pick the pajamas and the first song. I’ll bring the cocoa, warm up the Jeep and drive us around Portland looking for the most ridiculously decorated house. Winner gets the last marshmallow.<br>★ Good for one night together ★</div>'
+if(!mailEnabled || !mailGift)return
+btn.outerHTML='<div class="ticket" tabindex="-1">'+mailGift+'</div>'
 const gift=inside.querySelector('.ticket')
 gift.focus()
 gift.scrollIntoView({block:'nearest'})
@@ -280,7 +277,7 @@ gift.scrollIntoView({block:'nearest'})
 function home(){
 let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date.UTC(year,d.getMonth(),d.getDate()))/86400000)
 page.innerHTML=`<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<p style="margin-top:20px;color:#ffda96">Tap us to say hello ♡</p><a class="cta" href="#Globe">❄ Enter our snow globe</a>
-<button class="mailhome" onclick="mailbox()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>Nine letters for Ellen</strong>Open your Christmas mail →</button><div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
+${mailEnabled && postcards.length===9 ? '<button class="mailhome" onclick="mailbox()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>Nine letters for Ellen</strong>Open your Christmas mail →</button>' : ''}<div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
 <a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Five festive games</h2>Visit the arcade →</a></div>`}
 function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div><a href="gallery.html">Original scrapbook ↗</a>`}
 const winterGames=[
