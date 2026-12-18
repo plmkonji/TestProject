@@ -13,6 +13,13 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 @keyframes tilt{0%,55%,100%{transform:rotate(0)}70%,85%{transform:rotate(12deg)}}
 @keyframes love{0%{opacity:0}25%,65%{opacity:1}100%{opacity:0;transform:translateY(-55px)}}
 @keyframes jump{50%{transform:translateY(-19px)}}
+
+.winterBoard:not([hidden]){display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px auto;max-width:min(340px,42vh)}
+.winterBoard button{aspect-ratio:1;background:#12384a;border:1px solid #ffda9666;border-radius:22%;font-size:clamp(24px,8vw,38px);padding:0;user-select:none}
+.winterBoard button.lit,.winterBoard button:active{background:#ffe395!important;color:#943349;box-shadow:0 0 20px #ffbe5566,inset 0 0 0 4px #fff6dc}
+.hiddenStar{position:relative;z-index:1;font:22px system-ui;color:#ffda96;vertical-align:middle;width:44px;height:44px;padding:0}
+.starNote{width:min(88vw,360px);text-align:center;color:#fff4db;padding:26px}
+.starNote::backdrop{background:#061225cc}
 </style><style>
 #orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:14px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:none;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
 #orb:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 6px 8px 16px #dfffff80,inset -6px -10px 25px #79bfff88,inset 0 -4px 5px #fff;background:radial-gradient(ellipse 8% 3% at 33% 8%,#fff9,transparent),radial-gradient(circle at 56% 56%,transparent 58%,#fff3 67%,transparent 69%)}
@@ -244,9 +251,154 @@ function home(){
 let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date.UTC(year,d.getMonth(),d.getDate()))/86400000)
 page.innerHTML=`<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<p style="margin-top:20px;color:#ffda96">Tap us to say hello ♡</p><a class="cta" href="#Globe">❄ Enter our snow globe</a>
 <div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
-<a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Memory Match</h2>Find the pairs in our pictures →</a></div>`}
+<a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Five festive games</h2>Visit the arcade →</a></div>`}
 function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div><a href="gallery.html">Original scrapbook ↗</a>`}
-function games(){page.innerHTML=`<small>Christmas arcade</small><h1>Let’s play</h1><a class="cta" href="#Globe">❄ Snow globe</a><div class="card panel"><h2>Memory Match</h2><p>Six pairs, shuffled from our photos.<br>${best?'Best on this device · '+best+' turns':'Can you find them in 10 turns?'}</p><button class="cta" onclick="match()">Deal the cards</button></div><div class="card panel"><h2>Ornament Pop</h2><p>30 seconds. Catch them before they float away.</p><a href="ornament-pop.html" class="cta">Start popping →</a></div>`}
+const winterGames=[
+ ['Cookie Dash','Tap 15 cookies as fast as you can. Each wrong tap adds a second.','🍪'],
+ ['Light the Tree','Light all nine bulbs. Each tap flips a bulb and its neighbors above, below and beside it.','🎄'],
+ ['Sleigh Bells','Watch the bells glow, then repeat the pattern. Finish eight rounds.','🔔']
+]
+function winterCards(){
+ return winterGames.map(([name,info,icon],i)=>`<div class="card panel"><h2>${icon} ${name}</h2><p>${info}</p><button class="cta" onclick="winterPlay(${i})">Play ${name}</button></div>`).join('')
+}
+function winterPlay(id){
+ const [name,info]=winterGames[id]
+ page.innerHTML=`<small>Christmas arcade</small><h2>${name}</h2><p>${info}</p>
+ <strong role="status" id="roundLine"></strong><div class="winterBoard"></div>
+ <button class="pill" id="again">Restart</button> <button class="pill" onclick="render()">Exit</button>`
+ scrollTo(0,0)
+ const board=page.querySelector('.winterBoard'),line=$('roundLine'),again=$('again')
+ again.onclick=()=>winterPlay(id)
+ let done=false
+ function finish(message){
+  done=true
+  line.textContent=message
+  again.textContent='Play again'
+  cells.forEach(b=>b.disabled=true)
+ }
+ const cells=Array.from({length:id===2?4:9},(_,i)=>{
+  const b=document.createElement('button')
+  board.append(b)
+  return b
+ })
+ if(id===0){
+  let count=0,penalty=0,target=-1,start
+  function serve(){
+   let next
+   do next=Math.floor(Math.random()*9);while(next===target)
+   target=next
+   cells.forEach((b,i)=>b.textContent=i===target?'🍪':['🥛','🧁','🍩','🥨'][Math.floor(Math.random()*4)])
+   line.textContent=count+' / 15   ·   +'+penalty+'s penalty'
+  }
+  cells.forEach((b,i)=>b.onclick=()=>{
+   if(done)return
+   if(i!==target){
+    penalty++
+    line.textContent='Oops!   '+count+' / 15   ·   +'+penalty+'s penalty'
+    return
+   }
+   if(++count===15)finish('🍪 Trays cleared in '+((performance.now()-start)/1000+penalty).toFixed(2)+'s including penalties!')
+   else serve()
+  })
+  line.textContent='Ready for the first tray?'
+  const begin=document.createElement('button')
+  begin.textContent='Start clock'
+  begin.className='cta'
+  board.before(begin)
+  board.hidden=true
+  begin.onclick=()=>{begin.remove();board.hidden=false;serve();start=performance.now()}
+ }else if(id===1){
+  const lights=Array(9).fill(true)
+  let moves=0
+  function flip(i){
+   lights.forEach((on,j)=>{
+    if(Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3))<=1)lights[j]=!on
+   })
+  }
+  function paint(){
+   cells.forEach((b,i)=>{
+    b.textContent=lights[i]?'✦':'○'
+    b.classList.toggle('lit',lights[i])
+    b.setAttribute('aria-label','Bulb '+(i+1))
+    b.setAttribute('aria-pressed',lights[i])
+   })
+   line.textContent=lights.filter(Boolean).length+' / 9 lit   ·   '+moves+' moves'
+   if(lights.every(Boolean))finish('🎄 All aglow in '+moves+' moves!')
+  }
+  shuffle([0,1,2,3,4,5,6,7,8]).slice(0,4).forEach(flip)
+  cells.forEach((b,i)=>b.onclick=()=>{if(!done){flip(i);moves++;paint()}})
+  paint()
+ }else{
+  board.style.gridTemplateColumns='1fr 1fr'
+  let pattern=[],step=0,locked=true
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+  async function show(){
+   locked=true
+   step=0
+   pattern.push(Math.floor(Math.random()*4))
+   line.textContent='Round '+pattern.length+' / 8   ·   Watch'
+   await wait(650)
+   for(const n of pattern){
+    if(!board.isConnected)return
+    cells[n].classList.add('lit')
+    line.textContent='Watch   ·   Bell '+(n+1)
+    await wait(490)
+    cells[n].classList.remove('lit')
+    line.textContent='Watch'
+    await wait(200)
+   }
+   locked=false
+   line.textContent='Your turn   ·   0 / '+pattern.length
+  }
+  cells.forEach((b,i)=>{
+   b.textContent='🔔 '+(i+1)
+   b.style.background=['#943349','#226a59','#415899','#784884'][i]
+   b.onclick=()=>{
+    if(locked||done)return
+    if(i!==pattern[step])return finish('Expected bell '+(pattern[step]+1)+' · '+(pattern.length-1)+' of 8 rounds cleared')
+    line.textContent='Your turn   ·   '+(++step)+' / '+pattern.length
+    if(step===pattern.length){
+     if(step===8)finish('🛷 Perfect! Santa’s cleared for takeoff.')
+     else show()
+    }
+   }
+  })
+  show()
+ }
+}
+const secretNotes={
+ Home:['🐾','Blaze has been promoted to head of sleigh security. Payment in cheese.'],
+ Photos:['♥','Ellen, my favorite part of every picture is getting to be there with you.'],
+ Dates:['☕','Secret date unlocked! Grab cocoa, pick a neighborhood and judge Christmas lights like Olympic figure skating.'],
+ Games:['🍪','Official North Pole ruling ‒ the loser does the dishes. The winner helps.'],
+ Globe:['🏂','Mount Hood snow report ‒ fresh powder, two dogs on skis and one very cute snowboarder.']
+}
+let foundStars=''
+try{foundStars=localStorage.ellenStars||''}catch{}
+function hideStar(route){
+ const heading=page.querySelector('h1')
+ if(!heading)return
+ const [icon,note]=secretNotes[route],key=String(Object.keys(secretNotes).indexOf(route))
+ const star=document.createElement('button')
+ star.className='hiddenStar'
+ star.textContent=foundStars.includes(key)?icon:'✧'
+ star.setAttribute('aria-label','Christmas star')
+ heading.append(star)
+ star.onclick=()=>{
+  if(!foundStars.includes(key))foundStars+=key
+  try{localStorage.ellenStars=foundStars}catch{}
+  star.textContent=icon
+  const popup=document.createElement('dialog')
+  popup.className='card starNote'
+  popup.innerHTML=`<small>★ ${foundStars.length} / 5 stars</small><h2>${icon}</h2><p>${note}</p>${foundStars.length===5?'<p>🎁 You found them all, Ellen! Redeem this for a Christmas movie night. Nick brings the snacks and you get the remote. ♥</p>':''}<button class="cta">Close</button>`
+  document.body.append(popup)
+  popup.onclose=()=>popup.remove()
+  popup.querySelector('button').onclick=()=>popup.close()
+  popup.showModal()
+ }
+}
+
+function games(){page.innerHTML=`<small>Christmas arcade</small><h1>Let’s play</h1><a class="cta" href="#Globe">❄ Snow globe</a>${winterCards()}<div class="card panel"><h2>Memory Match</h2><p>Six pairs, shuffled from our photos.<br>${best?'Best on this device · '+best+' turns':'Can you find them in 10 turns?'}</p><button class="cta" onclick="match()">Deal the cards</button></div><div class="card panel"><h2>Ornament Pop</h2><p>30 seconds. Catch them before they float away.</p><a href="ornament-pop.html" class="cta">Start popping →</a></div>`}
 function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function match(){
 let pack=shuffle(photos.slice()).slice(0,6),deck=shuffle(pack.concat(pack)),first=null,turns=0,count=0,lock=false
@@ -469,6 +621,7 @@ function globe(){
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)orb.animate([0,-5,5,-3,3,0].map(a=>({transform:'rotate('+a+'deg)'})),{duration:490})
  }
 }
-function render(){modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();scrollTo(0,0)}
+function render(){modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
 onhashchange=render;render()
 </script></html>
+
