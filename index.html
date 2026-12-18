@@ -21,24 +21,49 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .starNote{width:min(88vw,360px);text-align:center;color:#fff4db;padding:26px}
 .starNote::backdrop{background:#061225cc}
 #modal .post{text-align:center;color:#512635;padding:6px 0 12px}.post b,.mailhome b{font:700 11px system-ui;letter-spacing:2px}#modal .post h2{color:#922538;font: bold 26px Georgia;margin:12px 0}.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stamps button,.post .seal,.mailhome{background:#992b3e;color:#fff5df;border:1px solid #ffda96;border-radius:12px;padding:12px 3px}.stamps button{font:bold 15px Georgia}.stamps span{display:block;font:32px Georgia}.stamps .seen{background:#185349}.stamps .today{outline:3px solid #bd8429;outline-offset:2px}.post img{margin:16px auto 4px;max-height:31dvh;max-width:92%;border:6px solid white;box-shadow:0 4px 14px #46203133;transform:rotate(-2deg)}.message{font:19px/1.4 Georgia;text-align:left;margin:12px}.post .backmail{display:block;margin:12px auto 0;background:transparent;color:#792238;text-decoration:underline}.post .seal{padding:12px}.ticket{border:2px dashed #986932;padding:14px;background:#fffdf6;font:17px/1.45 Georgia}.mailhome{display:block;width:100%;margin:18px auto 0;background:linear-gradient(120deg,#822239,#ad3541);box-shadow:inset 0 0 0 4px #90233b,inset 0 0 0 5px #ffd89b88}.mailhome strong{display:block;font:24px Georgia;margin:4px}</style><style>
-#orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:14px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:none;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
-#orb:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 6px 8px 16px #dfffff80,inset -6px -10px 25px #79bfff88,inset 0 -4px 5px #fff;background:radial-gradient(ellipse 8% 3% at 33% 8%,#fff9,transparent),radial-gradient(circle at 56% 56%,transparent 58%,#fff3 67%,transparent 69%)}
-#orb .scene{position:absolute;top:20%;left:1%;width:98%;margin:0}
+#orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
 #orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#orb:before{content:"";position:absolute;inset:66% 0 0;background:linear-gradient(#ecfaff,#84b4d1);border-radius:50% 50% 0 0}
-#veil{position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#51ffd499 34%,#997aff80 44%,transparent 55%,#69ffcd66 68%,transparent 79%);mask-image:linear-gradient(black,transparent 57%);animation:drift 7s ease-in-out alternate infinite}
-@keyframes drift{to{transform:translateX(15%) skewX(-26deg)}}
-.plinth{position:relative;width:min(65vw,39vh,380px);margin:-6% auto 14px;padding:10px 0;letter-spacing:3px;font:small-caps 18px Georgia;color:#ffe4a3;background:linear-gradient(#ad6743,#522338 33%,#39192b 90%,#ae6240);border:2px solid #dbac64;border-radius:20px 20px 9px 9px;box-shadow:0 10px 24px #040e23}
+#veil{position:absolute;inset:0;animation:drift 9s ease-in-out alternate infinite;pointer-events:none}
+#veil svg{width:100%;filter:blur(3px)}
+@keyframes drift{to{transform:translateX(8%) skewX(-14deg)}}
 @media(prefers-reduced-motion:reduce){#veil,#orb *{animation:none!important}}
 @keyframes carve{0%,100%{transform:translate(-19px,-10px) rotate(-4deg)}50%{transform:translate(19px,10px) rotate(4deg)}}
 .carve{animation:carve 4s ease-in-out infinite}
 @keyframes flight{0%{transform:translate(-720px,120px)}50%{transform:translate(0,0)}100%{transform:translate(720px,76px)}}
-.flight{animation:flight 19s linear -8s infinite}
+.flight{animation:flight 24s linear -11s infinite}
 @keyframes gallop{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
 .gallop{animation:gallop .48s ease-in-out infinite alternate}
-#orb.still .flight,#orb.still .gallop,#orb.still .carve{animation-play-state:paused}
-#orb{cursor:grab}
 #orb:active{cursor:grabbing}
+#orb.still *{animation-play-state:paused!important}
+#orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 5px 5px 15px #e1fcff7a,inset -7px -11px 25px #4276bb88,inset 0 -4px 5px #fff;background:radial-gradient(circle at 52% 55%,transparent 60%,#e4f9ff38 65%,transparent 67%),radial-gradient(ellipse 16% 4% at 40% 7%,#fff5,transparent)}
+#orb .glass{position:absolute;inset:0;width:100%;pointer-events:none}
+#globeTitle{font-size:clamp(32px,9vw,44px);margin:5px auto}
+#globeTitle .hiddenStar{margin-right:-30px}
+.plinth{position:relative;width:min(65vw,39vh,380px);letter-spacing:3px;font:small-caps 18px Georgia;color:#ffe4a3;border:2px solid #dbac64;display:flex;align-items:center;justify-content:space-evenly;margin:-6.7% auto 9px;min-height:46px;padding:9px 0;border-radius:18px 18px 10px 10px;background:linear-gradient(90deg,#200c2999,transparent 23%,#ffa34818,transparent 80%,#190f2ba8),repeating-linear-gradient(3deg,#40101e30 0 1px,transparent 1px 4px),linear-gradient(#c98b51,#68302a 16%,#41182a 80%,#a45037);box-shadow:0 7px 14px #040e2377,inset 0 0 0 3px #511f2a,inset 0 0 0 4px #ffc56788}
+.plinth span{font:17px Georgia;color:#fee4a0;letter-spacing:1px}
+.plinth b{color:#ff9488;text-shadow:0 0 9px #ff725d}
+.plinth:active{transform:scale(.98)}
+#dial,.sunset,.globeActions{display:flex;justify-content:center;align-items:center;margin:5px auto;gap:8px}
+#dial button,.globeActions button,.sunset button{min-width:44px;min-height:44px}
+#dial strong{font:17px Georgia;display:block}
+
+#bearing{font:11px system-ui;color:#cddde6;letter-spacing:1px;text-transform:uppercase}
+.sunset{width:min(99%,389px);border:1px solid #ffffff35;background:#071a2e99;border-radius:28px;gap:0;overflow:hidden;margin:10px auto}
+.sunset button{flex:1;padding:6px 0;border-radius:28px;font-size:14px}
+.sunset button[aria-pressed=true]{background:#ffda96;color:#331b2b;font-weight:bold}
+.globeActions .cta{padding:10px 21px}
+#wish{font-size:14px;margin:8px auto}
+#terrainCredit:not([hidden]){display:block;font:11px/1.5 system-ui;color:#b6c7d0;margin-top:10px;padding:4px}
+@media(max-height:740px){#globeTitle{font-size:28px}#page:has(#orb){padding-top:0}.sunset{margin:6px auto}#orb{width:min(92vw,49svh)}.plinth{width:min(65vw,36svh);margin-top:max(-6%, -4svh)}}
+#dial .direction{width:186px}
+#dial #bearing{display:block}
+@media(max-width:375px){
+ .globeActions{gap:4px}
+ .globeActions button,.globeActions .cta{white-space:nowrap;font-size:13px;padding:8px 11px}
+ .sunset button{font-size:12px}
+ #wish{font-size:12px}
+}
+@media(max-width:340px){.globeActions button,.globeActions .cta{padding:8px}}
 </style>
 
 <div id=sky></div><header><b>✦ &nbsp; Ellen’s Village</b><button id=music>♫ Play music</button></header><main id=page></main><nav></nav><dialog id=modal><div style="text-align:right"><button onclick="modal.close()" aria-label="Close">Close ×</button></div><div id=inside></div></dialog>
@@ -74,7 +99,7 @@ function villager(name,x,art,high){
 function eyes(y,d){
  return [-d,d].map(x=>`<g transform="translate(${x} ${y})"><circle r="4.7" fill="#251b23"/><circle cx="-1" cy="-2" r="1.6" fill="white"/></g>`).join('')
 }
-function person(ellen){
+function person(ellen,skiing=false){
  const coat=ellen?'#bd2e49':'#12635b',scarf=ellen?'#fff4d9':'#f4b843',hair=ellen?'#e5ac53':'#533328'
  return `<g transform="scale(${ellen?-.94:1} ${ellen ? .94 : 1})" stroke-linecap="round">
  ${ellen?'<path fill="#c88c39" d="M-36 -99Q-50 -41 -37 -36H36Q46 -54 36 -99Z"/>':''}
@@ -88,9 +113,9 @@ function person(ellen){
  ${ellen?'<path fill="#ffcf78" d="M-36 -82Q-50 -132 0 -132Q45 -135 38 -75L41 -45Q22 -58 27 -96Q10 -99 5 -117Q-8 -98 -28 -98L-34 -54Z"/>':'<path fill="#633b2d" d="M-34 -91Q-25 -72 0 -80Q26 -72 34 -91Q33 -61 0 -61Q-33 -62 -34 -91M-34 -97L-34 -121L30 -126Q14 -109 -20 -110Z"/>'}
  ${eyes(-93,14)}
  <path d="M-8 -80Q0 -71 8 -80" stroke="${ellen?'#a33b42':'#fff'}" stroke-width="3.6" fill="none"/>
- <path d="M-39 -116Q-37 -154 0 -154Q37 -154 39 -116" fill="${coat}"/>
+ ${skiing?skiGear(ellen):`<path d="M-39 -116Q-37 -154 0 -154Q37 -154 39 -116" fill="${coat}"/>
  <circle cy="-155" r="12" fill="#fff5dc"/><path d="M-36 -117H36" stroke="${scarf}" stroke-width="15"/>
- <path d="M-16 -139L-10 -133L-4 -139L2 -133L8 -139L14 -133L20 -139" stroke="white" stroke-width="3" fill="none"/></g>`
+ <path d="M-16 -139L-10 -133L-4 -139L2 -133L8 -139L14 -133L20 -139" stroke="white" stroke-width="3" fill="none"/>`}</g>`
 }
 function pup(gold){
  const fur=gold?'#e9a542':'#302b30',ear=gold?'#b76325':'#181820',tan=gold?'#ffda8b':'#c4834d'
@@ -445,7 +470,7 @@ if(count===6){best=best?Math.min(turns,best):turns;try{localStorage.ellenBest=be
 }
 function sleigh(){
  return `<svg viewBox="0 0 900 900" style="position:absolute;inset:0;width:100%;pointer-events:none" aria-hidden="true">
- <g transform="translate(255 101)"><g class="flight" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="translate(291 101) scale(.8)"><g class="flight" stroke-linecap="round" stroke-linejoin="round">
  <path d="M84 -8Q149 28 194 -4T363 -15" fill="none" stroke="#ffdb81" stroke-width="3"/>
  <path d="M18 14L23 29M81 15L76 29M-6 29H96Q116 28 109 16" stroke="#ffd675" fill="none" stroke-width="5"/>
  <circle cx="23" cy="-9" r="25" fill="#419677"/>
@@ -468,10 +493,22 @@ function sleigh(){
  <path d="M13 -17L26 -10" stroke="#cc243e" stroke-width="5"/><circle cx="26" cy="-9" r="4" fill="gold"/>
  </g>`).join('')}</g></g></svg>`
 }
+// Goggle tints and helmets from the couple’s Mt. Hood photograph.
+function skiGear(ellen){
+ const id=ellen?'emerald':'ruby'
+ return `<defs><linearGradient id="${id}" x1="0" x2=".8" y2="1">
+ <stop stop-color="${ellen?'#2cdceb':'#ff9043'}"/><stop offset=".5" stop-color="${ellen?'#83f65d':'#ff306f'}"/><stop offset="1" stop-color="${ellen?'#007e80':'#821d6e'}"/></linearGradient></defs>
+ <path d="M-40 -99Q-45 -152 0 -152Q45 -152 40 -99Z" fill="${ellen?'#8ddad8':'#fff9e9'}" stroke="#435376" stroke-width="2"/>
+ <path d="M-26 -135Q-12 -148 10 -144" fill="none" stroke="white" opacity=".72" stroke-width="4"/>
+ <path d="M-40 -113Q0 -119 40 -113V-96H-40Z" fill="#19223b"/>
+ <path d="M-32 -111Q-5 -118 32 -111Q39 -85 20 -85Q9 -84 0 -91Q-11 -84 -22 -85Q-38 -86 -32 -111Z" fill="url(#${id})" stroke="#141f33" stroke-width="4"/>
+ <path d="M-28 -106Q-13 -112 16 -109L-9 -106 -23 -98Z" fill="#fffc"/>
+ <path d="M-24 -89L-9 -99L-4 -96L13 -103L26 -89L1 -94Z" fill="#142143" opacity=".29"/>`
+}
 function skiParty(){
  return '<svg viewBox="0 0 900 900" style="position:absolute;inset:0;width:100%;pointer-events:none" aria-hidden="true">'+
- [pup(false),person(true),person(false),pup(true)].map((art,i)=>{
- const x=[202,360,536,698][i], y=[662,753,700,658][i]
+ [pup(false),person(true,true),person(false,true),pup(true)].map((art,i)=>{
+ const x=[202,360,536,698][i], y=[677,767,724,682][i]
  return `<g transform="translate(${x} ${y})"><g class="carve" style="animation-delay:-${i*1.3}s">
  <ellipse rx="76" ry="12" fill="#4978ab55"/>
  <g stroke-linecap="round" transform="rotate(${i%2?8:-8})">
@@ -515,7 +552,7 @@ function buildHood(){
  }
  return rows
 }
-const hoodMesh=buildHood()
+let hoodMesh
 function hood(c,degrees){
  const {sin,cos,PI}=Math, rad=PI/180
  c.clearRect(0,0,900,900)
@@ -525,6 +562,7 @@ function hood(c,degrees){
    c.closePath();c.fillStyle=c.strokeStyle=color;c.fill();c.stroke()
  }
  const cs=cos(degrees*rad),sn=sin(degrees*rad)
+ if(!hoodMesh)hoodMesh=buildHood()
  const rings=hoodMesh.map(row=>row.map(([x,y,h,rock])=>{
    const z=x*sn+y*cs
    return [450+y*sn-x*cs,466-h+.14*z,z,rock]
@@ -543,98 +581,456 @@ function hood(c,degrees){
    if(j>1)face(a[i],a[i+1],b[i]);face(b[i],a[i+1],b[i+1])
  }
  faces.sort((a,b)=>a[0]-b[0]).forEach(([,color,...p])=>poly(color,...p))
- const snow=c.createLinearGradient(0,440,0,900)
- snow.addColorStop(0,'#acc9e6');snow.addColorStop(.48,'#f5fbff');snow.addColorStop(1,'#90b6df')
- poly(snow,[0,418],[230,464],[510,495],[900,422],[900,900],[0,900])
- for(let i=0;i<120;i++){
-   const a=i*PI/60-degrees*rad
-   if(cos(a)<0)continue
-   const x=450-495*sin(a),y=454+62*cos(a)+17*sin(i*37),h=30+23*cos(i*13)
-   poly('#1c4b60',[x-h*.32,y],[x,y-h],[x+h*.32,y])
-   poly('#daeeff',[x-h*.24,y-h*.38],[x,y-h],[x+h*.18,y-h*.48],[x,y-h*.6])
+}
+// USGS elevation via Mapzen Terrain Tiles, Terrarium z13, ~13.4 m per sample.
+// 641 x 641 summit crop, north up. Elevation in metres = 256 * red + green.
+// Decode only on the globe route. Keep the procedural model for offline failures.
+let relief
+function loadRelief(){
+ if(!relief)relief=new Promise(resolve=>{
+   const img=new Image()
+   img.onerror=()=>resolve(null)
+   img.onload=()=>{
+     try{
+       const tile=document.createElement('canvas')
+       const n=tile.width=tile.height=641
+       const c=tile.getContext('2d',{colorSpace:'srgb'})
+       c.drawImage(img,0,0)
+       const data=c.getImageData(0,0,n,n).data
+       const h=new Uint16Array(n*n)
+       for(let i=0;i<h.length;i++)h[i]=256*data[4*i]+data[4*i+1]
+       resolve(h)
+     }catch{resolve(null)}
+   }
+   img.src='hood-elevation.png'
+ })
+ return relief
+}
+const skies=[
+ ['#142147','#814f85','#ef8f86','#ffdda0','#fff6d8'],
+ ['#167ab0','#60b6dd','#a9dfff','#fff9e9','#fffef0'],
+ ['#050d2a','#102454','#295280','#77c6cd','#fff4cc']
+]
+// Light the terrain once per sky. Cast shadows along each east-west scanline.
+function hillshade(h,mode){
+ const n=641,shade=new Uint8ClampedArray(n*n*4)
+ const east=mode!==0, dir=east?-1:1, pitch=[.34,.78,.46][mode]
+ const rock=[[54,49,81],[56,71,96],[21,29,60]][mode]
+ const blue=[[87,92,155],[86,132,184],[47,68,119]][mode]
+ const snow=[[255,209,177],[255,255,255],[200,232,255]][mode]
+ const haze=[[210,166,190],[188,221,244],[101,148,190]][mode]
+ for(let y=1;y<n-1;y++){
+   let horizon=0
+   for(let x=east?n-2:1;x>0&&x<n-1;x+=dir){
+     const k=y*n+x,z=h[k],dx=dir*(h[k+1]-h[k-1])/26.8,dy=(h[k+n]-h[k-n])/26.8
+     const slope=Math.sqrt(dx*dx+dy*dy)
+     const noise=((k*16807%127)%37)/37-.5
+     const sun=Math.max(0,(dx+pitch-.21*dy)/Math.sqrt((1+slope*slope)*(1+pitch*pitch)))
+     const direct=Math.min(1,sun*1.38)*Math.max(0,Math.min(1,(z-horizon+16)/30))
+     horizon=Math.max(z,horizon)-pitch*13.4
+     const stone=Math.max(0,Math.min(.98,(slope-.59+noise*.32)*2.5))
+     const fog=Math.max(0,Math.min(.78,(2970-z)/1780))
+     for(let j=0;j<3;j++){
+       const ice=blue[j]+direct*(snow[j]-blue[j])+22-39*Math.min(1,slope)+noise*11
+       const cliff=rock[j]+direct*(mode===0?105:64)+noise*29
+       shade[4*k+j]=((1-stone)*ice+stone*cliff)*(1-fog)+fog*haze[j]
+     }
+   }
  }
- for(const [name,bearing] of [['Timberline Lodge',184],['Meadows Lodge',136]]){
-   const a=(bearing-degrees)*rad
-   if(cos(a)<.22)continue
-   c.save();c.translate(450-430*sin(a),455+75*cos(a))
-   const timber=bearing===184
-   c.fillStyle=timber?'#754636':'#244359';c.fillRect(-117,-66,234,66)
-   poly('#fff7e7',[-128,-64],[-101,-91],[101,-91],[128,-64])
-   for(let k=-5;k<=5;k++){
-     c.fillStyle='#ffcf71';c.fillRect(k*20-6,-54,13,18);c.fillRect(k*20-6,-26,13,16)
+ return shade
+}
+// March each column from the viewer toward the summit. Draw only newly visible
+// heights. The vertical scale is exaggerated for the miniature inside the glass.
+function drawRelief(c,h,shade,angle){
+ const layer=c.createImageData(900,370),out=layer.data
+ const cs=Math.cos(angle),sn=Math.sin(angle),n=641,scale=1.86
+ for(let col=0;col<900;col++){
+   const u=(col-450)/scale
+   let top=370
+   const extent=Math.sqrt(316*316-u*u)
+   let x=320-u*cs+extent*sn,y=320-u*sn-extent*cs
+   for(let z=extent;z>=-extent;z-=.68,x-=.68*sn,y+=.68*cs){
+     const ix=x|0,iy=y|0,k=iy*n+ix,fx=x-ix,fy=y-iy
+     const height=(h[k]*(1-fx)+h[k+1]*fx)*(1-fy)+(h[k+n]*(1-fx)+h[k+n+1]*fx)*fy
+     const level=Math.round(32+(3426-height)*.205+z*.132)
+     if(level>=top)continue
+     const p=4*(k+(fx>.5?1:0)+(fy>.5?n:0))
+     while(top>level){
+       const target=4*(--top*900+col)
+       out[target]=shade[p];out[target+1]=shade[p+1];out[target+2]=shade[p+2];out[target+3]=255
+     }
    }
-   if(timber){
-     poly('#494359',[-56,-52],[0,-141],[56,-52])
-     poly('#fefaff',[-62,-52],[0,-150],[62,-52],[49,-52],[0,-127],[-49,-52])
-     c.fillStyle='#8a6958';c.fillRect(-12,-148,24,148)
-   }else{
-     poly('#506884',[-127,-64],[108,-116],[127,-64])
-     poly('white',[-132,-66],[110,-121],[113,-110],[-130,-56])
+ }
+ c.putImageData(layer,0,120)
+}
+// The landscape is static between turns. Only the lift, chimney smoke, stars
+// and snow need animation, so they share the existing snow canvas.
+function paintSky(c,mode){
+ const colors=skies[mode],g=c.createLinearGradient(0,0,0,423)
+ colors.slice(0,4).forEach((color,i)=>g.addColorStop([0,.36,.66,1][i],color))
+ c.fillStyle=g;c.fillRect(0,0,900,900)
+ const night=mode===2
+ const x=mode===0?166:676,y=[276,221,175][mode],radius=night?32:42
+ const glow=c.createRadialGradient(x,y,0,x,y,night?105:198)
+ glow.addColorStop(0,night?'#cfeeffad':'#fffcd8ff')
+ glow.addColorStop(1,night?'#cfeeff00':'#ffe79200')
+ c.fillStyle=glow;c.fillRect(0,0,900,500)
+ c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fillStyle=colors[4];c.fill()
+ if(night){
+   for(let i=1;i<13;i++){
+     c.fillStyle='#c2bdaf44';c.beginPath()
+     c.arc(x+Math.sin(i*12)*21,y+Math.cos(7*i)*16,2+i%5,0,7);c.fill()
    }
-   c.fillStyle='#112d45';c.beginPath();c.roundRect(-127,-10,254,43,12);c.fill()
-   c.fillStyle='#fff1cb';c.font='bold 26px sans-serif';c.textAlign='center';c.fillText(name,0,20)
+ }
+ let seed=421
+ function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ for(let i=0;i<165;i++){
+   c.fillStyle=night?'#b3b8ef10':mode===0?'#ffe0b838':'#ffffff53'
+   const x=rand()*900,y=200+rand()*158+18*Math.sin(x*.017)
+   c.beginPath();c.ellipse(x,y,rand()*100,1+rand()**3*7,-.05,0,7);c.fill()
+ }
+ for(let i=0;i<2;i++){
+   c.fillStyle=(night?['#405985','#264367']:['#938eb0','#647a9d'])[i]
+   c.beginPath();c.moveTo(0,500)
+   for(let x=0;x<=900;x+=4)c.lineTo(x,363+38*i+Math.sin(x*.037+i*3)*14+Math.sin(x*.113)*5+rand()*6)
+   c.lineTo(900,500);c.fill()
+ }
+}
+function fir(c,x,y,h,mode,lit=false){
+ c.save();c.translate(x,y);c.scale(h/100,h/100)
+ const dark=mode===2?'#092840':'#113449'
+ c.fillStyle=dark;c.fillRect(-2,-24,4,24)
+ const seed=x*.41
+ for(let i=0;i<7;i++){
+   const p=-13-i*11,w=26-i*3
+   c.beginPath();c.moveTo(0,p-30)
+   for(let j=-6;j<=6;j++){
+     const t=j/6
+     c.lineTo(w*t,p+3*Math.sin(j*123+i+seed)+Math.abs(t)*4)
+   }
+   c.closePath();c.fillStyle=i%2?dark:'#1e4551';c.fill()
+   c.beginPath();c.moveTo(0,p-28)
+   for(let j=-6;j<=6;j++){
+     const t=j/6
+     c.lineTo((w-2)*t,p-10+Math.abs(t)*7+Math.cos(j*82+i+seed)*3)
+   }
+   c.fillStyle=['#d7d8ef','#f2fcff','#93b3d5'][mode];c.fill()
+   if(lit&&i<6)for(let j=0;j<4;j++){
+     c.fillStyle=['#ffe88c','#ff7260','#ffeda2','#7affef'][(i+j)%4]
+     c.beginPath();c.arc(w*(j-1.5)*.46,p-3+j*1.3,1.55,0,7);c.fill()
+   }
+ }
+ c.restore()
+}
+function lodge(c,timber,mode){
+ function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ function shape(color,...xy){
+   c.fillStyle=color;c.beginPath()
+   for(let i=0;i<xy.length;i+=2)c.lineTo(xy[i],xy[i+1])
+   c.closePath();c.fill()
+ }
+ const roof=['#fff1e1','#fff','#d6eaff'][mode],glass=c.createLinearGradient(0,-61,0,0)
+ glass.addColorStop(0,mode===1?'#bce5fb':'#ffac53');glass.addColorStop(.62,mode===1?'#507899':'#fff5b1');glass.addColorStop(1,'#ed9746')
+ c.fillStyle='#415da050';c.beginPath();c.ellipse(13,0,137,12,0,0,7);c.fill()
+ if(timber){
+   box(-115,-59,230,59,'#5a3434')
+   shape('#443244',-128,-56,-96,-87,96,-87,128,-56)
+   shape(roof,-128,-56,-98,-92,98,-92,128,-56,116,-58,89,-80,-89,-80,-116,-58)
+   for(const s of [-1,1])for(let i=0;i<3;i++){
+     const x=s*(53+i*22)
+     shape('#423442',x-10,-60,x,-78,x+10,-60)
+     shape(roof,x-14,-62,x,-81,x+14,-62,x,-73)
+     box(x-4,-69,8,9,glass)
+     for(const y of [-51,-30]){
+       box(x-7,y,14,15,glass);box(x-1,y,2,15,'#643a30');box(x-7,y+6,14,2,'#643a30')
+     }
+   }
+   shape('#412937',-53,0,-53,-46,0,-125,53,-46,53,0)
+   shape('#986447',-41,-43,0,-114,41,-43)
+   shape(roof,-66,-43,0,-141,66,-43,54,-43,0,-120,-54,-43)
+   for(let i=-3;i<=3;i++){
+     const y=-99+Math.abs(i)*15
+     box(i*10-4,y,8,-42-y,glass)
+   }
+   box(-10,-139,20,101,'#73615c')
+   for(let i=0;i<14;i++)box(i%2?-10:-3,-138+i*7,12,5,i%3?'#a98870':'#8e796a')
+   box(-14,-142,28,6,roof)
+ }else{
+   box(-109,-57,218,57,'#243546')
+   shape('#364761',-121,-53,70,-103,115,-55)
+   shape(roof,-129,-52,72,-111,121,-55,109,-55,68,-100,-123,-45)
+   for(let i=-6;i<=6;i++){
+     const x=i*16,y=i<5?-65-x*.27:-68+(i-5)*15
+     box(x-6,y,12,-36-y,glass)
+     box(x-6,-30,12,23,glass)
+   }
+   box(-116,-36,232,5,roof)
+   box(-116,-16,232,4,'#60433a')
+   for(let i=-14;i<=14;i++)box(i*8,-14,2,14,'#60433a')
+ }
+ box(-34,-32,68,32,'#352438')
+ box(-23,-25,46,25,glass);box(-2,-25,4,25,'#5f3f38')
+ box(-40,-3,80,5,roof)
+ for(let i=-10;i<=10;i++){
+   const x=i*11,y=-44+5*Math.cos(i*.9)
+   c.fillStyle=i%3?'#ffdf86':'#fffdeb';c.beginPath();c.arc(x,y,2.2,0,7);c.fill()
+ }
+}
+function village(c,degrees,mode){
+ const a=degrees*Math.PI/180
+ const g=c.createLinearGradient(0,425,0,866)
+ const palette=[['#a4aad3','#ffe5d8','#c0c7e9'],['#9ec5df','#fff','#badbf5'],['#5076a3','#bedaf4','#6694c5']][mode]
+ palette.forEach((color,i)=>g.addColorStop(i*.5,color))
+ c.beginPath();c.moveTo(0,438);c.quadraticCurveTo(460,508,900,429);c.lineTo(900,900);c.lineTo(0,900);c.fillStyle=g;c.fill()
+ // Forest bands below the snowfields move at different radii.
+ for(let j=0;j<3;j++){
+   for(let i=0;i<162;i++){
+     const t=i*Math.PI/81-a
+     if(Math.cos(t)<0)continue
+     const x=450-(528+j*32)*Math.sin(t)
+     if(x< -30||x>930)continue
+     const y=426+Math.cos(t)*50+j*21+11*Math.sin(i*.6+j)
+     const h=19+j*14+Math.sin(19*i)*12
+     c.fillStyle=['#536187','#2c5068','#17384b'][j]
+     c.beginPath();c.moveTo(x-h*.45,y);c.lineTo(x,y-h);c.lineTo(x+h*.45,y);c.fill()
+     if(j===2&&i%2===0)fir(c,x,y+3,h*1.45,mode)
+   }
+ }
+ // Curved tracks, snow banks and the long shadows of the foreground firs.
+ for(let i=0;i<4;i++){
+   const x=[190,360,540,700][i],y=[670,754,710,683][i]
+   for(const d of (i===1?[0]:[-10,10])){
+     c.beginPath();c.moveTo(450+(x-450)*.45,504)
+     c.bezierCurveTo(x+100,559,x-91+d,y-58,x+d,y)
+     c.strokeStyle='#4770a02e';c.lineWidth=i===1?12:5;c.stroke()
+     c.translate(3,3);c.strokeStyle='#ffffff8a';c.lineWidth=2;c.stroke();c.translate(-3,-3)
+   }
+ }
+ const north=Math.cos(a)
+ if(north>.25){
+   const x=450+540*Math.sin(a)
+   deer(c,x-46,547,1);deer(c,x+36,551,.64)
+ }
+ let chimney
+ for(const bearing of [136,184]){
+   const t=bearing*Math.PI/180-a,depth=Math.cos(t)
+   if(depth<.19)continue
+   const x=450-487*Math.sin(t),y=497+depth*32,s=.52+.46*depth
+   c.save();c.translate(x,y);c.scale(s,s);lodge(c,bearing===184,mode);c.restore()
+   if(bearing===184)chimney=[x,y-142*s]
+ }
+ for(const side of [-1,1]){
+   for(let i=0;i<5;i++){
+     const x=450+side*(325+28*i),y=568+i*37+side*16
+     c.fillStyle='#52619b44';c.beginPath();c.ellipse(x-side*52,y,108,9,-side*.094,0,7);c.fill()
+     fir(c,x,y,127+i*30+side*16,mode,i%2===0)
+   }
+ }
+ return chimney
+}
+// A wooded shoulder supports the lift in the south-side views.
+function shoulder(c,mode){
+ const base=['#8182ab','#7faac6','#3a597e'][mode]
+ c.fillStyle=base;c.beginPath();c.moveTo(0,489)
+ c.lineTo(0,465);c.lineTo(174,398);c.lineTo(240,362);c.lineTo(287,362);c.lineTo(448,490);c.fill()
+ c.strokeStyle=['#efd9dd','#fff','#b1c9e2'][mode];c.lineWidth=6
+ c.beginPath();c.moveTo(200,392);c.lineTo(242,361);c.lineTo(285,361);c.lineTo(347,411);c.stroke()
+ for(let i=0;i<46;i++){
+   const x=3+i*8
+   fir(c,x,Math.max(361,487-x*.41)+Math.max(0,x-268)*1.12+Math.sin(i*77)*14,29+15*Math.sin(i*.72),mode)
+ }
+}
+function deer(c,x,y,s){
+ c.save();c.translate(x,y);c.scale(s,s)
+ c.fillStyle='#4d608252';c.beginPath();c.ellipse(5,0,47,5,0,0,7);c.fill()
+ c.lineCap='round';c.lineWidth=5;c.strokeStyle='#674039'
+ for(const j of [-1,1]){
+   c.beginPath();c.moveTo(18*j,-33);c.lineTo(j*14,-17);c.lineTo(17*j,0)
+   c.moveTo(24*j,-33);c.lineTo(j*24,-19);c.lineTo(30*j,-2);c.stroke()
+ }
+ c.fillStyle='#ac6843';c.beginPath();c.ellipse(0,-37,32,15,0,0,7);c.fill()
+ c.lineWidth=14;c.strokeStyle='#ac6843';c.beginPath();c.moveTo(21,-39);c.lineTo(34,-67);c.stroke()
+ c.lineWidth=7;c.strokeStyle='#fff1e0';c.beginPath();c.moveTo(-28,-35);c.lineTo(-35,-46);c.stroke()
+ c.beginPath();c.ellipse(37,-67,15,8,.4,0,7);c.fill()
+ c.beginPath();c.ellipse(27,-76,10,4,.7,0,7);c.fill()
+ c.fillStyle='#231d2c';c.beginPath();c.arc(37,-69,2.5,0,7);c.fill()
+ c.beginPath();c.arc(50,-61,3.4,0,7);c.fill();c.restore()
+}
+function lift(c,t){
+ c.save();c.translate(0,435)
+ const cable=x=>-x*.37+9*Math.sin(x*Math.PI/248)
+ c.strokeStyle='#172d46';c.lineWidth=3;c.beginPath()
+ for(let x=-10;x<=248;x+=2)c.lineTo(x,cable(x))
+ c.stroke()
+ for(const x of [76,205,248]){
+   const y=cable(x)
+   c.fillStyle='#34455c';c.fillRect(x-4,y,8,63-x*.13)
+   c.fillStyle='#192c46';c.fillRect(x-14,y-1,28,6)
+   c.fillStyle='#e9f5ff';c.fillRect(x-14,y-3,28,3)
+ }
+ for(let i=0;i<4;i++){
+   const x=(t*.022+i*73)%292-32
+   if(x>252)continue
+   c.save();c.translate(x,cable(x));c.scale(1-x*.0017,1-x*.0017)
+   c.rotate(.05*Math.sin(t*.002+i))
+   c.beginPath();c.moveTo(0,0);c.lineTo(0,15);c.lineTo(-14,20);c.lineTo(-14,38);c.lineTo(14,38);c.lineTo(14,20);c.lineTo(0,15);c.stroke()
+   c.fillStyle='#b53341';c.fillRect(-15,28,30,10)
+   for(const side of [-1,1]){
+     c.fillStyle=side===1?'#1a6a61':'#faab3d';c.fillRect(side*6-5,24,10,13)
+     c.fillStyle='#182844';c.beginPath();c.arc(side*6,22,5,0,7);c.fill()
+     c.fillRect(side*6-3,37,6,10);c.fillRect(side*6-7,46,16,3)
+   }
+   c.restore()
+ }
+ c.fillStyle='#344158';c.fillRect(222,-95,62,24)
+ c.fillStyle='#ffd77d';c.fillRect(236,-91,35,8)
+ c.fillStyle='#f4f8ff';c.fillRect(217,-102,72,8)
+ c.restore()
+}
+function weather(c,time,chimney,mode,burst){
+ if(mode!==1){
+   for(let i=1;i<=67;i++){
+     const x=i*197%890,y=(i*i*37)%275
+     if(y>143&&Math.abs(x-450)<(y-140)*1.65)continue
+     const r=1.7+1.5*Math.sin(time*.002+i*2.3)
+     c.fillStyle='#fffae7';c.fillRect(x-r,y-.9,2*r,1.8);c.fillRect(x-.9,y-r,.2+1.6,2*r)
+   }
+ }
+ if(chimney){
+   for(let i=0;i<14;i++){
+     const u=(time/4100+i/14)%1
+     c.fillStyle='rgba(255,244,230,'+(.22*(1-u))+')'
+     c.beginPath();c.arc(chimney[0]+u*56+u*9*Math.sin(time/740+u*9),chimney[1]-83*u,4+u*14,0,7);c.fill()
+   }
+ }
+ if(burst>=0&&burst<1){
+   const u=Math.min(1,burst*3)
+   c.save();c.translate(450,285-burst*98);c.scale(u,u)
+   c.globalAlpha=Math.min(1,(1-burst)*3)
+   for(let i=0;i<64;i++){
+     const a=i*Math.PI/32,x=16*Math.sin(a)**3,y=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)
+     c.beginPath();c.arc(9*x,-8*y,4.7+1.4*Math.sin(a*4+time/160),0,7)
+     c.strokeStyle='#982547';c.lineWidth=3;c.stroke()
+     c.fillStyle=i%2?'#fffbc9':'#ffbf63';c.fill()
+   }
    c.restore()
  }
 }
 function globe(){
- page.innerHTML=`<small>Mount Hood • Oregon</small><h1>Our snow globe</h1>
- <div style="margin:0 -18px"><div id="orb"><div id="veil"></div><canvas id="terrain" width="900" height="900"></canvas>${sleigh()}${skiParty()}<canvas id="snow" width="900" height="900"></canvas></div>
- <div class="plinth">Nick ♥ Ellen</div></div>
- <div><button class="pill" id="left" aria-label="Rotate left">←</button> <strong id="bearing"></strong> <button class="pill" id="right" aria-label="Rotate right">→</button></div>
- <button class="cta" id="shakeSnow">Shake it up</button> <button class="pill" id="lights" aria-pressed="true">Aurora on</button>
- <p id="wish" aria-live="polite">Swipe to turn Mount Hood 360°</p>
- <button class="pill" id="pauseSnow">Pause snow</button> <a href="#Home">Back home</a>`
+ page.innerHTML=`<small>Mount Hood • Oregon</small><h1 id="globeTitle">Our snow globe</h1>
+ <div style="margin:0 -18px"><div id="orb" role="img" aria-label="Mount Hood with Ellen snowboarding and Nick and both dogs skiing. Swipe to rotate.">
+ <canvas id="horizon" width="900" height="900"></canvas><div id="veil" hidden>
+ <svg viewBox="0 0 900 450"><defs><linearGradient id="ribbon" x1=".6" x2=".49" y2="1">
+ <stop stop-color="#9164ff" stop-opacity="0"/><stop offset=".54" stop-color="#7f73ff" stop-opacity=".4"/>
+ <stop offset=".92" stop-color="#4bffda" stop-opacity=".65"/><stop offset="1" stop-color="#6bffb7" stop-opacity=".12"/>
+ </linearGradient></defs>
+ <path fill="url(#ribbon)" d="M-140 326Q131 139 235 181T498 144T969 117V-115H-80Z"/>
+ <path fill="url(#ribbon)" opacity=".73" d="M-152 276Q167 82 257 154T555 109T968 108V-80H-95Z"/>
+ </svg></div>
+ <canvas id="terrain" width="900" height="900"></canvas>
+ <canvas id="chairs" width="320" height="510" style="width:35.556%;height:56.667%"></canvas>
+ <canvas id="resort" width="900" height="900"></canvas>
+ ${sleigh()}${skiParty()}<canvas id="snow" width="900" height="900"></canvas>
+ <svg class="glass" viewBox="0 0 900 900" aria-hidden="true"><path d="M81 284Q145 132 310 70Q150 151 81 284M816 283Q870 423 823 564Q897 419 816 283" fill="#fff" opacity=".42"/><path d="M57 315Q103 138 300 47M592 61Q791 128 837 318" fill="none" stroke="#fff" stroke-width="5" opacity=".34"/></svg></div>
+ <button class="plinth" id="memory" aria-label="Open our Mount Hood ski photo"><span>❧</span> Nick <b>♥</b> Ellen <span style="transform:scaleX(-1)">❧</span></button></div>
+ <div id="dial"><button class="pill" id="left" aria-label="Rotate left">←</button>
+ <div class="direction"><strong id="vista"></strong><span id="bearing"></span></div>
+ <button class="pill" id="right" aria-label="Rotate right">→</button></div>
+ <div class="sunset" role="group" aria-label="Mountain light">
+ <button data-mode="1">Daylight</button><button data-mode="0">Alpenglow</button><button data-mode="2">Night</button></div>
+ <div class="globeActions"><button class="cta" id="shakeSnow">Shake it up</button>
+ <button class="pill" id="lights" aria-pressed="true" hidden>Aurora on</button>
+ <button class="pill" id="pauseSnow">Pause</button></div>
+ <p id="wish" aria-live="polite">Swipe for a 360° view · Tap the heart for a memory</p>
+ <a href="#Home">Back home</a>
+ <a id="terrainCredit" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Elevation by USGS via Mapzen Terrain Tiles</a>`
  const orb=$('orb'),ctx=$('snow').getContext('2d'),rand=Math.random
- const flakes=Array.from({length:380},()=>({x:rand()*900,y:rand()*900,r:1+rand()*4,vx:0,vy:0}))
- let last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,drag,turn=0
- let angle=160,pendingAngle=0,rotating=false
+ const mountain=$('terrain').getContext('2d'),resort=$('resort').getContext('2d'),chairs=$('chairs').getContext('2d')
+ const flakes=Array.from({length:225},()=>({x:rand()*900,y:rand()*900,r:.6+rand()**2*4,vx:0,vy:0}))
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let heartTimer,last=0,paused=reduced.matches,drag,turn=0,clock=0,heartAt=-Infinity
+ let angle=160,pendingAngle=0,rotating=false,mode=0,aurora=true,heights,shade,chimney,showLift
  function rotate(delta){
    angle=((angle+delta)%360+360)%360
-   hood($('terrain').getContext('2d'),angle)
-   $('bearing').textContent=['North','Northeast','East','Southeast','South','Southwest','West','Northwest'][Math.round(angle/45)%8]+' · '+Math.round(angle)%360+'°'
+   mountain.clearRect(0,0,900,900)
+   if(heights)drawRelief(mountain,heights,shade,angle*Math.PI/180)
+   else hood(mountain,angle)
+   showLift=Math.max(0,Math.min(1,(angle-90)/24,(242-angle)/24))
+   if(showLift){mountain.globalAlpha=showLift;shoulder(mountain,mode);mountain.globalAlpha=1}
+   resort.clearRect(0,0,900,900)
+   chimney=village(resort,angle,mode)
+   const direction=['North','Northeast','East','Southeast','South','Southwest','West','Northwest'][Math.round(angle/45)%8]
+   const bearing=Math.round(angle)%360
+   $('bearing').textContent=direction+' · '+bearing+'°'
+   $('vista').textContent=bearing>=151&&bearing<=169?'Timberline + Meadows':
+     bearing>=170&&bearing<=207?'Timberline Lodge':bearing>=113&&bearing<=150?'Meadows Lodge':direction+' face'
+   if(paused)paint(0)
  }
- rotate(0)
+ function lighting(next){
+   mode=next
+   for(const button of orb.closest('main').querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',Number(button.dataset.mode)===mode)
+   $('lights').hidden=mode!==2
+   $('veil').hidden=mode!==2||!aurora
+   paintSky($('horizon').getContext('2d'),mode)
+   if(heights)shade=hillshade(heights,mode)
+   rotate(0)
+ }
+ for(const button of page.querySelectorAll('[data-mode]'))button.onclick=()=>{if(Number(button.dataset.mode)!==mode)lighting(Number(button.dataset.mode))}
+ $('memory').onclick=()=>view(7)
  $('left').onclick=()=>rotate(-45)
  $('right').onclick=()=>rotate(45)
  let pending
  function frame(t){
    pending=false
-   if(!orb.isConnected)return
+   if(!orb.isConnected||paused)return
    const dt=Math.min(2,(t-last)/16.67)
    last=t
+   clock+=dt*16.67
+   paint(dt)
+   pending=true;requestAnimationFrame(frame)
+ }
+ function paint(dt){
+   chairs.clearRect(0,0,320,510)
+   if(showLift){chairs.globalAlpha=showLift;lift(chairs,clock)}
    ctx.clearRect(0,0,900,900)
+   weather(ctx,clock,chimney,mode,(clock-heartAt)/3800)
    for(const f of flakes){
      if(!paused){
-       f.x=(900+f.x+dt*(f.vx+Math.sin(t/840+f.y/120)*.6))%900
+       f.x=(900+f.x+dt*(f.vx+Math.sin(clock/840+f.y/120)*.6))%900
        f.y=(900+f.y+dt*(f.vy+.33*f.r))%900
        f.vx*=.966**dt
        f.vy*=.966**dt
      }
-     ctx.fillStyle=f.r>4.7?'#ffdf93':'white'
+     ctx.fillStyle=f.r>4.3?'#ffdf93':'white'
      ctx.globalAlpha=.24+.12*f.r
      ctx.beginPath()
      ctx.arc(f.x,f.y,f.r,0,Math.PI*2)
      ctx.fill()
    }
-   if(!paused){pending=true;requestAnimationFrame(frame)}
+
+   ctx.globalAlpha=1
  }
  function pause(value){
-   const resume=paused&&!value
    paused=value
-   $('pauseSnow').textContent=paused?'Start snow':'Pause snow'
+   $('pauseSnow').textContent=paused?'Play':'Pause'
    orb.classList.toggle('still',paused)
-   if(resume&&!pending){pending=true;requestAnimationFrame(frame)}
+   if(!paused&&!pending){pending=true;requestAnimationFrame(frame)}
  }
+ lighting(0)
  pause(paused)
- frame(0)
+ loadRelief().then(h=>{
+   if(!orb.isConnected)return
+   if(!h){$('terrainCredit').hidden=true;return}
+   heights=h;shade=hillshade(h,mode);rotate(0)
+ })
  $('pauseSnow').onclick=()=>pause(!paused)
  $('lights').onclick=e=>{
-   const off=$('veil').hidden=!$('veil').hidden
-   e.target.textContent=off?'Aurora off':'Aurora on'
-   e.target.setAttribute('aria-pressed',!off)
+   aurora=!aurora
+   $('veil').hidden=!aurora
+   e.target.textContent=aurora?'Aurora on':'Aurora off'
+   e.target.setAttribute('aria-pressed',aurora)
  }
  function swirl(x,y,power){
-   pause(false)
    for(const f of flakes){
      const dx=f.x-x,dy=f.y-y,k=power/(200+Math.hypot(dx,dy))
      f.vx=-dy*k+(rand()-.5)*6
@@ -659,13 +1055,19 @@ function globe(){
  orb.onpointercancel=orb.onpointerup=()=>drag=null
  const wishes=['A kiss under the village lights ♥','One slow dance in the kitchen ♫','A snow day with the pups ❄','Two mugs of cocoa, one blanket ♥']
  $('shakeSnow').onclick=()=>{
-   swirl(450,450,turn%2?-46:46)
+   heartAt=clock
+   clearTimeout(heartTimer)
+   if(paused){
+     heartAt-=1300;paint(0)
+     heartTimer=setTimeout(()=>{
+       if(paused&&orb.isConnected){heartAt=-Infinity;paint(0)}
+     },3600)
+   }
+   else swirl(450,450,turn%2?-46:46)
    $('wish').textContent=wishes[turn++%wishes.length]
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)orb.animate([0,-5,5,-3,3,0].map(a=>({transform:'rotate('+a+'deg)'})),{duration:490})
+   if(!paused&&!reduced.matches)orb.animate([0,-5,5,-3,3,0].map(a=>({transform:'rotate('+a+'deg)'})),{duration:490})
  }
 }
 function render(){modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
 onhashchange=render;render()
 </script></html>
-
-
