@@ -13,7 +13,18 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 @keyframes tilt{0%,55%,100%{transform:rotate(0)}70%,85%{transform:rotate(12deg)}}
 @keyframes love{0%{opacity:0}25%,65%{opacity:1}100%{opacity:0;transform:translateY(-55px)}}
 @keyframes jump{50%{transform:translateY(-19px)}}
+</style><style>
+#orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:14px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:none;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
+#orb:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 6px 8px 16px #dfffff80,inset -6px -10px 25px #79bfff88,inset 0 -4px 5px #fff;background:radial-gradient(ellipse 8% 3% at 33% 8%,#fff9,transparent),radial-gradient(circle at 56% 56%,transparent 58%,#fff3 67%,transparent 69%)}
+#orb .scene{position:absolute;top:20%;left:1%;width:98%;margin:0}
+#orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#orb:before{content:"";position:absolute;inset:66% 0 0;background:linear-gradient(#ecfaff,#84b4d1);border-radius:50% 50% 0 0}
+#veil{position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#51ffd499 34%,#997aff80 44%,transparent 55%,#69ffcd66 68%,transparent 79%);mask-image:linear-gradient(black,transparent 57%);animation:drift 7s ease-in-out alternate infinite}
+@keyframes drift{to{transform:translateX(15%) skewX(-26deg)}}
+.plinth{position:relative;width:min(65vw,39vh,380px);margin:-6% auto 14px;padding:10px 0;letter-spacing:3px;font:small-caps 18px Georgia;color:#ffe4a3;background:linear-gradient(#ad6743,#522338 33%,#39192b 90%,#ae6240);border:2px solid #dbac64;border-radius:20px 20px 9px 9px;box-shadow:0 10px 24px #040e23}
+@media(prefers-reduced-motion:reduce){#veil,#orb *{animation:none!important}}
 </style>
+
 <div id=sky></div><header><b>✦ &nbsp; Ellen’s Village</b><button id=music>♫ Play music</button></header><main id=page></main><nav></nav><dialog id=modal><div style="text-align:right"><button onclick="modal.close()" aria-label="Close">Close ×</button></div><div id=inside></div></dialog>
 <script>
 const photos=[["images/gallery/01-IMG_7712.jpg","Nick and Ellen taking a playful nighttime selfie in Las Vegas","Vegas energy ✨"],["images/gallery/02-IMG_5483.jpg","Nick and Ellen laughing together in a flower garden","Garden party laughs"],["images/gallery/03-IMG_5362.jpg","Nick and Ellen smiling together outdoors","Blue skies &amp; big smiles"],["images/gallery/04-IMG_6395.jpg","Nick and Ellen standing together on dramatic ocean cliffs in Hawaii","Hawaii adventures"],["images/gallery/05-IMG_6305.jpg","Nick and Ellen smiling inside an open-top Jeep","Jeep exploring"],["images/gallery/06-IMG_9248.jpg","Nick and Ellen reflected together in a glowing honeycomb mirror","Sweet as honey"],["images/gallery/07-FullSizeRender.jpg","Nick and Ellen taking a selfie at a Colorado Rockies baseball game","Ballpark silliness"],["images/gallery/08-FullSizeRender.jpg","Nick and Ellen skiing together at Mt. Hood","Mt. Hood snow day"],["images/gallery/09-IMG_4436.jpg","Nick and Ellen sitting on a bench made of skis in a winter scene","Winter wonderland"],["images/gallery/10-7934.jpg","Nick and Ellen wearing loaded backpacks at the trailhead","Packs on, here we go"],["images/gallery/11-6197.jpg","Nick and Ellen leaning together in an elevator mirror","Going up ♥"],["images/gallery/12-5931.jpg","Nick and Ellen beside a giant glowing panda","Our third wheel"],["images/gallery/13-6017.jpg","Nick and Ellen dressed for a night out in black","We clean up nicely"],["images/gallery/14-7719.jpg","Nick and Ellen making faces under pink lights","Neon nonsense"],["images/gallery/15-8323.jpg","Nick and Ellen smiling in a bubbling hot tub","Send more bubbles"],["images/gallery/16-5114.jpg","Nick and Ellen curled up together on the couch","Our favorite seat"],["images/gallery/17-6020.jpg","Nick and Ellen hugging beneath a glowing red heart","Right here ♥"],["images/gallery/18-5828.jpg","Nick and Ellen making silly faces in the car","Very serious people"]]
@@ -194,14 +205,14 @@ function toggle(i){saved=saved.includes(i)?saved.filter(j=>j!==i):[...saved,i];t
 function dateCard(i){let [type,title,desc]=ideas[i];return `<article class="card panel"><small>${type}</small><h2>${title}</h2><p>${desc}</p><button class="pill saved" onclick="toggle(${i})">${saved.includes(i)?'♥ Saved · Remove':'♡ Save date'}</button></article>`}
 function picks(){return ideas.map((_,i)=>i).filter(i=>filter==='All'||filter===ideas[i][0]||filter==='Saved'&&saved.includes(i))}
 function draw(){let a=picks();if(a.length>1)a=a.filter(i=>i!==last);last=a[Math.floor(Math.random()*a.length)];show(dateCard(last))}
-function dates(){page.innerHTML=`<small>Portland • Just us</small><h1>Date night</h1><a class="cta" href="events.html">Explore Portland holiday events ↗</a><p>Check official listings for dates and closures.</p><h2>Our date jar</h2><div>${['All','Cozy','Outside','Saved'].map(x=>`<button class="${filter===x?'pill saved':''}" onclick="filter='${x}';dates()">${x}</button>`).join('')}</div>${picks().length?' <button onclick="draw()">✦ Surprise me</button>':'<p>Tap ♡ on a date to save it here.</p>'}${picks().map(dateCard).join('')}<small>Saved on this device</small>`}
+function dates(){page.innerHTML=`<small>Portland • Just us</small><h1>Date night</h1><a class="cta" href="events.html">Explore Portland events ↗</a><p>Check official listings for dates and closures.</p><h2>Our date jar</h2><div>${['All','Cozy','Outside','Saved'].map(x=>`<button class="${filter===x?'pill saved':''}" onclick="filter='${x}';dates()">${x}</button>`).join('')}</div>${picks().length?' <button onclick="draw()">✦ Surprise me</button>':'<p>Tap ♡ on a date to save it here.</p>'}${picks().map(dateCard).join('')}<small>Saved on this device</small>`}
 function home(){
 let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date.UTC(year,d.getMonth(),d.getDate()))/86400000)
-page.innerHTML=`<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<p style="margin-top:20px;color:#ffda96">Tap us to say hello ♡</p>
+page.innerHTML=`<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<p style="margin-top:20px;color:#ffda96">Tap us to say hello ♡</p><a class="cta" href="#Globe">❄ Enter our snow globe</a>
 <div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
 <a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Memory Match</h2>Find the pairs in our pictures →</a></div>`}
 function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div><a href="gallery.html">Original scrapbook ↗</a>`}
-function games(){page.innerHTML=`<small>Christmas arcade</small><h1>Let’s play</h1><div class="card panel"><h2>Memory Match</h2><p>Six pairs, shuffled from our photos.<br>${best?'Best on this device · '+best+' turns':'Can you find them in 10 turns?'}</p><button class="cta" onclick="match()">Deal the cards</button></div><div class="card panel"><h2>Ornament Pop</h2><p>30 seconds. Catch them before they float away.</p><a href="ornament-pop.html" class="cta">Start popping →</a></div>`}
+function games(){page.innerHTML=`<small>Christmas arcade</small><h1>Let’s play</h1><a class="cta" href="#Globe">❄ Snow globe</a><div class="card panel"><h2>Memory Match</h2><p>Six pairs, shuffled from our photos.<br>${best?'Best on this device · '+best+' turns':'Can you find them in 10 turns?'}</p><button class="cta" onclick="match()">Deal the cards</button></div><div class="card panel"><h2>Ornament Pop</h2><p>30 seconds. Catch them before they float away.</p><a href="ornament-pop.html" class="cta">Start popping →</a></div>`}
 function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function match(){
 let pack=shuffle(photos.slice()).slice(0,6),deck=shuffle(pack.concat(pack)),first=null,turns=0,count=0,lock=false
@@ -219,6 +230,74 @@ line.textContent=turns+(turns===1?' turn • ':' turns • ')+count+'/6 pairs'
 if(count===6){best=best?Math.min(turns,best):turns;try{localStorage.ellenBest=best}catch{}line.textContent='You did it, Ellen! ♥ '+turns+' turns • Best '+best}
 })
 }
-function render(){modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));[home,gallery,dates,games][n]();scrollTo(0,0)}
+function globe(){
+ page.innerHTML=`<small>Mount Hood • Oregon</small><h1>Our snow globe</h1>
+ <div style="margin:0 -18px"><div id="orb"><div id="veil"></div>${scene}<canvas width="900" height="900"></canvas></div>
+ <div class="plinth">Nick ♥ Ellen</div></div>
+ <button class="cta" id="shakeSnow">Shake it up</button> <button class="pill" id="lights" aria-pressed="true">Aurora on</button>
+ <p id="wish" aria-live="polite">Swipe the glass to swirl the snow.<br>Tap the star or say hi to the pups.</p>
+ <button class="pill" id="pauseSnow">Pause snow</button> <a href="#Home">Back home</a>`
+ const orb=$('orb'),ctx=orb.querySelector('canvas').getContext('2d'),rand=Math.random
+ const flakes=Array.from({length:380},()=>({x:rand()*900,y:rand()*900,r:1+rand()*4,vx:0,vy:0}))
+ let last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,drag,turn=0
+ function frame(t){
+   if(!orb.isConnected)return
+   const dt=Math.min(2,(t-last)/16.67)
+   last=t
+   ctx.clearRect(0,0,900,900)
+   for(const f of flakes){
+     if(!paused){
+       f.x=(900+f.x+dt*(f.vx+Math.sin(t/840+f.y/120)*.6))%900
+       f.y=(900+f.y+dt*(f.vy+.33*f.r))%900
+       f.vx*=.966**dt
+       f.vy*=.966**dt
+     }
+     ctx.fillStyle=f.r>4.7?'#ffdf93':'white'
+     ctx.globalAlpha=.24+.12*f.r
+     ctx.beginPath()
+     ctx.arc(f.x,f.y,f.r,0,Math.PI*2)
+     ctx.fill()
+   }
+   if(!paused)requestAnimationFrame(frame)
+ }
+ function pause(value){
+   const resume=paused&&!value
+   paused=value
+   $('pauseSnow').textContent=paused?'Start snow':'Pause snow'
+   if(resume)requestAnimationFrame(frame)
+ }
+ pause(paused)
+ frame(0)
+ $('pauseSnow').onclick=()=>pause(!paused)
+ $('lights').onclick=e=>{
+   const off=$('veil').hidden=!$('veil').hidden
+   e.target.textContent=off?'Aurora off':'Aurora on'
+   e.target.setAttribute('aria-pressed',!off)
+ }
+ function swirl(x,y,power){
+   pause(false)
+   for(const f of flakes){
+     const dx=f.x-x,dy=f.y-y,k=power/(200+Math.hypot(dx,dy))
+     f.vx=-dy*k+(rand()-.5)*6
+     f.vy=dx*k-rand()*8
+   }
+ }
+ orb.onpointerdown=e=>{drag=e.clientX;e.target.setPointerCapture(e.pointerId)}
+ orb.onpointermove=e=>{
+   if(drag==null||Math.abs(e.clientX-drag)<2)return
+   const box=orb.getBoundingClientRect()
+   swirl((e.clientX-box.left)*900/box.width,(e.clientY-box.top)*900/box.height,Math.max(-32,Math.min(32,(e.clientX-drag)*3)))
+   drag=e.clientX
+ }
+ orb.onpointercancel=orb.onpointerup=()=>drag=null
+ const wishes=['A kiss under the village lights ♥','One slow dance in the kitchen ♫','A snow day with the pups ❄','Two mugs of cocoa, one blanket ♥']
+ $('shakeSnow').onclick=()=>{
+   swirl(450,450,turn%2?-46:46)
+   $('wish').textContent=wishes[turn++%wishes.length]
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)orb.animate([0,-5,5,-3,3,0].map(a=>({transform:'rotate('+a+'deg)'})),{duration:490})
+ }
+}
+function render(){modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();scrollTo(0,0)}
 onhashchange=render;render()
 </script></html>
+
