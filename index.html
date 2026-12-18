@@ -23,6 +23,11 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 @keyframes drift{to{transform:translateX(15%) skewX(-26deg)}}
 .plinth{position:relative;width:min(65vw,39vh,380px);margin:-6% auto 14px;padding:10px 0;letter-spacing:3px;font:small-caps 18px Georgia;color:#ffe4a3;background:linear-gradient(#ad6743,#522338 33%,#39192b 90%,#ae6240);border:2px solid #dbac64;border-radius:20px 20px 9px 9px;box-shadow:0 10px 24px #040e23}
 @media(prefers-reduced-motion:reduce){#veil,#orb *{animation:none!important}}
+@keyframes carve{0%,100%{transform:translate(-19px,-10px) rotate(-4deg)}50%{transform:translate(19px,10px) rotate(4deg)}}
+.carve{animation:carve 4s ease-in-out infinite}
+#orb.still .carve{animation-play-state:paused}
+#orb{cursor:grab}
+#orb:active{cursor:grabbing}
 </style>
 
 <div id=sky></div><header><b>✦ &nbsp; Ellen’s Village</b><button id=music>♫ Play music</button></header><main id=page></main><nav></nav><dialog id=modal><div style="text-align:right"><button onclick="modal.close()" aria-label="Close">Close ×</button></div><div id=inside></div></dialog>
@@ -91,14 +96,15 @@ function pup(gold){
  <ellipse cy="-56" rx="20" ry="12" fill="${tan}"/><ellipse cy="-61" rx="10" ry="7" fill="#201c21"/><ellipse cx="-3" cy="-64" rx="3" ry="1.5" fill="white"/></g></g>`
 }
 const family='<ellipse cx="300" cy="323" rx="282" ry="48" fill="url(#ice)"/>'+villager('Tucker',106,pup(false),110)+villager('Ellen',243,person(true),164)+villager('Nick',357,person(false),176)+villager('Blaze',494,pup(true),110)
-const scene=`<svg class="scene" viewBox="0 0 600 408" aria-label="A snowy Christmas village under Mount Hood" role="group">
+const scene=`<svg class="scene" viewBox="0 0 600 408" aria-label="A snowy Christmas village by the Portland skyline" role="group">
 <defs><radialGradient id="light"><stop stop-color="#ffd571" stop-opacity=".66"/><stop offset="1" stop-color="#ffd571" stop-opacity="0"/></radialGradient>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#86acc6"/></linearGradient>
 <g id="fir"><path d="M0 -110L-21 -65H-13L-33 -36H-22L-44 0H44L22 -36H33L13 -65H21Z" fill="#0b3941"/><path d="M0 -110L-21 -65L-3 -75L15 -68L4 -88L21 -65ZM-13 -65L-33 -36L-6 -48L18 -42L0 -57L-16 -50ZM-22 -36L-44 0L-9 -15L35 -3L0 -26L-23 -17Z" fill="#d5e9ef"/></g></defs>
 <circle cx="470" cy="65" r="87" fill="url(#light)"/><circle cx="470" cy="65" r="28" fill="#fff0bf"/>
 ${repeat(33,i=>`<path class="twinkle" style="animation-delay:-${i*.12}s" transform="translate(${i*137%600} ${26+i*41%100}) scale(${.3+i%4*.18})" fill="#ffe6a6" d="M0 -9L2 -2L8 0L2 2L0 9L-2 2L-8 0L-2 -2Z"/>`)}
-<path fill="#52738c" d="M0 170L95 98 147 129 260 40 288 57 306 55 411 137 518 105 600 171V265H0Z"/>
-<path fill="url(#ice)" d="M147 129L260 40 288 57 306 55 411 137 308 87 337 124 276 74 249 116 255 72 212 119 222 91Z"/>
+<g fill="#30496b">${repeat(20,i=>`<g transform="translate(${30*i} ${90+i*43%65})"><rect width="31" height="120"/>${repeat(9,k=>`<rect x="${5+k%3*8}" y="${6+Math.floor(k/3)*10}" width="4" height="6" fill="${(k+i)%3?'#ffc77a':'#68819a'}"/>`)}</g>`)}</g>
+<g stroke="#90d6cb" fill="none"><path stroke-width="7" d="M0 155H600M145 190V55L157 35L169 55V190M384 190V55L396 35L408 55V190"/><path stroke-width="3" d="M0 141Q88 125 157 54Q276 213 396 54Q507 155 600 136"/></g>
+${repeat(48,i=>`<circle cx="${i*13}" cy="150" r="2.5" fill="#ffe1a0"/>`)}
 ${repeat(27,i=>forest(i*24,215,.46+i%5*.11))}
 <path fill="#d8e6ee" d="M0 200Q150 182 300 214T600 190V270H0Z"/>
 ${house(115,232,.85,'#be5545')}${house(470,226,.96,'#956146')}${house(210,248,.68,'#995535')}
@@ -230,17 +236,111 @@ line.textContent=turns+(turns===1?' turn • ':' turns • ')+count+'/6 pairs'
 if(count===6){best=best?Math.min(turns,best):turns;try{localStorage.ellenBest=best}catch{}line.textContent='You did it, Ellen! ♥ '+turns+' turns • Best '+best}
 })
 }
+function skiParty(){
+ return '<svg viewBox="0 0 900 900" style="position:absolute;inset:0;width:100%;pointer-events:none" aria-hidden="true">'+
+ [pup(false),person(true),person(false),pup(true)].map((art,i)=>{
+ const x=[202,360,536,698][i], y=[686,753,720,678][i]
+ return `<g transform="translate(${x} ${y})"><g class="carve" style="animation-delay:-${i*1.3}s">
+ <ellipse rx="76" ry="12" fill="#4978ab55"/>
+ <g stroke-linecap="round" transform="rotate(${i%2?8:-8})">
+ ${i===1?'<path d="M-80 -7Q-72 5 -56 5H57Q75 5 81 -7" stroke="#ac245c" stroke-width="18" fill="none"/>':
+ '<path d="M-66 -6Q-60 1 -53 1H51Q61 1 66 -6M-57 6Q-51 12 -45 12H61Q71 12 76 6" fill="none" stroke="#15345c" stroke-width="7"/>'}
+ ${i===2?'<path d="M-40 -42L-75 0M40 -42L70 0" stroke="#374960" stroke-width="5"/>':''}
+ <g transform="skewX(${i%2?-10:9})">${art.replace('class="wave"','')}</g></g></g></g>`
+ }).join('')+'</svg>'
+}
+function hood(c,degrees){
+ const {sin,cos,PI}=Math, rad=PI/180
+ c.clearRect(0,0,900,900)
+ function poly(color,...points){
+   c.beginPath()
+   for(const [x,y] of points)c.lineTo(x,y)
+   c.closePath();c.fillStyle=c.strokeStyle=color;c.fill();c.stroke()
+ }
+ // Project radial ridges into the rotating view. Draw far facets first.
+ const rings=[]
+ for(let j=0;j<=16;j++){
+   const r=j/16,row=[]
+   for(let i=0;i<=96;i++){
+     const a=i*PI/48,b=a-degrees*rad
+     const ridge=sin(7*a+r*3)+.6*cos(13*a-r*2)+.3*sin(31*a+j*.4)
+     const d=506*r*(1+.068*ridge)
+     const h=j===0?365:365*(1-r)**1.65+Math.sin(PI*r)*36*ridge+
+       48*Math.exp(-((r-.16)**2)/.007)*cos(3*a)+22*sin(a*4)*Math.exp(-7*r)
+     const z=d*cos(b)+36*(1-r)*cos(degrees*rad)
+     row.push([450+d*sin(b)-36*(1-r)*sin(degrees*rad),466-h+.17*z,z])
+   }
+   rings.push(row)
+ }
+ const faces=[]
+ function face(a,b,d){
+   const slope=(b[1]-a[1])*(d[2]-a[2])-(d[1]-a[1])*(b[2]-a[2])
+   const area=(b[0]-a[0])*(d[2]-a[2])-(d[0]-a[0])*(b[2]-a[2])
+   const light=slope/(Math.abs(area)+1)
+   const tint=light>1.25?'#384b71':light>.65?'#5473a0':light>.25?'#85a6ce':light>0?'#bed5ed':light>-.55?'#edf6ff':'#ffe2cc'
+   faces.push([(a[2]+b[2]+d[2])/3,tint,a,b,d])
+ }
+ for(let j=1;j<rings.length;j++)for(let i=0;i<96;i++){
+   const a=rings[j-1],b=rings[j]
+   face(a[i],a[i+1],b[i]);face(b[i],a[i+1],b[i+1])
+ }
+ faces.sort((a,b)=>a[0]-b[0]).forEach(([,color,...p])=>poly(color,...p))
+ const snow=c.createLinearGradient(0,440,0,900)
+ snow.addColorStop(0,'#acc9e6');snow.addColorStop(.48,'#f5fbff');snow.addColorStop(1,'#90b6df')
+ poly(snow,[0,418],[230,464],[510,495],[900,422],[900,900],[0,900])
+ for(let i=0;i<120;i++){
+   const a=i*PI/60-degrees*rad
+   if(cos(a)<0)continue
+   const x=450+495*sin(a),y=454+62*cos(a)+17*sin(i*37),h=30+23*cos(i*13)
+   poly('#1c4b60',[x-h*.32,y],[x,y-h],[x+h*.32,y])
+   poly('#daeeff',[x-h*.24,y-h*.38],[x,y-h],[x+h*.18,y-h*.48],[x,y-h*.6])
+ }
+ for(const [name,bearing] of [['Timberline Lodge',184],['Meadows Lodge',136]]){
+   const a=(bearing-degrees)*rad
+   if(cos(a)<.22)continue
+   c.save();c.translate(450+430*sin(a),455+75*cos(a))
+   const timber=bearing===184
+   c.fillStyle=timber?'#754636':'#244359';c.fillRect(-117,-66,234,66)
+   poly('#fff7e7',[-128,-64],[-101,-91],[101,-91],[128,-64])
+   for(let k=-5;k<=5;k++){
+     c.fillStyle='#ffcf71';c.fillRect(k*20-6,-54,13,18);c.fillRect(k*20-6,-26,13,16)
+   }
+   if(timber){
+     poly('#494359',[-56,-52],[0,-141],[56,-52])
+     poly('#fefaff',[-62,-52],[0,-150],[62,-52],[49,-52],[0,-127],[-49,-52])
+     c.fillStyle='#8a6958';c.fillRect(-12,-148,24,148)
+   }else{
+     poly('#506884',[-127,-64],[108,-116],[127,-64])
+     poly('white',[-132,-66],[110,-121],[113,-110],[-130,-56])
+   }
+   c.fillStyle='#112d45';c.beginPath();c.roundRect(-127,-10,254,43,12);c.fill()
+   c.fillStyle='#fff1cb';c.font='bold 26px sans-serif';c.textAlign='center';c.fillText(name,0,20)
+   c.restore()
+ }
+}
 function globe(){
  page.innerHTML=`<small>Mount Hood • Oregon</small><h1>Our snow globe</h1>
- <div style="margin:0 -18px"><div id="orb"><div id="veil"></div>${scene}<canvas width="900" height="900"></canvas></div>
+ <div style="margin:0 -18px"><div id="orb"><div id="veil"></div><canvas id="terrain" width="900" height="900"></canvas>${skiParty()}<canvas id="snow" width="900" height="900"></canvas></div>
  <div class="plinth">Nick ♥ Ellen</div></div>
+ <div><button class="pill" id="left" aria-label="Rotate left">←</button> <strong id="bearing"></strong> <button class="pill" id="right" aria-label="Rotate right">→</button></div>
  <button class="cta" id="shakeSnow">Shake it up</button> <button class="pill" id="lights" aria-pressed="true">Aurora on</button>
- <p id="wish" aria-live="polite">Swipe the glass to swirl the snow.<br>Tap the star or say hi to the pups.</p>
+ <p id="wish" aria-live="polite">Swipe to turn Mount Hood 360°</p>
  <button class="pill" id="pauseSnow">Pause snow</button> <a href="#Home">Back home</a>`
- const orb=$('orb'),ctx=orb.querySelector('canvas').getContext('2d'),rand=Math.random
+ const orb=$('orb'),ctx=$('snow').getContext('2d'),rand=Math.random
  const flakes=Array.from({length:380},()=>({x:rand()*900,y:rand()*900,r:1+rand()*4,vx:0,vy:0}))
  let last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,drag,turn=0
+ let angle=160
+ function rotate(delta){
+   angle=((angle+delta)%360+360)%360
+   hood($('terrain').getContext('2d'),angle)
+   $('bearing').textContent=['North','Northeast','East','Southeast','South','Southwest','West','Northwest'][Math.round(angle/45)%8]+' · '+Math.round(angle)%360+'°'
+ }
+ rotate(0)
+ $('left').onclick=()=>rotate(-45)
+ $('right').onclick=()=>rotate(45)
+ let pending
  function frame(t){
+   pending=false
    if(!orb.isConnected)return
    const dt=Math.min(2,(t-last)/16.67)
    last=t
@@ -258,13 +358,14 @@ function globe(){
      ctx.arc(f.x,f.y,f.r,0,Math.PI*2)
      ctx.fill()
    }
-   if(!paused)requestAnimationFrame(frame)
+   if(!paused){pending=true;requestAnimationFrame(frame)}
  }
  function pause(value){
    const resume=paused&&!value
    paused=value
    $('pauseSnow').textContent=paused?'Start snow':'Pause snow'
-   if(resume)requestAnimationFrame(frame)
+   orb.classList.toggle('still',paused)
+   if(resume&&!pending){pending=true;requestAnimationFrame(frame)}
  }
  pause(paused)
  frame(0)
@@ -286,7 +387,7 @@ function globe(){
  orb.onpointermove=e=>{
    if(drag==null||Math.abs(e.clientX-drag)<2)return
    const box=orb.getBoundingClientRect()
-   swirl((e.clientX-box.left)*900/box.width,(e.clientY-box.top)*900/box.height,Math.max(-32,Math.min(32,(e.clientX-drag)*3)))
+   rotate((drag-e.clientX)*180/box.width)
    drag=e.clientX
  }
  orb.onpointercancel=orb.onpointerup=()=>drag=null
@@ -300,4 +401,3 @@ function globe(){
 function render(){modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();scrollTo(0,0)}
 onhashchange=render;render()
 </script></html>
-
