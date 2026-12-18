@@ -1,249 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#153f3d" />
-  <title>Christmas Events 🎄 | Ellen</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap');
-    :root { --ink:#30254b; --purple:#6f4bd8; --pink:#ff5b9d; --mint:#61d8bd; --yellow:#ffe27a; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; color:var(--ink);
-      font-family:"Baloo 2",system-ui,sans-serif;
-      background:
-        radial-gradient(circle at 8% 8%,#ffe89c 0 4%,transparent 4.5%),
-        radial-gradient(circle at 90% 12%,#ffc5df 0 6%,transparent 6.5%),
-        linear-gradient(145deg,#fff8fb,#eee7ff 50%,#dff7ff);
-    }
-    body::before {
-      content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
-      background-image:radial-gradient(circle,#fff 0 3px,transparent 4px);
-      background-size:90px 90px; animation:drift 12s linear infinite;
-    }
-    .wrap { width:min(1080px,92vw); margin:auto; padding:26px 0 70px; position:relative; }
-    .back {
-      display:inline-flex; align-items:center; gap:8px; padding:10px 17px;
-      color:white; text-decoration:none; background:var(--purple); border:3px solid var(--ink);
-      border-radius:999px; box-shadow:0 5px 0 var(--ink); font-weight:800;
-      transition:.2s transform;
-    }
-    .back:active { transform:translateY(4px); box-shadow:0 1px 0 var(--ink); }
-    header { text-align:center; padding:22px 0 30px; }
-    h1 {
-      margin:0; font-size:clamp(2.8rem,10vw,6rem); line-height:.92; color:white;
-      -webkit-text-stroke:3px var(--ink); paint-order:stroke fill;
-      text-shadow:0 7px 0 var(--pink),0 12px 0 var(--purple);
-      animation:bob 2s ease-in-out infinite;
-    }
-    .subtitle { margin:22px auto 0; max-width:650px; font-size:1.18rem; font-weight:700; }
-    .updated {
-      display:inline-block; margin-top:12px; padding:5px 12px; border-radius:999px;
-      background:white; border:2px solid var(--ink); font-size:.85rem; font-weight:800;
-    }
-
-    .filters {
-      margin:0 auto 26px; padding:18px; border:4px solid var(--ink); border-radius:24px;
-      background:rgba(255,255,255,.88); box-shadow:0 7px 0 var(--ink);
-    }
-    .filter-title { margin:0 0 11px; font-size:1.12rem; font-weight:800; }
-    .filter-row { display:flex; flex-wrap:wrap; align-items:end; gap:10px; }
-    .date-field { display:grid; gap:4px; font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
-    input[type="date"] {
-      min-height:44px; padding:8px 12px; color:var(--ink); background:white;
-      border:3px solid var(--ink); border-radius:13px; font:700 1rem "Baloo 2",system-ui,sans-serif;
-    }
-    .filter-btn {
-      min-height:44px; padding:8px 14px; color:var(--ink); background:var(--button,#fff);
-      border:3px solid var(--ink); border-radius:13px; font:800 .95rem "Baloo 2",system-ui,sans-serif;
-      cursor:pointer; box-shadow:0 3px 0 var(--ink); transition:.15s transform,.15s box-shadow;
-    }
-    .filter-btn:active,.filter-btn.active { transform:translateY(3px); box-shadow:0 0 0 var(--ink); background:var(--purple); color:white; }
-    .filter-status { margin:13px 0 0; font-weight:800; color:#594878; }
-    .card[hidden] { display:none; }
-    .empty {
-      display:none; grid-column:1/-1; padding:30px; text-align:center; font-size:1.3rem;
-      font-weight:800; background:white; border:4px dashed var(--purple); border-radius:24px;
-    }
-    .empty.show { display:block; }
-
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-    .card {
-      position:relative; overflow:hidden; padding:24px; min-height:245px;
-      border:4px solid var(--ink); border-radius:28px; background:var(--card);
-      box-shadow:0 9px 0 var(--ink),0 18px 28px rgba(48,37,75,.14);
-      transition:.22s transform,.22s box-shadow;
-    }
-    .card:hover { transform:translateY(-5px) rotate(-.5deg); box-shadow:0 14px 0 var(--ink),0 24px 32px rgba(48,37,75,.16); }
-    .card::after { content:attr(data-emoji); position:absolute; right:-10px; bottom:-30px; font-size:100px; opacity:.19; transform:rotate(-8deg); }
-    .tag { display:inline-block; padding:5px 11px; border:2px solid var(--ink); border-radius:999px; background:white; font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
-    h2 { margin:15px 0 8px; font-size:1.8rem; line-height:1; }
-    .meta { font-weight:800; color:#594878; }
-    .card p { margin:9px 0 18px; line-height:1.35; }
-    .go {
-      position:relative; z-index:2; display:inline-flex; padding:9px 14px; color:white;
-      background:var(--ink); border-radius:12px; text-decoration:none; font-weight:800;
-    }
-    .note {
-      margin:34px auto 0; padding:18px 22px; max-width:760px; text-align:center;
-      background:white; border:3px dashed var(--purple); border-radius:22px; font-weight:700;
-    }
-    .pdx { position:fixed; right:3vw; top:3vh; font-size:38px; animation:spin 8s linear infinite; }
-    @keyframes bob { 50% { transform:translateY(-7px) rotate(1deg); } }
-    @keyframes drift { to { background-position:90px 180px; } }
-    @keyframes spin { 50% { transform:rotate(12deg) scale(1.15); } }
-    @media(max-width:720px) {
-      .grid { grid-template-columns:1fr; }
-      .card { min-height:0; }
-      .pdx { display:none; }
-    }
-    @media(prefers-reduced-motion:reduce) { * { animation:none!important; } }
-  
-    /* Halloween theme */
-    :root { --ink:#261639; --purple:#7432a3; --pink:#ff8927; --mint:#94d5bd; --yellow:#ffcc75; }
-    body { background:radial-gradient(circle at 87% 9%,#ffe2a5 0 4%,transparent 4.5%),linear-gradient(150deg,#130d25,#3c2355 55%,#5b2841);color:#ffedda; }
-    body::before { opacity:.18; }
-    .back {background:#f58225;}
-    .filters {background:#f8e9ff;color:#261639;}
-    .updated {background:#ffdc9a;color:#261639;}
-    .filter-status,.meta {color:#5c4170;}
-    .card {color:#261639;}
-    .card::after {opacity:.24;}
-    .note {background:#f5e6ff;color:#261639;}
-    h1 {text-shadow:0 7px 0 #f58225,0 12px 0 #7432a3;}
-    .subtitle {color:#ffdbb5;}
-  
-/* Get Well Soon, Ellen — November 2026 */
-:root {--ink:#35536a!important;--pink:#ff91b8!important;--purple:#8d8ce4!important;--yellow:#ffe7a1!important;--mint:#a5ead6!important;}
-body {color:#35536a!important;background:radial-gradient(circle at 12% 12%,#fff3bb 0 5%,transparent 5.5%),radial-gradient(circle at 88% 15%,#ffd9e8 0 7%,transparent 7.5%),linear-gradient(145deg,#fff9f8,#e8f8f1 55%,#e4eeff)!important;}
-h1 {color:#fff!important;text-shadow:0 6px 0 #ff91b8,0 11px 0 #8d8ce4,0 16px 24px #b8d3d9!important;}
-.halloween-decor,.spooky-decor,.ghost-game-link,.game-link {display:none!important;}
-.back {background:#8d8ce4!important;color:#fff!important;}
-.subtitle {color:#43657a!important;}
-.getwell-note {position:relative;z-index:12;margin:12px auto;padding:10px 17px;max-width:460px;border-radius:22px;border:3px solid #8d8ce4;background:#ffffffed;color:#43657a;font-weight:800;text-align:center;box-shadow:0 5px 0 #d7caef;}
-.getwell-nav {position:relative;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:15px auto;}
-.getwell-nav a {display:inline-block;background:#fff;border:3px solid #8d8ce4;border-radius:999px;color:#35536a;text-decoration:none;padding:8px 14px;font-weight:800;box-shadow:0 4px 0 #cbd7e8;}
-.getwell-nav a:focus-visible {outline:3px solid #ff82a7;outline-offset:3px;}
-@media(prefers-reduced-motion:reduce){.sparkles,.floater,.phrase,.balloon{animation:none!important;}}
-
-.filters{background:#ffffffeb!important;color:#35536a!important}.updated{background:#fff3bb!important;color:#35536a!important}.card{color:#35536a!important}.note{background:#fff!important;color:#35536a!important}.filter-status,.meta{color:#53758b!important}
-
-/* Christmas 2026 seasonal makeover */
-:root{--pink:#cf283e;--purple:#176348;--yellow:#f2cb70;--ink:#19372f}
-body{background:radial-gradient(circle at 82% 12%,#fff6cb 0 5%,transparent 5.5%),linear-gradient(140deg,#153f3d 0%,#12614f 55%,#9d253f 100%);color:#fff5df}
-.christmas-snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:#fff;opacity:.7;font-size:clamp(26px,6vw,54px);word-spacing:10vw;line-height:22vh;text-shadow:0 0 15px #fff9;animation:xSnow 10s linear infinite}
-@keyframes xSnow{to{transform:translateY(20vh)}}
-h1{text-shadow:0 6px 0 #c5293b,0 12px 0 #1d7758,0 18px 25px #0006!important}
-.back,.getwell-nav a,.game-link,.holiday-link{background:#c82b3e!important;color:white!important;border-color:#f4d990!important}
-.subtitle,.getwell-note{color:#fff7e8}
-.updated,.filters,.note{background:#fff8e7;color:#214a3c}
-.photo:nth-child(3n+1){--frame:#f4c9c9!important}.photo:nth-child(3n+2){--frame:#b5dec9!important}.photo:nth-child(3n){--frame:#f9e7a5!important}
-.photo{border-color:#f8dc91!important}.photo figcaption,.card{color:#19372f}
-.card{border-color:#244d40;background:var(--card)}
-.meta,.filter-status{color:#476256}
-.holiday-link{display:inline-block;padding:8px 18px;border:3px solid #f4d990;border-radius:999px;text-decoration:none;font-weight:800;margin:8px 3px;box-shadow:0 4px #143b32}
-@media(prefers-reduced-motion:reduce){.christmas-snow{animation:none}}
-
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#0b1b32"><title>Portland events • Ellen’s Village</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff4db;background:radial-gradient(ellipse at 50% 38%,#24485a,transparent 65%),#0b1b32;background-attachment:fixed;font:16px/1.5 system-ui;text-align:center}button,a,input{font:inherit;color:inherit;touch-action:manipulation}button,a{cursor:pointer;text-decoration:none;border:none;background:none;padding:10px}button:active,a:active{transform:scale(.96)}header,main,nav{max-width:680px;margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between}header{padding:10px 18px}small,header b{font: bold 11px system-ui;letter-spacing:2px;color:#ffda96;text-transform:uppercase}header button,.pill{background:#ffffff10;border:1px solid #ffffff30;border-radius:32px;font-size:14px;padding:8px 14px}main{padding:12px 18px calc(110px + env(safe-area-inset-bottom))}h1,h2,h3{font:normal 42px/1.06 Georgia;margin:12px 0}h2{font-size:28px}h3{font-size:21px}h1 em{color:#ffda96;font-size:1.35em}p{margin:10px auto 18px;color:#e0e8ea}nav{position:fixed;bottom:0;left:0;right:0;background:#0b1b32f7;border-top:1px solid #ffffff26;z-index:3;padding:4px 4px env(safe-area-inset-bottom);border-radius:24px 24px 0 0}nav a{flex:1;font-size:12px;color:#bdd2db}nav svg{display:block;margin:auto auto 3px}nav [aria-current]{color:#ffcf80}#sky{pointer-events:none;position:fixed;inset:0;overflow:hidden}i{position:absolute;background:white;border-radius:100%;animation:snow linear infinite}@keyframes snow{from{transform:translate(0,-5vh)}to{transform:translate(45px,105vh)}}@keyframes glow{to{opacity:.42}}.twinkle{animation:glow 2s infinite alternate}.scene{display:block;width:calc(100% + 36px);margin:-22px -18px -12px;pointer-events:none}.cta{display:inline-block;background:#a52c40;border:1px solid #ffab85;box-shadow:0 6px 24px #08152970,inset 0 0 0 3px #942339;border-radius:40px;padding:13px 24px;font-weight:650;color:#fff6e3}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.card{background:#153348;border:1px solid #e8c78d47;border-radius:20px;padding:16px;overflow:hidden}.photo{background:#fff5db;color:#542d25;border-radius:5px;padding:7px;font:17px Georgia}.photo img,.board img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:8px}.photo:nth-child(odd){rotate:-2deg}.photo:nth-child(even){rotate:2deg}.panel{margin:15px 0;padding:24px 16px}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px auto;max-width:430px}.board button{border-radius:10px;background:radial-gradient(#bc4551,#791c32);border:1px solid #eabe85;padding:0;aspect-ratio:1;overflow:hidden;font-size:28px}.board img{margin:0}.board :disabled{opacity:.55}dialog{border:1px solid #f4c782;background:#fff5df;color:#512635;border-radius:19px;padding:18px;width:min(92%,470px)}dialog::backdrop{background:#020918cf}dialog p{color:inherit}dialog img{max-width:100%;max-height:54dvh;border-radius:8px}.letter{font:21px/1.5 Georgia;text-align:left;padding:0 10px}input{background:#0b2135;border:1px solid #ffffff44;border-radius:14px;padding:12px;width:100%}.saved{color:#ffbd9d}.wide{grid-column:1/-1}.hero{font-size:clamp(35px,9vw,58px)}@media(prefers-reduced-motion:reduce){*{animation:none!important}#sky{display:none}}
+dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-events:all;cursor:pointer}.pal *{pointer-events:none}.pal>rect{pointer-events:all}.pal:focus-visible rect:last-of-type{stroke:white;stroke-width:5}
+.breathe{animation:bob 2.5s ease-in-out infinite alternate}
+.wave{animation:wave 5s ease-in-out infinite}.wag{animation:wag .38s ease-in-out infinite alternate}
+.tilt{transform-origin:0 -48px;animation:tilt 4s ease-in-out infinite}
+.pal:nth-child(even) .wave,.pal:nth-child(even) .tilt{animation-delay:-2s}
+.love{opacity:0}.happy .love{opacity:1;animation:love 1.8s both}.happy .jump{animation:jump .45s ease-out 2}
+@keyframes bob{to{transform:translateY(-4px)}}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%,86%{transform:rotate(-106deg)}78%,94%{transform:rotate(-76deg)}}
+@keyframes wag{to{transform:rotate(36deg)}}
+@keyframes tilt{0%,55%,100%{transform:rotate(0)}70%,85%{transform:rotate(12deg)}}
+@keyframes love{0%{opacity:0}25%,65%{opacity:1}100%{opacity:0;transform:translateY(-55px)}}
+@keyframes jump{50%{transform:translateY(-19px)}}
 </style>
-</head>
-<body>
-<div class="christmas-snow" aria-hidden="true">❄️　✦　❄️　✧　❄️　✦　❄️</div>
-  <div class="pdx" aria-hidden="true">🎄❄️</div>
-  <div class="wrap">
-    <a class="back" href="index.html">← Back to Ellen &amp; the pups</a>
-    <header>
-      <h1>Christmas<br>Fun Finder! 🎄</h1>
-      <p class="subtitle">Portland's sparkling lights, festive walks and holiday adventures for Christmas 2026.</p>
-      <span class="updated">Updated November 29, 2026 · Happy holidays! 🎁</span>
-    </header>
-    <section class="filters" aria-label="Filter events by date">
-      <p class="filter-title">📅 When do you want to have fun?</p>
-      <div class="filter-row">
-        <label class="date-field">Pick a date
-          <input id="eventDate" type="date" min="2026-11-29" max="2027-01-03" />
-        </label>
-        <button class="filter-btn active" data-filter="all" style="--button:#fff">All events</button>
-        <button class="filter-btn" data-filter="today" style="--button:#ffc8dc">Today</button>
-        <button class="filter-btn" data-filter="week" style="--button:#bfeee4">Next 7 days</button>
-        <button class="filter-btn" data-filter="weekend" style="--button:#ffe3a1">Next weekend</button>
-      </div>
-      <p class="filter-status" id="filterStatus" aria-live="polite">Showing Christmas and holiday events, November 29–January 3.</p>
-    </section>
-    <main class="grid">
-<article class="card" data-start="2026-11-29" data-end="2027-01-03" style="--card:#fae8db" data-emoji="✨"><span class="tag">Holiday lights</span><h2>Oregon ZooLights</h2><div class="meta">Nov 20–Jan 3 · Oregon Zoo</div><p>Walk through dazzling light displays at the zoo. Check the calendar for closed nights and tickets.</p><a class="go" target="_blank" rel="noopener" href="https://www.oregonzoo.org/lights">Official details ↗</a></article>
-<article class="card" data-start="2026-11-29" data-end="2026-12-30" style="--card:#d7efdb" data-emoji="🕯️"><span class="tag">Choirs &amp; lights</span><h2>The Grotto Festival of Lights</h2><div class="meta">Nov 27–Dec 30 · Northeast Portland</div><p>Holiday lights and nightly choral performances. Closed December 25.</p><a class="go" target="_blank" rel="noopener" href="https://thegrotto.org/christmas/">Official details ↗</a></article>
-<article class="card" data-start="2026-11-29" data-end="2026-12-31" style="--card:#fff1c5" data-emoji="🚗"><span class="tag">Drive-through lights</span><h2>Winter Wonderland at PIR</h2><div class="meta">Nov 27–Dec 31 · Portland International Raceway</div><p>Drive through a spectacular holiday light show. Check for special-event nights.</p><a class="go" target="_blank" rel="noopener" href="https://winterwonderlandportland.com/">Official details ↗</a></article>
-<article class="card" data-start="2026-12-15" data-end="2026-12-31" style="--card:#e2ecff" data-emoji="🏠"><span class="tag">Free holiday lights</span><h2>Peacock Lane</h2><div class="meta">Dec 15–31 · SE Portland · 6 PM nightly</div><p>Walk among beautifully decorated neighborhood homes and classic holiday displays.</p><a class="go" target="_blank" rel="noopener" href="https://www.travelportland.com/events/holidays/">Official details ↗</a></article>
-<article class="card" data-start="2026-11-29" data-end="2026-12-23" style="--card:#fae8db" data-emoji="⛵"><span class="tag">Christmas boats</span><h2>Christmas Ships Parade</h2><div class="meta">Late Nov–Dec 23 · Portland waterways</div><p>Watch decorated boats cruise the Columbia and Willamette. Route and dates vary nightly.</p><a class="go" target="_blank" rel="noopener" href="https://www.christmasships.org/">Official details ↗</a></article>
-<article class="card" data-start="2026-11-29" data-end="2026-12-27" style="--card:#d7efdb" data-emoji="🚂"><span class="tag">Holiday train</span><h2>Holiday Express</h2><div class="meta">Nov 27–Dec 27 · Oregon Rail Heritage Center</div><p>Ride a festive train behind a vintage steam locomotive. Check departure dates.</p><a class="go" target="_blank" rel="noopener" href="https://orhf.org/holiday-express/">Official details ↗</a></article>
-<article class="card" data-start="2026-11-29" data-end="2026-12-31" style="--card:#fff1c5" data-emoji="🎄"><span class="tag">Christmas decor</span><h2>Pioneer Courthouse Square Tree</h2><div class="meta">Through December · Downtown Portland</div><p>Visit the city's illuminated Christmas tree and take holiday photos.</p><a class="go" target="_blank" rel="noopener" href="https://www.thesquarepdx.org/">Official details ↗</a></article>
-<article class="card" data-start="2026-11-29" data-end="2026-12-31" style="--card:#e2ecff" data-emoji="🎁"><span class="tag">Festive inspiration</span><h2>More Portland Holiday Events</h2><div class="meta">November–December · Around Portland</div><p>Find Christmas shows, holiday markets and seasonal pop-up experiences.</p><a class="go" target="_blank" rel="noopener" href="https://www.travelportland.com/events/holidays/">Official details ↗</a></article>
-<div class="empty" id="emptyState">No holiday listings on that date — try another! ❄️</div></main>
-    <div class="note">Events and operating nights can change. Confirm the schedule and tickets on the linked organizer pages before heading out.</div>
-  </div>
-  <script>
-    const cards = [...document.querySelectorAll(".card")];
-    const dateInput = document.getElementById("eventDate");
-    const status = document.getElementById("filterStatus");
-    const empty = document.getElementById("emptyState");
-    const buttons = [...document.querySelectorAll("[data-filter]")];
 
-    function localISO(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, "0");
-      const d = String(date.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function showRange(from, to, label) {
-      let visible = 0;
-      cards.forEach(card => {
-        const matches = card.dataset.start <= to && card.dataset.end >= from;
-        card.hidden = !matches;
-        if (matches) visible++;
-      });
-      empty.classList.toggle("show", visible === 0);
-      status.textContent = `${label} · ${visible} ${visible === 1 ? "pick" : "picks"} shown.`;
-    }
-
-    function activate(name) {
-      buttons.forEach(button => button.classList.toggle("active", button.dataset.filter === name));
-    }
-
-    dateInput.addEventListener("change", () => {
-      if (!dateInput.value) return;
-      activate("");
-      const label = new Date(dateInput.value + "T12:00:00").toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric"});
-      showRange(dateInput.value, dateInput.value, label);
-    });
-
-    buttons.forEach(button => button.addEventListener("click", () => {
-      const mode = button.dataset.filter;
-      activate(mode);
-      dateInput.value = "";
-      if (mode === "all") {
-        cards.forEach(card => card.hidden = false);
-        empty.classList.remove("show");
-        status.textContent = "Showing Christmas and holiday events, November 29–January 3.";
-        return;
-      }
-      const today = new Date();
-      if (mode === "today") {
-        const iso = localISO(today);
-        showRange(iso, iso, "Today");
-      } else if (mode === "week") {
-        const end = new Date(today);
-        end.setDate(end.getDate() + 6);
-        showRange(localISO(today), localISO(end), "Next 7 days");
-       } else if (mode === "weekend") {
-        const saturday = new Date(today);
-        const daysToSat = (6 - today.getDay() + 7) % 7;
-        saturday.setDate(saturday.getDate() + daysToSat);
-        const sunday = new Date(saturday); sunday.setDate(sunday.getDate() + 1);
-        showRange(localISO(saturday), localISO(sunday), "Next weekend");
-      }
-    }));
-  </script>
-</body>
-</html>
+<style>
+article{text-align:left;margin:14px auto}article a{color:#ffda96;padding:0;display:inline-block}article p{margin-bottom:10px}.meta{color:#b6d9e6}input{color-scheme:dark;max-width:100%}.pill{margin:3px}button[aria-pressed=true]{background:#ffda96;color:#10263a}#sky{z-index:-1}
+</style><div id=sky></div><header><b>✦ Ellen’s Village</b><a href="index.html#Dates">← Date night</a></header>
+<main><small id=now></small><h1>Portland events</h1>
+<div id=filters><button class=pill>Today</button><button class=pill>Weekend</button><button class=pill>Next 7 days</button><button class=pill>Next 30 days</button></div>
+<label>Pick a day <input class=pill type=date id=pick></label>
+<p id=statusLine aria-live=polite></p>
+<section id=list></section>
+<a class=cta href="https://www.travelportland.com/events/">More Portland events ↗</a>
+<p>Seasonal windows may include dark nights. Check the organizer’s calendar before heading out.</p></main>
+<template id=season><article class="card" data-start="2026-11-29" data-end="2027-01-03" style="--card:#fae8db" data-emoji="✨"><span class="tag">Holiday lights</span><h2>Oregon ZooLights</h2><div class="meta">Nov 20–Jan 3 · Oregon Zoo</div><p>Walk through dazzling light displays at the zoo. Check the calendar for closed nights and tickets.</p><a class="go" target="_blank" rel="noopener" href="https://www.oregonzoo.org/lights">Official details ↗</a></article><article class="card" data-start="2026-11-29" data-end="2026-12-30" style="--card:#d7efdb" data-emoji="🕯️"><span class="tag">Choirs &amp; lights</span><h2>The Grotto Festival of Lights</h2><div class="meta">Nov 27–Dec 30 · Northeast Portland</div><p>Holiday lights and nightly choral performances. Closed December 25.</p><a class="go" target="_blank" rel="noopener" href="https://thegrotto.org/christmas/">Official details ↗</a></article><article class="card" data-start="2026-11-29" data-end="2026-12-31" style="--card:#fff1c5" data-emoji="🚗"><span class="tag">Drive-through lights</span><h2>Winter Wonderland at PIR</h2><div class="meta">Nov 27–Dec 31 · Portland International Raceway</div><p>Drive through a spectacular holiday light show. Check for special-event nights.</p><a class="go" target="_blank" rel="noopener" href="https://winterwonderlandportland.com/">Official details ↗</a></article><article class="card" data-start="2026-12-15" data-end="2026-12-31" style="--card:#e2ecff" data-emoji="🏠"><span class="tag">Free holiday lights</span><h2>Peacock Lane</h2><div class="meta">Dec 15–31 · SE Portland · 6 PM nightly</div><p>Walk among beautifully decorated neighborhood homes and classic holiday displays.</p><a class="go" target="_blank" rel="noopener" href="https://www.travelportland.com/events/holidays/">Official details ↗</a></article><article class="card" data-start="2026-11-29" data-end="2026-12-23" style="--card:#fae8db" data-emoji="⛵"><span class="tag">Christmas boats</span><h2>Christmas Ships Parade</h2><div class="meta">Late Nov–Dec 23 · Portland waterways</div><p>Watch decorated boats cruise the Columbia and Willamette. Route and dates vary nightly.</p><a class="go" target="_blank" rel="noopener" href="https://www.christmasships.org/">Official details ↗</a></article><article class="card" data-start="2026-11-29" data-end="2026-12-27" style="--card:#d7efdb" data-emoji="🚂"><span class="tag">Holiday train</span><h2>Holiday Express</h2><div class="meta">Nov 27–Dec 27 · Oregon Rail Heritage Center</div><p>Ride a festive train behind a vintage steam locomotive. Check departure dates.</p><a class="go" target="_blank" rel="noopener" href="https://orhf.org/holiday-express/">Official details ↗</a></article><article class="card" data-start="2026-11-29" data-end="2026-12-31" style="--card:#fff1c5" data-emoji="🎄"><span class="tag">Christmas decor</span><h2>Pioneer Courthouse Square Tree</h2><div class="meta">Through December · Downtown Portland</div><p>Visit the city's illuminated Christmas tree and take holiday photos.</p><a class="go" target="_blank" rel="noopener" href="https://www.thesquarepdx.org/">Official details ↗</a></article></template>
+<script>
+const $=id=>document.getElementById(id)
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+$('sky').innerHTML=repeat(65,i=>`<i style="left:${Math.random()*110-10}%;width:${1+i%4}px;aspect-ratio:1;opacity:.52;animation-duration:${7+i%13}s;animation-delay:-${i}s"></i>`)
+const portland=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'})
+const add=(iso,n)=>new Date(Date.parse(iso)+86400000*n).toISOString().slice(0,10)
+const label=d=>new Date(d).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'})
+const buttons=[...$('filters').children], pick=$('pick')
+let mode=2,today
+function update(m=mode){
+ today=portland.format(new Date())
+ pick.min=today
+ if(m===4 && (!pick.value||pick.value<today))m=2
+ mode=m
+ if(m!==4)pick.value=''
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+ $('now').textContent='Portland • '+label(today)
+ const day=new Date(today).getUTCDay()
+ const start=mode===4?pick.value:mode===1&&day?add(today,6-day):today
+ const count=[1,day?2:1,7,30,1][mode]
+ const days=Array.from({length:count},(_,i)=>add(start,i))
+ const results=[]
+ for(const card of $('season').content.cloneNode(true).children){
+   const dates=days.filter(d=>d>=card.dataset.start&&d<=card.dataset.end&&!(d==='2026-12-25'&&/Grotto|ZooLights|Holiday Express/.test(card.textContent)))
+   if(!dates.length)continue
+   const tag=card.querySelector('.tag')
+   tag.outerHTML='<small>'+card.dataset.emoji+' '+tag.textContent+' · Seasonal</small>'
+   results.push([dates[0],card])
+ }
+ function recurring(date,title,place,url){
+   const card=document.createElement('article')
+   card.className='card'
+   card.innerHTML='<small>'+label(date)+' · Recurring</small><h2>'+title+'</h2><p>'+place+'</p><a target="_blank" rel="noopener" href="'+url+'">Official details ↗</a>'
+   results.push([date,card])
+ }
+ for(const d of days){
+   const date=new Date(d)
+   if(date.getUTCDay()===6&&d!=='2026-12-26'&&!d.endsWith('-12-25'))recurring(d,'PSU Farmers Market','South Park Blocks · Pick out breakfast together.','https://www.portlandfarmersmarket.org/our-markets/psu/')
+   if(date.getUTCDay()===4&&date.getUTCDate()<=7)recurring(d,'Free First Thursday','Portland Art Museum · Find a painting that reminds you of each other.','https://portlandartmuseum.org/tickets/general-admission/')
+ }
+ $('list').replaceChildren(...results.sort((a,b)=>a[0].localeCompare(b[0])).map(r=>r[1]))
+ $('statusLine').textContent=label(start)+(count>1?' – '+label(days.at(-1)):'')+' · '+(results.length?results.length+' listings':'No saved listings for this date. Try the city calendar below.')
+}
+buttons.forEach((b,i)=>b.onclick=()=>update(i))
+pick.onchange=()=>update(4)
+function check(){if(today!==portland.format(new Date()))update()}
+update()
+setInterval(check,15000)
+addEventListener('pageshow',check)
+document.addEventListener('visibilitychange',check)
+</script></html>
