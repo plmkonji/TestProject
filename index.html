@@ -89,7 +89,7 @@ body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;sca
 #huntStar{position:absolute;left:22%;top:31%;width:max(44px,14%);aspect-ratio:1;padding:0;translate:-50% -50%;touch-action:pan-y}
 #huntStar svg{pointer-events:none;width:100%;overflow:visible;animation:starlight 1.65s ease-in-out infinite alternate}
 #huntStar:focus-visible{outline:2px solid white;border-radius:50%}
-@keyframes starlight{from{transform:scale(.86) rotate(-9deg)}to{transform:scale(1.06) rotate(6deg)}}
+@keyframes starlight{from{opacity:.78}to{opacity:1}}
 #hunt{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:#ffe1a2;margin:9px auto 0}
 #hunt span{letter-spacing:3px;font-size:17px}
 #hunt span b{color:#ffe186;text-shadow:0 0 7px #ff9e22}
@@ -370,7 +370,22 @@ const ideas=[
 ['Outside','Snow day, take two','On the next snowy day, bundle up, build tiny snow dogs and take a sequel to our Mt. Hood picture.'],
 ['Cozy','Christmas card sharks','Play two-player Spades with a holiday playlist. Winner picks dessert.'],
 ['Outside','Five dollars of Christmas','Split up in a thrift store for 15 minutes. Find each other the strangest ornament for under five dollars.'],
-['Cozy','A tiny time capsule','Write down three predictions for next Christmas. Seal them in a card to open together next December.']]
+['Cozy','A tiny time capsule','Write down three predictions for next Christmas. Seal them in a card to open together next December.'],
+['Outside','Tucker & Blaze choose the route','At each safe intersection, let the dogs pick the turn. After fifteen minutes, trade leashes and find our way home.'],
+['Cozy','Colorado in a snow globe','Cut paper silhouettes of the Colorado Rockies and Mount Hood. Layer them in a jar with cotton snow and a tiny paper Tucker.'],
+['Outside','The Tilikum Crossing color hunt','Pick a color for each other before crossing the bridge. First to spot five things in their color gets first dibs on pastries.'],
+['Cozy','The dumpling workshop','Try three different folds together. Steam the whole batch and see which ones survive.'],
+['Outside','Two wheels and a thermos','On a dry morning, ride the Springwater Corridor with hot cider. Stop for a toast at the first sighting of a heron.'],
+['Cozy','A very serious electrolyte tasting','Mix three flavors and serve them blind in tiny glasses. Describe each like a fancy wine and try to keep a straight face.'],
+['Outside','The Mount Hood lunch club','Pack surprise sandwiches for each other. Meet up after a few ski and snowboard runs and unwrap them together.'],
+['Cozy','Album cover challenge','Pick a favorite record and recreate the cover with a phone timer, household props and two very underpaid dog models.'],
+['Outside','A trail of tiny gifts','Take a walk in Hoyt Arboretum. Each find a tree you would give the other for Christmas and explain why it suits them.'],
+['Cozy','One chapter and two sketchbooks','Listen to the first chapter of a mystery together. Draw the suspect and compare sketches before chapter two.'],
+['Outside','The food cart relay','One of us picks a starter, the other finds a main at a different cart. Split both and vote on dessert together.'],
+['Cozy','Postcards from the couch','Paint little Portland winter scenes and mail them to friends from Ellen’s travel assignments. Slip a ridiculous dog portrait into each one.'],
+['Outside','Sunrise above the city','Bring breakfast burritos to the overlook at Pittock Mansion. Take a timer photo just as the city starts to light up.'],
+['Cozy','Build a miniature climbing wall','Bake a gingerbread wall and stick on candy holds with icing. Set a route for each other to climb with two fingers.'],
+['Outside','The bookstore treasure hunt','Walk to a neighborhood bookstore. Find a book for our next road trip and one with a title that sums up our year.']]
 let saved=[],best=0,filter='All',last=-1
 try{saved=JSON.parse(localStorage.ellenDates||'[]');best=Number(localStorage.ellenBest)||0}catch{}
 function toggle(i){saved=saved.includes(i)?saved.filter(j=>j!==i):[...saved,i];try{localStorage.ellenDates=JSON.stringify(saved)}catch{}if(location.hash==='#Dates')dates();if(modal.open)show(dateCard(i))}
@@ -429,7 +444,7 @@ let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date
 page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<button id="moonHint" onclick="lightVillage()">☾ Tap the moon to light up Portland</button><br><a class="cta" href="#Globe">❄ Enter our snow globe</a>
 ${mailEnabled && postcards.length===9 ? '<button class="mailhome" onclick="mailbox()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>Nine letters for Ellen</strong>Open your Christmas mail →</button>' : ''}<div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
 <a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Five festive games</h2>Visit the arcade →</a></div>`}
-function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div><a href="gallery.html">Original scrapbook ↗</a>`}
+function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div>`}
 const winterGames=[
  ['Cookie Dash','Tap 15 cookies as fast as you can. Each wrong tap adds a second.','🍪'],
  ['Light the Tree','Light all nine bulbs. Each tap flips a bulb and its neighbors above, below and beside it.','🎄'],
@@ -1165,11 +1180,15 @@ function globe(){
  <svg class="glass" viewBox="0 0 900 900" aria-hidden="true"><path d="M81 284Q145 132 310 70Q150 151 81 284M816 283Q870 423 823 564Q897 419 816 283" fill="#fff" opacity=".42"/><path d="M57 315Q103 138 300 47M592 61Q791 128 837 318" fill="none" stroke="#fff" stroke-width="5" opacity=".34"/></svg>
  <button id="huntStar" aria-label="Catch the golden star">
  <svg viewBox="-50 -50 100 100" aria-hidden="true">
- <defs><radialGradient id="goldDust"><stop stop-color="#fffde6"/><stop offset=".5" stop-color="#ffcb51" stop-opacity=".62"/><stop offset="1" stop-color="#ffb43c" stop-opacity="0"/></radialGradient></defs>
+ <defs><radialGradient id="goldDust">
+ <stop stop-color="#fff"/><stop offset=".12" stop-color="#fff5cf"/>
+ <stop offset=".29" stop-color="#ffd47e" stop-opacity=".78"/>
+ <stop offset=".58" stop-color="#ffaf45" stop-opacity=".25"/>
+ <stop offset="1" stop-color="#ffad39" stop-opacity="0"/>
+ </radialGradient></defs>
  <circle r="50" fill="url(#goldDust)"/>
- <path d="M0-30 8-10 30-9 13 5 18 26 0 14-18 26-13 5-30-9-8-10Z" fill="#ffcc48" stroke="#894219" stroke-width="3" stroke-linejoin="round"/>
- <path d="M0-24 0 0-24-7-7-8ZM24-7 0 0 14 21 10 4ZM0 0-14 21 0 11Z" fill="#fff9c3"/>
- <path d="M-30-24v13m-6-7h12M29 10v18m-8-9h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+ <path fill="#ffefbf" opacity=".74" transform="rotate(45)" d="M0-29 2-2 29 0 2 2 0 29-2 2-29 0-2-2Z"/>
+ <path fill="#fffdf2" d="M0-47C3-5 3-4 38 0 3 4 3 5 0 47-3 5-3 4-38 0-3-4-3-5 0-47Z"/>
  </svg></button>
  </div>
  <button class="plinth" id="memory" aria-label="Open our Mount Hood ski photo"><span>❧</span> Nick <b>♥</b> Ellen <span style="transform:scaleX(-1)">❧</span></button></div>
