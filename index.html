@@ -21,7 +21,7 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .starNote{width:min(88vw,360px);text-align:center;color:#fff4db;padding:26px}
 .starNote::backdrop{background:#061225cc}
 #modal .post{text-align:center;color:#512635;padding:6px 0 12px}.post b,.mailhome b{font:700 11px system-ui;letter-spacing:2px}#modal .post h2{color:#922538;font: bold 26px Georgia;margin:12px 0}.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stamps button,.post .seal,.mailhome{background:#992b3e;color:#fff5df;border:1px solid #ffda96;border-radius:12px;padding:12px 3px}.stamps button{font:bold 15px Georgia}.stamps span{display:block;font:32px Georgia}.stamps .seen{background:#185349}.stamps .today{outline:3px solid #bd8429;outline-offset:2px}.post img{margin:16px auto 4px;max-height:31dvh;max-width:92%;border:6px solid white;box-shadow:0 4px 14px #46203133;transform:rotate(-2deg)}.message{font:19px/1.4 Georgia;text-align:left;margin:12px}.post .backmail{display:block;margin:12px auto 0;background:transparent;color:#792238;text-decoration:underline}.post .seal{padding:12px}.ticket{border:2px dashed #986932;padding:14px;background:#fffdf6;font:17px/1.45 Georgia}.mailhome{display:block;width:100%;margin:18px auto 0;background:linear-gradient(120deg,#822239,#ad3541);box-shadow:inset 0 0 0 4px #90233b,inset 0 0 0 5px #ffd89b88}.mailhome strong{display:block;font:24px Georgia;margin:4px}</style><style>
-#orb{width:min(94vw,53svh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
+#orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
 #orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #veil{position:absolute;inset:0;animation:drift 9s ease-in-out alternate infinite;pointer-events:none}
 #veil svg{width:100%;filter:blur(3px)}
@@ -62,12 +62,9 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
  #wish{font-size:12px}
 }
 
-/* Leave the outer sky still so it doesn't fall against the tilted snow. */
+/* Keep the stars outside the glass still. */
 body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;scale:.7}
 #page:has(#orb){padding-top:0}
-#tiltSnow svg{vertical-align:-4px;margin-right:3px;transform:rotate(var(--down,0rad))}
-#tiltSnow[aria-pressed=true]{color:#b2ffea;border-color:#8beac780;background:#144945}
-#tiltSnow:disabled{opacity:.75}
 .globeActions button,.globeActions .cta{font-size:14px;white-space:nowrap;padding:8px 15px}
 .sunset #lights{font-size:13px;flex:1.15;border:1px solid #80ebd9;color:#90ffe2}
 .sunset #lights[aria-pressed=true]{background:#155449;color:#b6ffea}
@@ -86,7 +83,7 @@ body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;sca
 @media(max-height:740px){
  #globeTitle{font-size:27px}
  #page:has(#orb)>small{display:none}
- #orb{width:min(92vw,45svh);margin-top:0}
+ #orb{width:min(92vw,49svh);margin-top:0}
  .plinth{width:min(65vw,36svh);margin-top:-4svh;min-height:38px;font-size:16px}
  #page:has(#orb) #dial{margin:0 auto}
  #page:has(#orb) #wish{font-size:12px}
@@ -99,7 +96,7 @@ body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;sca
  #page:has(#orb){display:grid;grid-template-columns:46% 54%;align-items:center;max-width:min(940px,96vw);padding-inline:4px}
  #page:has(#orb)>*{grid-column:2}
  #page:has(#orb)>.displayCase{grid-column:1;grid-row:1/10;align-self:start;position:sticky;top:6px}
- #orb{width:min(41vw,calc(100svh - 160px - env(safe-area-inset-bottom)));margin-top:0}
+ #orb{width:min(41vw,calc(100dvh - 144px - env(safe-area-inset-bottom)));margin-top:0}
  .plinth{width:min(32vw,49svh);margin-top:-4svh;font-size:14px;min-height:32px;padding:7px 0;letter-spacing:1px}
  #globeTitle{font-size:24px;line-height:1;margin:0}
  #page:has(#orb) small{display:none}
@@ -675,26 +672,44 @@ function hood(c,degrees){
 }
 // USGS elevation via Mapzen Terrain Tiles, Terrarium z13, ~13.4 m per sample.
 // 641 x 641 summit crop, north up. Elevation in metres = 256 * red + green.
-// Decode only on the globe route. Keep the procedural model for offline failures.
+// Cache the elevation image separately so returning visits can still show the
+// real summit on a weak connection. Only memoize successful decodes.
+const elevationURL='hood-elevation.png'
 let relief
-function loadRelief(){
- if(!relief)relief=new Promise(resolve=>{
-   const img=new Image()
-   img.onerror=()=>resolve(null)
-   img.onload=()=>{
-     try{
-       const tile=document.createElement('canvas')
-       const n=tile.width=tile.height=641
-       const c=tile.getContext('2d',{colorSpace:'srgb'})
-       c.drawImage(img,0,0)
-       const data=c.getImageData(0,0,n,n).data
-       const h=new Uint16Array(n*n)
-       for(let i=0;i<h.length;i++)h[i]=256*data[4*i]+data[4*i+1]
-       resolve(h)
-     }catch{resolve(null)}
+async function readElevation(){
+ let cache,saved,blob,url
+ try{
+   cache=await window.caches?.open('ellen-hood-32bba81d')
+   saved=await cache?.match(elevationURL)
+ }catch{} // Storage can be unavailable in private browsing.
+ try{
+   if(cache){
+     const response=saved||await fetch(elevationURL)
+     if(!response.ok)throw Error('Elevation unavailable')
+     blob=await response.blob()
+     url=URL.createObjectURL(blob)
    }
-   img.src='hood-elevation.png'
- })
+   const img=new Image()
+   img.src=url||elevationURL
+   await img.decode()
+   const n=641
+   if(img.naturalWidth!==n||img.naturalHeight!==n)throw Error('Incomplete terrain')
+   const tile=document.createElement('canvas')
+   tile.width=tile.height=n
+   const c=tile.getContext('2d',{colorSpace:'srgb'})
+   c.drawImage(img,0,0)
+   const data=c.getImageData(0,0,n,n).data
+   const h=new Uint16Array(n*n)
+   for(let i=0;i<h.length;i++)h[i]=256*data[4*i]+data[4*i+1]
+   if(!saved)cache?.put(elevationURL,new Response(blob)).catch(()=>{})
+   return h
+ }catch(error){
+   if(saved)await cache.delete(elevationURL).catch(()=>{})
+   throw error
+ }finally{if(url)URL.revokeObjectURL(url)}
+}
+function loadRelief(){
+ if(!relief)relief=readElevation().catch(()=>{relief=null;return null})
  return relief
 }
 const skies=[
@@ -1063,12 +1078,6 @@ function trailside(c,mode,north){
  c.strokeStyle='#fdf2ce';c.lineWidth=8;c.beginPath();c.moveTo(-19,-71);c.lineTo(19,-71);c.stroke()
  c.restore()
 }
-// Project gravity onto the screen, compensating for portrait/landscape rotation.
-function snowGravity(beta,gamma,angle){
- const rad=Math.PI/180,b=beta*rad,a=angle*rad
- const x=Math.cos(b)*Math.sin(gamma*rad),y=Math.sin(b)
- return {x:x*Math.cos(a)+y*Math.sin(a),y:y*Math.cos(a)-x*Math.sin(a)}
-}
 function crystal(c,x,y,r,spin){
  c.save();c.translate(x,y);c.rotate(spin)
  c.strokeStyle='#fff9df';c.lineWidth=1.7;c.lineCap='round'
@@ -1100,7 +1109,7 @@ function sparkShow(c,elapsed,mode){
  }
  c.restore()
 }
-let leaveGlobe,tiltEnabled=true,tiltGranted=false
+let leaveGlobe
 function globe(){
  page.innerHTML=`<small>Mount Hood • Oregon</small><h1 id="globeTitle">Our snow globe</h1>
  <div class="displayCase" style="margin:0 -18px"><div id="orb" role="group" aria-label="Mount Hood with Ellen snowboarding and Nick and both dogs skiing. Swipe to rotate.">
@@ -1134,7 +1143,6 @@ function globe(){
  <button data-mode="1">Daylight</button><button data-mode="0">Alpenglow</button><button data-mode="2">Night</button>
  <button id="lights" aria-pressed="true" hidden>Aurora on</button></div>
  <div class="globeActions"><button class="cta" id="shakeSnow">Shake it up</button>
- <button class="pill" id="tiltSnow" aria-pressed="false" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="1" width="12" height="18" rx="3"/><path d="M10 6v8m-3-3 3 3 3-3"/></svg><span>Enable tilt</span></button>
  <button class="pill" id="pauseSnow">Pause</button></div>
  <div id="hunt"><span aria-hidden="true"></span><output></output><button class="pill" hidden>Play again</button></div>
  <p id="wish" aria-live="polite">Swipe to turn · Tap the heart for a memory</p>
@@ -1145,85 +1153,6 @@ function globe(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let heartTimer,last=0,paused=reduced.matches,drag,turn=0,clock=0,heartAt=-Infinity
  let angle=160,pendingAngle=0,rotating=false,mode=0,aurora=true,heights,shade,chimney,showLift
- const tilt=$('tiltSnow'),label=tilt.querySelector('span'),sensor=window.DeviceOrientationEvent
- const needsTap=typeof sensor?.requestPermission==='function'
- let gravity={x:0,y:1},target=gravity,listening=false,received=false,timeout
- let sample
- function remap(){
-   if(!sample)return
-   target=snowGravity(sample.beta,sample.gamma,screen.orientation?.angle??window.orientation??0)
- }
- function orient(e){
-   if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
-   if(!received){
-     received=true
-     clearTimeout(timeout)
-     label.textContent='Tilt on'
-     tilt.setAttribute('aria-pressed','true')
-   }
-   sample={beta:e.beta,gamma:e.gamma}
-   remap()
- }
- function disconnect(){
-   clearTimeout(timeout)
-   window.removeEventListener('deviceorientation',orient)
-   window.removeEventListener('orientationchange',remap)
-   screen.orientation?.removeEventListener('change',remap)
-   listening=received=false
-   sample=null
-   target={x:0,y:1}
-   label.textContent='Enable tilt'
-   tilt.setAttribute('aria-pressed','false')
-   tilt.style.removeProperty('--down')
- }
- function unavailable(message){
-   disconnect()
-   if(needsTap||userRequested){tiltGranted=false;$('wish').textContent=message}
-   else tilt.hidden=true
- }
- let userRequested=false
- function listen(){
-   listening=true
-   label.textContent='Starting…'
-   window.addEventListener('deviceorientation',orient)
-   window.addEventListener('orientationchange',remap)
-   screen.orientation?.addEventListener('change',remap)
-   timeout=setTimeout(()=>unavailable('No motion data. Try tilting your phone or tap Shake it up.'),4500)
- }
- leaveGlobe=()=>{
-   disconnect()
-   clearTimeout(heartTimer)
- }
- if(sensor&&window.isSecureContext){
-   tilt.hidden=false
-   if(tiltEnabled&&(!needsTap||tiltGranted))listen()
-   tilt.onclick=async()=>{
-     if(listening){
-       tiltEnabled=false
-       disconnect()
-       $('wish').textContent='Tilt off · Snow falls straight down.'
-       return
-     }
-     userRequested=true
-     tilt.disabled=true
-     try{
-       if(needsTap){
-         const result=await sensor.requestPermission()
-         if(!orb.isConnected)return
-         if(result!=='granted'){
-           unavailable('Motion access is off. Allow it in browser settings or tap Shake it up.')
-           return
-         }
-         tiltGranted=true
-       }
-       tiltEnabled=true
-       listen()
-       $('wish').textContent=paused?'Tap Play to see the snow follow your phone.':'Tilt left or right to steer the snow.'
-     }catch{
-       if(orb.isConnected)unavailable('Tilt is unavailable. You can still shake the globe.')
-     }finally{tilt.disabled=false}
-   }
- }
  function rotate(delta){
    angle=((angle+delta)%360+360)%360
    mountain.clearRect(0,0,900,900)
@@ -1269,27 +1198,22 @@ function globe(){
    ctx.clearRect(0,0,900,900)
    weather(ctx,clock,chimney,mode,(clock-heartAt)/3800)
    sparkShow(ctx,clock-finaleAt,mode)
-   const ease=1-Math.exp(-dt*.12)
-   gravity={x:gravity.x+(target.x-gravity.x)*ease,y:gravity.y+(target.y-gravity.y)*ease}
-   const down=Math.atan2(-gravity.x,gravity.y)
-   if(received&&Math.hypot(gravity.x,gravity.y)>.08)tilt.style.setProperty('--down',down+'rad')
-   // The projected force fades as the phone lies flat. Keep a little eddy in the glass.
    for(const f of flakes){
-     const fall=.26+.41*f.r,drift=Math.sin(clock/840+f.y/120)*.36
-     f.x=(900+f.x+dt*(f.vx+gravity.x*fall+drift))%900
-     f.y=(900+f.y+dt*(f.vy+gravity.y*fall+Math.cos(clock/1300+f.x/96)*.17))%900
+     f.x=(900+f.x+dt*(f.vx+Math.sin(clock/840+f.y/120)*.6))%900
+     f.y=(900+f.y+dt*(f.vy+.33*f.r))%900
      f.vx*=.966**dt
      f.vy*=.966**dt
-     ctx.globalAlpha=.26+.12*f.r
-     if(f.r>4.15)crystal(ctx,f.x,f.y,f.r*2.35,clock*.00048+f.r*31)
+     // Keep the high ridges readable through the foreground snowfall.
+     const ridge=Math.max(0,Math.min(1,(f.y-125)/65,(460-f.y)/75,(f.y*.99+46-Math.abs(f.x-450))/80))
+     ctx.globalAlpha=(.24+.12*f.r)*(1-.62*ridge)
+     if(f.r>4.15)crystal(ctx,f.x,f.y,f.r*(2.35-1.35*ridge),clock*.00048+f.r*31)
      else{
        ctx.fillStyle=f.r>3.8?'#ffdf93':'white'
        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill()
      }
    }
-   // A crescent of loose powder follows the low rim of the glass.
-   ctx.save();ctx.translate(450,450);ctx.rotate(down)
-   ctx.globalAlpha=.75*Math.hypot(gravity.x,gravity.y)
+   ctx.save();ctx.translate(450,450)
+   ctx.globalAlpha=.75
    ctx.fillStyle=mode===2?'#d8f4ff':'#fffaf4'
    ctx.beginPath()
    for(let i=0;i<97;i++){
@@ -1308,7 +1232,7 @@ function globe(){
    if(!paused&&!pending){last=performance.now();pending=true;requestAnimationFrame(frame)}
  }
  const star=$('huntStar'),hunt=$('hunt'),again=hunt.querySelector('button')
- const spots=[[26,24],[76,32],[48,18]]
+ const spots=[[26,24],[76,30],[45,10]]
  let caught=0,finaleAt=-Infinity
  function huntStatus(){
    const done=caught===spots.length
@@ -1346,11 +1270,28 @@ function globe(){
  huntStatus()
  lighting(0)
  pause(paused)
- loadRelief().then(h=>{
-   if(!orb.isConnected)return
-   if(!h){$('terrainCredit').hidden=true;return}
-   heights=h;shade=hillshade(h,mode);rotate(0)
- })
+ let retryTimer
+ async function restoreTerrain(retry=true){
+   const h=await loadRelief()
+   if(!orb.isConnected||heights)return
+   if(h){
+     heights=h
+     shade=hillshade(h,mode)
+     rotate(0)
+     $('terrainCredit').hidden=false
+   }else{
+     $('terrainCredit').hidden=true
+     if(retry)retryTimer=setTimeout(()=>restoreTerrain(false),1200)
+   }
+ }
+ function reconnect(){if(!heights)restoreTerrain()}
+ window.addEventListener('online',reconnect)
+ leaveGlobe=()=>{
+   window.removeEventListener('online',reconnect)
+   clearTimeout(retryTimer)
+   clearTimeout(heartTimer)
+ }
+ restoreTerrain()
  $('pauseSnow').onclick=()=>pause(!paused)
  $('lights').onclick=e=>{
    aurora=!aurora
