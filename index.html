@@ -20,7 +20,24 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .hiddenStar{position:relative;z-index:1;font:22px system-ui;color:#ffda96;vertical-align:middle;width:44px;height:44px;padding:0}
 .starNote{width:min(88vw,360px);text-align:center;color:#fff4db;padding:26px}
 .starNote::backdrop{background:#061225cc}
-#modal .post{text-align:center;color:#512635;padding:6px 0 12px}.post b,.mailhome b{font:700 11px system-ui;letter-spacing:2px}#modal .post h2{color:#922538;font: bold 26px Georgia;margin:12px 0}.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stamps button,.post .seal,.mailhome{background:#992b3e;color:#fff5df;border:1px solid #ffda96;border-radius:12px;padding:12px 3px}.stamps button{font:bold 15px Georgia}.stamps span{display:block;font:32px Georgia}.stamps .seen{background:#185349}.stamps .today{outline:3px solid #bd8429;outline-offset:2px}.post img{margin:16px auto 4px;max-height:31dvh;max-width:92%;border:6px solid white;box-shadow:0 4px 14px #46203133;transform:rotate(-2deg)}.message{font:19px/1.4 Georgia;text-align:left;margin:12px}.post .backmail{display:block;margin:12px auto 0;background:transparent;color:#792238;text-decoration:underline}.post .seal{padding:12px}.ticket{border:2px dashed #986932;padding:14px;background:#fffdf6;font:17px/1.45 Georgia}.mailhome{display:block;width:100%;margin:18px auto 0;background:linear-gradient(120deg,#822239,#ad3541);box-shadow:inset 0 0 0 4px #90233b,inset 0 0 0 5px #ffd89b88}.mailhome strong{display:block;font:24px Georgia;margin:4px}</style><style>
+#modal .post{text-align:center;color:#512635;padding:6px 0 12px}.post b,.mailhome b{font:700 11px system-ui;letter-spacing:2px}#modal .post h2{color:#922538;font: bold 26px Georgia;margin:12px 0}.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stamps button,.post .seal,.mailhome{background:#992b3e;color:#fff5df;border:1px solid #ffda96;border-radius:12px;padding:12px 3px}.stamps button{font:bold 15px Georgia}.stamps span{display:block;font:32px Georgia}.stamps .seen{background:#185349}.stamps .today{outline:3px solid #bd8429;outline-offset:2px}.post img{margin:16px auto 4px;max-height:31dvh;max-width:92%;border:6px solid white;box-shadow:0 4px 14px #46203133;transform:rotate(-2deg)}.message{font:19px/1.4 Georgia;text-align:left;margin:12px}.post .backmail{display:block;margin:12px auto 0;background:transparent;color:#792238;text-decoration:underline}.post .seal{padding:12px}.ticket{border:2px dashed #986932;padding:14px;background:#fffdf6;font:17px/1.45 Georgia}.mailhome{display:block;width:100%;margin:18px auto 0;background:linear-gradient(120deg,#822239,#ad3541);box-shadow:inset 0 0 0 4px #90233b,inset 0 0 0 5px #ffd89b88}.mailhome strong{display:block;font:24px Georgia;margin:4px}#page:has(.hero){position:relative;padding-top:clamp(36px,9.4vw,64px)}
+.hero{text-shadow:0 2px 14px #081832}
+.hero em{text-shadow:0 0 22px #ffb64570}
+.bough{position:absolute;top:-4px;width:100%;left:0;pointer-events:none}
+.polar{position:absolute;inset:0 0 auto;height:clamp(340px,83vw,550px);overflow:hidden;pointer-events:none;z-index:-1}
+.polar div{position:absolute;inset:0 -20%;background:radial-gradient(ellipse 54% 58% at 30% 4%,transparent 42%,#52ffcf55 63%,transparent 95%),radial-gradient(ellipse 45% 72% at 85% 100%,transparent 50%,#aa83ff66 73%,transparent);mask-image:linear-gradient(transparent,#000 40%,#000 74%,transparent);animation:ripple 9s ease-in-out infinite alternate}
+@keyframes ripple{to{transform:translateX(10%) skewY(-9deg)}}
+#page.illuminated .polar div{filter:saturate(1.8) brightness(1.65);animation-duration:4s}
+.moonTap{pointer-events:auto;cursor:pointer}
+.moonTap:focus:not(:focus-visible){outline:none}
+.moonTap:focus-visible{outline:3px solid gold}
+.comet{animation:shoot 12s infinite both;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(560px,-20px)}4%{opacity:1}12%,100%{opacity:0;transform:translate(65px,113px)}}
+.illuminated .treeBulb{fill:var(--jewel)}
+.illuminated .treeGlow{r:18px}
+.illuminated .hero em{color:#ffecaf;text-shadow:0 0 18px #ffc157}
+#moonHint{font:italic 17px Georgia;color:#ffda96;padding:12px 4px;margin:12px 0 4px}
+</style><style>
 #orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
 #orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #veil{position:absolute;inset:0;animation:drift 9s ease-in-out alternate infinite;pointer-events:none}
@@ -178,6 +195,7 @@ const scene=`<svg class="scene" viewBox="0 0 600 408" aria-label="A snowy Christ
 <defs><radialGradient id="light"><stop stop-color="#ffd571" stop-opacity=".66"/><stop offset="1" stop-color="#ffd571" stop-opacity="0"/></radialGradient>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#86acc6"/></linearGradient>
 <g id="fir"><path d="M0 -110L-21 -65H-13L-33 -36H-22L-44 0H44L22 -36H33L13 -65H21Z" fill="#0b3941"/><path d="M0 -110L-21 -65L-3 -75L15 -68L4 -88L21 -65ZM-13 -65L-33 -36L-6 -48L18 -42L0 -57L-16 -50ZM-22 -36L-44 0L-9 -15L35 -3L0 -26L-23 -17Z" fill="#d5e9ef"/></g></defs>
+<g aria-hidden="true">${repeat(3,i=>`<g class="comet" style="animation-delay:${i*1.1}s"><path d="M0 ${i*22}l105 -28 -98 29Z" fill="#ffecae"/><circle cy="${i*22}" r="3" fill="white"/></g>`)}</g>
 <circle cx="470" cy="65" r="87" fill="url(#light)"/><circle cx="470" cy="65" r="28" fill="#fff0bf"/>
 ${repeat(33,i=>`<path class="twinkle" style="animation-delay:-${i*.12}s" transform="translate(${i*137%600} ${26+i*41%100}) scale(${.3+i%4*.18})" fill="#ffe6a6" d="M0 -9L2 -2L8 0L2 2L0 9L-2 2L-8 0L-2 -2Z"/>`)}
 <g fill="#30496b">${repeat(20,i=>`<g transform="translate(${30*i} ${90+i*43%65})"><rect width="31" height="120"/>${repeat(9,k=>`<rect x="${5+k%3*8}" y="${6+Math.floor(k/3)*10}" width="4" height="6" fill="${(k+i)%3?'#ffc77a':'#68819a'}"/>`)}</g>`)}</g>
@@ -189,8 +207,8 @@ ${house(115,232,.85,'#be5545')}${house(470,226,.96,'#956146')}${house(210,248,.6
 <path fill="url(#ice)" d="M0 248Q150 222 300 249T600 226V288Q300 360 0 286Z"/>
 <path fill="#fff4dc" d="M330 248Q420 257 325 281Q265 293 350 322L235 322Q188 289 314 271Q395 260 330 248"/>
 ${forest(320,259,1.55)}${forest(19,269,1.38)}${forest(580,268,1.43)}${forest(523,292,.82)}${forest(78,290,.72)}
-${repeat(42,i=>{let w=13+i*1.1,x=320+Math.sin(i*2.4)*w,y=128+2.94*i;return `<g class="twinkle" style="animation-delay:-${i*.14}s"><circle cx="${x}" cy="${y}" r="12" fill="url(#light)"/><circle cx="${x}" cy="${y}" r="3.6" fill="${i%3?'#ffe184':'#fe5454'}"/></g>`})}
-<circle cx="320" cy="90" r="48" fill="url(#light)"/><path fill="#ffdb69" d="M320 68L326 83L343 84L330 95L334 111L320 102L306 111L310 95L297 84L314 83Z"/><rect role="button" aria-label="Open the star’s secret" tabindex="0" onclick="secret()" onkeydown="if(event.key==='Enter')secret()" x="275" y="50" width="90" height="100" fill="transparent"/>${family}</svg>`
+${repeat(42,i=>{let w=13+i*1.1,x=320+Math.sin(i*2.4)*w,y=128+2.94*i;return `<g class="twinkle" style="animation-delay:-${i*.14}s"><circle cx="${x}" cy="${y}" class="treeGlow" r="12" fill="url(#light)"/><circle cx="${x}" cy="${y}" class="treeBulb" style="--jewel:${['#ff668b','#67ffea','#ffd267','#bfa0ff'][i%4]}" r="3.6" fill="${i%3?'#ffe184':'#fe5454'}"/></g>`})}
+<circle cx="320" cy="90" r="48" fill="url(#light)"/><path fill="#ffdb69" d="M320 68L326 83L343 84L330 95L334 111L320 102L306 111L310 95L297 84L314 83Z"/><rect role="button" aria-label="Open the star’s secret" tabindex="0" onclick="secret()" onkeydown="if(event.key==='Enter')secret()" x="275" y="50" width="90" height="100" fill="transparent"/>${family}<circle class="moonTap" cx="470" cy="65" r="42" fill="transparent" tabindex="0" role="button" aria-label="Northern lights" aria-pressed="false" onclick="lightVillage()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();lightVillage()}"/></svg>`
 function secret(){show(`<h2>✦ You found my star!</h2><p>This little ticket is good for one Christmas lights walk, hand in hand, with a hot chocolate stop. ♥</p><button class="cta" onclick="view(8)">One more snowy memory →</button>`)}
 const routes=['Home','Photos','Dates','Games']
 document.querySelector('nav').innerHTML=routes.map((r,i)=>`<a href="#${r}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${['M2 11L12 2L22 11V22H15V15H9V22H2Z','M2 3H22V21H2ZM2 17L9 10L15 16L18 13L22 17M16 8h2','M2 5H22V22H2ZM7 2V8M17 2V8M2 10H22M8 15L12 19L16 15','M7 6H17Q21 6 23 18Q23 22 17 16H7Q1 22 1 18Q3 6 7 6ZM7 9V14M4.5 11.5H9.5M15 12h2M18 10h2'][i]}"/></svg>${r}</a>`).join('')
@@ -387,9 +405,28 @@ const gift=inside.querySelector('.ticket')
 gift.focus()
 gift.scrollIntoView({block:'nearest'})
 }
+function garland(){
+ return `<svg aria-hidden="true" class="bough" viewBox="0 0 600 100">
+ <defs><radialGradient id="berry" cx=".32" cy=".26" r=".8"><stop stop-color="#ffbbb1"/><stop offset=".32" stop-color="#d73746"/><stop offset="1" stop-color="#680f28"/></radialGradient>
+ <g id="sprig">${repeat(10,i=>`<path d="M0 ${i*2}l${i-14} -13M0 ${i*2}l${14-i} -13" stroke-width="2.6" stroke-linecap="round"/>`)}</g></defs>
+ ${[0,1].map(side=>`<g transform="${side?'translate(600) scale(-1 1)':''}">
+ <path d="M0 7Q150 41 300 3" fill="none" stroke="#103631" stroke-width="13"/>
+ ${repeat(50,i=>`<use href="#sprig" transform="translate(${6*i} ${6+1.3*i-.028*i*i}) rotate(${i%2?62:-55}) scale(${.7+i%3*.12})" stroke="${['#185549','#347668','#226453'][i%3]}"/>`)}
+ ${repeat(10,i=>`<g transform="translate(${14+i*30} ${15+6*i-.7*i*i})"><circle class="twinkle" style="animation-delay:-${i*.42}s" r="17" fill="url(#light)"/><circle r="3.3" fill="#fff6bb"/></g>`)}
+ ${[35,90,148].map((x,i)=>`<g transform="translate(${x} ${[72,57,49][i]}) scale(${1-i*.22})"><path stroke="#edcb83" d="M0 -12V-40"/><rect x="-5" y="-18" width="10" height="7" fill="#efcd81"/><circle r="14" fill="url(#berry)"/><path d="M-13 0Q0 9 13 0M-11 7Q0 13 11 7" stroke="#ffe4a1" fill="none"/></g>`).join('')}</g>`).join('')}</svg>`
+}
+function lightVillage(){
+ const lit=page.classList.toggle('illuminated')
+ document.getElementById('moonHint').textContent=lit?'✦ Northern lights • Tap for candlelight':'☾ Tap the moon to light up Portland'
+ document.querySelector('.moonTap').setAttribute('aria-pressed',lit)
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ page.querySelectorAll('.treeBulb').forEach((el,i)=>el.animate([{opacity:.1},{opacity:1}],{duration:450,delay:i*24,fill:'backwards'}))
+ page.querySelectorAll('.comet').forEach(el=>el.getAnimations().forEach(a=>a.currentTime=0))
+}
 function home(){
+page.classList.remove('illuminated')
 let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date.UTC(year,d.getMonth(),d.getDate()))/86400000)
-page.innerHTML=`<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<p style="margin-top:20px;color:#ffda96">Tap us to say hello ♡</p><a class="cta" href="#Globe">❄ Enter our snow globe</a>
+page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<button id="moonHint" onclick="lightVillage()">☾ Tap the moon to light up Portland</button><br><a class="cta" href="#Globe">❄ Enter our snow globe</a>
 ${mailEnabled && postcards.length===9 ? '<button class="mailhome" onclick="mailbox()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>Nine letters for Ellen</strong>Open your Christmas mail →</button>' : ''}<div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
 <a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Five festive games</h2>Visit the arcade →</a></div>`}
 function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div><a href="gallery.html">Original scrapbook ↗</a>`}
