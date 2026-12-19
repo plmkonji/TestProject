@@ -85,8 +85,13 @@ body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;sca
 .globeActions button,.globeActions .cta{font-size:14px;white-space:nowrap;padding:8px 15px}
 #hunt[hidden],#huntStar[hidden],#veil[hidden],#globeTitle .hiddenStar[hidden]{display:none}
 #nightSky span{display:block;font:11px/1.25 system-ui}
-#snowfall{background:#102840;color:#fff1d7;border:1px solid #ffffff52;border-radius:24px;font:14px system-ui;min-height:44px;padding:0 7px;min-width:0}
-@media(max-width:380px),(max-height:500px){#snowfall{font-size:12px;padding:0 3px}}
+.globeActions{width:min(99%,389px);background:#071a2e99;border:1px solid #ffffff35;border-radius:28px;padding:3px;box-sizing:border-box}
+.snowLevel{flex:1;min-width:0;position:relative;height:44px;margin:0 5px;color:#fff1d7;font:600 12px/17px system-ui}
+.snowLevel span{position:absolute;inset:1px 1px auto;display:flex;justify-content:space-between;pointer-events:none}
+#snowPercent{color:#ffda96;font-variant-numeric:tabular-nums}
+#snowfall{display:block;box-sizing:border-box;width:100%;height:44px;margin:0;padding:16px 0 0;background:none;border:0;accent-color:#ffda96;cursor:pointer;touch-action:pan-y}
+#snowfall:focus-visible{outline:2px solid #ffda96;outline-offset:2px}
+@media(max-width:380px),(max-height:500px){.globeActions #shakeSnow,.globeActions #pauseSnow{padding-inline:9px}.snowLevel{margin:0 2px}}
 #huntStar{position:absolute;left:22%;top:31%;width:max(44px,14%);aspect-ratio:1;padding:0;translate:-50% -50%;touch-action:pan-y}
 #huntStar svg{pointer-events:none;width:100%;overflow:visible;animation:starlight 1.65s ease-in-out infinite alternate}
 #huntStar:focus-visible{outline:2px solid white;border-radius:50%}
@@ -1199,9 +1204,10 @@ function globe(){
  <div class="sunset" role="group" aria-label="Mountain light">
  <button data-mode="1">Daylight</button><button data-mode="0">Alpenglow</button><button data-mode="2" id="nightSky">Night<span></span></button></div>
  <div class="globeActions"><button class="cta" id="shakeSnow">Shake it up</button>
- <select id="snowfall" aria-label="Snowfall intensity">
- <option value="70">Light snow</option><option value="225" selected>Steady snow</option><option value="420">Heavy snow</option>
- </select>
+ <label class="snowLevel">
+   <span aria-hidden="true">❄︎ Snow <b id="snowPercent"></b></span>
+   <input id="snowfall" type="range" min="0" max="100" step="1" value="50" aria-label="Snowfall intensity">
+ </label>
  <button class="pill" id="pauseSnow">Pause</button></div>
  <div id="hunt"><span aria-hidden="true"></span><output></output><button class="pill" hidden>Play again</button></div>
  <p id="wish" aria-live="polite">Swipe to turn · Tap the heart for a memory</p>
@@ -1209,7 +1215,15 @@ function globe(){
  const orb=$('orb'),ctx=$('snow').getContext('2d'),rand=Math.random
  const mountain=$('terrain').getContext('2d'),resort=$('resort').getContext('2d'),chairs=$('chairs').getContext('2d')
  const snowfall=$('snowfall')
- let snowCount=Number(snowfall.value)
+ let snowCount
+ function updateSnowfall(){
+   const level=Number(snowfall.value)
+   // Keep the original steady snowfall at the midpoint and heavy snow at maximum.
+   snowCount=Math.round(level<=50?level*4.5:225+(level-50)*3.9)
+   $('snowPercent').textContent=level+'%'
+   snowfall.setAttribute('aria-valuetext',level+'%')
+ }
+ updateSnowfall()
  const flakes=Array.from({length:420},()=>({x:rand()*900,y:rand()*900,r:.6+rand()**2*4,vx:0,vy:0}))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let heartTimer,last=0,paused=reduced.matches,drag,turn=0,clock=0,heartAt=-Infinity
@@ -1368,8 +1382,8 @@ function globe(){
    night.querySelector('span').textContent=mode===2?(aurora?'Aurora on':'Aurora off'):''
    night.setAttribute('aria-label',mode===2?'Night, aurora '+(aurora?'on':'off')+'. Tap to toggle aurora':'Night')
  }
- snowfall.onchange=()=>{
-   snowCount=Number(snowfall.value)
+ snowfall.oninput=()=>{
+   updateSnowfall()
    if(paused)paint(0)
  }
  function swirl(x,y,power){
