@@ -83,9 +83,10 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;scale:.7}
 #page:has(#orb){padding-top:0}
 .globeActions button,.globeActions .cta{font-size:14px;white-space:nowrap;padding:8px 15px}
-.sunset #lights{font-size:13px;flex:1.15;border:1px solid #80ebd9;color:#90ffe2}
-.sunset #lights[aria-pressed=true]{background:#155449;color:#b6ffea}
-@media(max-width:360px){.sunset #lights{font-size:11px}}
+#hunt[hidden],#huntStar[hidden],#veil[hidden],#globeTitle .hiddenStar[hidden]{display:none}
+#nightSky span{display:block;font:11px/1.25 system-ui}
+#snowfall{background:#102840;color:#fff1d7;border:1px solid #ffffff52;border-radius:24px;font:14px system-ui;min-height:44px;padding:0 7px;min-width:0}
+@media(max-width:380px),(max-height:500px){#snowfall{font-size:12px;padding:0 3px}}
 #huntStar{position:absolute;left:22%;top:31%;width:max(44px,14%);aspect-ratio:1;padding:0;translate:-50% -50%;touch-action:pan-y}
 #huntStar svg{pointer-events:none;width:100%;overflow:visible;animation:starlight 1.65s ease-in-out infinite alternate}
 #huntStar:focus-visible{outline:2px solid white;border-radius:50%}
@@ -1196,16 +1197,20 @@ function globe(){
  <div class="direction"><strong id="vista"></strong><span id="bearing"></span></div>
  <button class="pill" id="right" aria-label="Rotate right">→</button></div>
  <div class="sunset" role="group" aria-label="Mountain light">
- <button data-mode="1">Daylight</button><button data-mode="0">Alpenglow</button><button data-mode="2">Night</button>
- <button id="lights" aria-pressed="true" hidden>Aurora on</button></div>
+ <button data-mode="1">Daylight</button><button data-mode="0">Alpenglow</button><button data-mode="2" id="nightSky">Night<span></span></button></div>
  <div class="globeActions"><button class="cta" id="shakeSnow">Shake it up</button>
+ <select id="snowfall" aria-label="Snowfall intensity">
+ <option value="70">Light snow</option><option value="225" selected>Steady snow</option><option value="420">Heavy snow</option>
+ </select>
  <button class="pill" id="pauseSnow">Pause</button></div>
  <div id="hunt"><span aria-hidden="true"></span><output></output><button class="pill" hidden>Play again</button></div>
  <p id="wish" aria-live="polite">Swipe to turn · Tap the heart for a memory</p>
  <a id="terrainCredit" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Elevation by USGS via Mapzen Terrain Tiles</a>`
  const orb=$('orb'),ctx=$('snow').getContext('2d'),rand=Math.random
  const mountain=$('terrain').getContext('2d'),resort=$('resort').getContext('2d'),chairs=$('chairs').getContext('2d')
- const flakes=Array.from({length:225},()=>({x:rand()*900,y:rand()*900,r:.6+rand()**2*4,vx:0,vy:0}))
+ const snowfall=$('snowfall')
+ let snowCount=Number(snowfall.value)
+ const flakes=Array.from({length:420},()=>({x:rand()*900,y:rand()*900,r:.6+rand()**2*4,vx:0,vy:0}))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let heartTimer,last=0,paused=reduced.matches,drag,turn=0,clock=0,heartAt=-Infinity
  let angle=160,pendingAngle=0,rotating=false,mode=0,aurora=true,heights,shade,chimney,showLift
@@ -1228,13 +1233,20 @@ function globe(){
  function lighting(next){
    mode=next
    for(const button of orb.closest('main').querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',Number(button.dataset.mode)===mode)
-   $('lights').hidden=mode!==2
-   $('veil').hidden=mode!==2||!aurora
+   hunt.hidden=mode===1
+   const secret=$('globeTitle').querySelector('.hiddenStar')
+   if(secret)secret.hidden=mode===1
+   huntStatus()
+   updateAurora()
    paintSky($('horizon').getContext('2d'),mode)
    if(heights)shade=hillshade(heights,mode)
    rotate(0)
  }
- for(const button of page.querySelectorAll('[data-mode]'))button.onclick=()=>{if(Number(button.dataset.mode)!==mode)lighting(Number(button.dataset.mode))}
+ for(const button of page.querySelectorAll('[data-mode]'))button.onclick=()=>{
+   const next=Number(button.dataset.mode)
+   if(next!==mode)lighting(next)
+   else if(mode===2){aurora=!aurora;updateAurora()}
+ }
  $('memory').onclick=()=>view(7)
  $('left').onclick=()=>rotate(-45)
  $('right').onclick=()=>rotate(45)
@@ -1254,7 +1266,8 @@ function globe(){
    ctx.clearRect(0,0,900,900)
    weather(ctx,clock,chimney,mode,(clock-heartAt)/3800)
    sparkShow(ctx,clock-finaleAt,mode)
-   for(const f of flakes){
+   for(let index=0;index<snowCount;index++){
+     const f=flakes[index]
      f.x=(900+f.x+dt*(f.vx+Math.sin(clock/840+f.y/120)*.6))%900
      f.y=(900+f.y+dt*(f.vy+.33*f.r))%900
      f.vx*=.966**dt
@@ -1295,7 +1308,7 @@ function globe(){
    hunt.querySelector('span').innerHTML='<b>'+'★'.repeat(caught)+'</b>'+'☆'.repeat(3-caught)
    hunt.querySelector('output').textContent=done?'All three, Ellen!':caught?caught+' of 3 stars · Catch the next one':'Tap the gold star in the sky'
    again.hidden=!done
-   star.hidden=done
+   star.hidden=done||mode===1
    if(!done){
      const [x,y]=spots[caught]
      star.style.left=x+'%';star.style.top=y+'%'
@@ -1349,14 +1362,19 @@ function globe(){
  }
  restoreTerrain()
  $('pauseSnow').onclick=()=>pause(!paused)
- $('lights').onclick=e=>{
-   aurora=!aurora
-   $('veil').hidden=!aurora
-   e.target.textContent=aurora?'Aurora on':'Aurora off'
-   e.target.setAttribute('aria-pressed',aurora)
+ function updateAurora(){
+   $('veil').hidden=mode!==2||!aurora
+   const night=$('nightSky')
+   night.querySelector('span').textContent=mode===2?(aurora?'Aurora on':'Aurora off'):''
+   night.setAttribute('aria-label',mode===2?'Night, aurora '+(aurora?'on':'off')+'. Tap to toggle aurora':'Night')
+ }
+ snowfall.onchange=()=>{
+   snowCount=Number(snowfall.value)
+   if(paused)paint(0)
  }
  function swirl(x,y,power){
-   for(const f of flakes){
+   for(let index=0;index<snowCount;index++){
+     const f=flakes[index]
      const dx=f.x-x,dy=f.y-y,k=power/(200+Math.hypot(dx,dy))
      f.vx=-dy*k+(rand()-.5)*6
      f.vy=dx*k-rand()*8
@@ -1388,7 +1406,8 @@ function globe(){
    if(drag!=null&&!moved&&!paused&&e.target===orb){
      const box=orb.getBoundingClientRect()
      const x=(e.clientX-box.left)*900/box.width,y=(e.clientY-box.top)*900/box.height
-     for(const f of flakes){
+     for(let index=0;index<snowCount;index++){
+     const f=flakes[index]
        const dx=f.x-x,dy=f.y-y,d=Math.hypot(dx,dy)
        if(d<220){
          const k=(1-d/220)*16/(d+5)
