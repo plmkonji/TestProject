@@ -21,7 +21,7 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .starNote{width:min(88vw,360px);text-align:center;color:#fff4db;padding:26px}
 .starNote::backdrop{background:#061225cc}
 #modal .post{text-align:center;color:#512635;padding:6px 0 12px}.post b,.mailhome b{font:700 11px system-ui;letter-spacing:2px}#modal .post h2{color:#922538;font: bold 26px Georgia;margin:12px 0}.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stamps button,.post .seal,.mailhome{background:#992b3e;color:#fff5df;border:1px solid #ffda96;border-radius:12px;padding:12px 3px}.stamps button{font:bold 15px Georgia}.stamps span{display:block;font:32px Georgia}.stamps .seen{background:#185349}.stamps .today{outline:3px solid #bd8429;outline-offset:2px}.post img{margin:16px auto 4px;max-height:31dvh;max-width:92%;border:6px solid white;box-shadow:0 4px 14px #46203133;transform:rotate(-2deg)}.message{font:19px/1.4 Georgia;text-align:left;margin:12px}.post .backmail{display:block;margin:12px auto 0;background:transparent;color:#792238;text-decoration:underline}.post .seal{padding:12px}.ticket{border:2px dashed #986932;padding:14px;background:#fffdf6;font:17px/1.45 Georgia}.mailhome{display:block;width:100%;margin:18px auto 0;background:linear-gradient(120deg,#822239,#ad3541);box-shadow:inset 0 0 0 4px #90233b,inset 0 0 0 5px #ffd89b88}.mailhome strong{display:block;font:24px Georgia;margin:4px}</style><style>
-#orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
+#orb{width:min(94vw,53svh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
 #orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #veil{position:absolute;inset:0;animation:drift 9s ease-in-out alternate infinite;pointer-events:none}
 #veil svg{width:100%;filter:blur(3px)}
@@ -37,7 +37,7 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 #orb.still *{animation-play-state:paused!important}
 #orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 5px 5px 15px #e1fcff7a,inset -7px -11px 25px #4276bb88,inset 0 -4px 5px #fff;background:radial-gradient(circle at 52% 55%,transparent 60%,#e4f9ff38 65%,transparent 67%),radial-gradient(ellipse 16% 4% at 40% 7%,#fff5,transparent)}
 #orb .glass{position:absolute;inset:0;width:100%;pointer-events:none}
-#globeTitle{font-size:clamp(32px,9vw,44px);margin:5px auto}
+#globeTitle{font-size:clamp(32px,9vw,44px);margin:0 auto 5px}
 #globeTitle .hiddenStar{margin-right:-30px}
 .plinth{position:relative;width:min(65vw,39vh,380px);letter-spacing:3px;font:small-caps 18px Georgia;color:#ffe4a3;border:2px solid #dbac64;display:flex;align-items:center;justify-content:space-evenly;margin:-6.7% auto 9px;min-height:46px;padding:9px 0;border-radius:18px 18px 10px 10px;background:linear-gradient(90deg,#200c2999,transparent 23%,#ffa34818,transparent 80%,#190f2ba8),repeating-linear-gradient(3deg,#40101e30 0 1px,transparent 1px 4px),linear-gradient(#c98b51,#68302a 16%,#41182a 80%,#a45037);box-shadow:0 7px 14px #040e2377,inset 0 0 0 3px #511f2a,inset 0 0 0 4px #ffc56788}
 .plinth span{font:17px Georgia;color:#fee4a0;letter-spacing:1px}
@@ -51,19 +51,64 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .sunset{width:min(99%,389px);border:1px solid #ffffff35;background:#071a2e99;border-radius:28px;gap:0;overflow:hidden;margin:10px auto}
 .sunset button{flex:1;padding:6px 0;border-radius:28px;font-size:14px}
 .sunset button[aria-pressed=true]{background:#ffda96;color:#331b2b;font-weight:bold}
-.globeActions .cta{padding:10px 21px}
-#wish{font-size:14px;margin:8px auto}
-#terrainCredit:not([hidden]){display:block;font:11px/1.5 system-ui;color:#b6c7d0;margin-top:10px;padding:4px}
-@media(max-height:740px){#globeTitle{font-size:28px}#page:has(#orb){padding-top:0}.sunset{margin:6px auto}#orb{width:min(92vw,49svh)}.plinth{width:min(65vw,36svh);margin-top:max(-6%, -4svh)}}
+#wish{font-size:14px;margin:4px auto 0;color:#c8dce5}
+#terrainCredit:not([hidden]){display:block;font:11px/1.5 system-ui;color:#b6c7d0;margin-top:5px;padding:4px}
+
 #dial .direction{width:186px}
 #dial #bearing{display:block}
 @media(max-width:375px){
  .globeActions{gap:4px}
- .globeActions button,.globeActions .cta{white-space:nowrap;font-size:13px;padding:8px 11px}
  .sunset button{font-size:12px}
  #wish{font-size:12px}
 }
-@media(max-width:340px){.globeActions button,.globeActions .cta{padding:8px}}
+
+/* Leave the outer sky still so it doesn't fall against the tilted snow. */
+body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;scale:.7}
+#page:has(#orb){padding-top:0}
+#tiltSnow svg{vertical-align:-4px;margin-right:3px;transform:rotate(var(--down,0rad))}
+#tiltSnow[aria-pressed=true]{color:#b2ffea;border-color:#8beac780;background:#144945}
+#tiltSnow:disabled{opacity:.75}
+.globeActions button,.globeActions .cta{font-size:14px;white-space:nowrap;padding:8px 15px}
+.sunset #lights{font-size:13px;flex:1.15;border:1px solid #80ebd9;color:#90ffe2}
+.sunset #lights[aria-pressed=true]{background:#155449;color:#b6ffea}
+@media(max-width:360px){.sunset #lights{font-size:11px}}
+#huntStar{position:absolute;left:22%;top:31%;width:max(44px,14%);aspect-ratio:1;padding:0;translate:-50% -50%;touch-action:pan-y}
+#huntStar svg{pointer-events:none;width:100%;overflow:visible;animation:starlight 1.65s ease-in-out infinite alternate}
+#huntStar:focus-visible{outline:2px solid white;border-radius:50%}
+@keyframes starlight{from{transform:scale(.86) rotate(-9deg)}to{transform:scale(1.06) rotate(6deg)}}
+#hunt{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:#ffe1a2;margin:9px auto 0}
+#hunt span{letter-spacing:3px;font-size:17px}
+#hunt span b{color:#ffe186;text-shadow:0 0 7px #ff9e22}
+#hunt button{padding:7px 14px}
+@media(max-width:389px){
+ .globeActions button,.globeActions .cta{font-size:13px;padding:8px}
+}
+@media(max-height:740px){
+ #globeTitle{font-size:27px}
+ #page:has(#orb)>small{display:none}
+ #orb{width:min(92vw,45svh);margin-top:0}
+ .plinth{width:min(65vw,36svh);margin-top:-4svh;min-height:38px;font-size:16px}
+ #page:has(#orb) #dial{margin:0 auto}
+ #page:has(#orb) #wish{font-size:12px}
+ #page:has(#orb) .sunset{margin:4px auto}
+ body:has(#orb) header{padding-block:4px}
+ #hunt{margin:4px auto}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:545px){
+ body:has(#orb) header{padding-block:4px}
+ #page:has(#orb){display:grid;grid-template-columns:46% 54%;align-items:center;max-width:min(940px,96vw);padding-inline:4px}
+ #page:has(#orb)>*{grid-column:2}
+ #page:has(#orb)>.displayCase{grid-column:1;grid-row:1/10;align-self:start;position:sticky;top:6px}
+ #orb{width:min(41vw,calc(100svh - 160px - env(safe-area-inset-bottom)));margin-top:0}
+ .plinth{width:min(32vw,49svh);margin-top:-4svh;font-size:14px;min-height:32px;padding:7px 0;letter-spacing:1px}
+ #globeTitle{font-size:24px;line-height:1;margin:0}
+ #page:has(#orb) small{display:none}
+ #dial,.sunset,.globeActions{margin:2px auto}
+ #page:has(#orb) .sunset{margin:0 auto}
+ #page:has(#orb) #wish{font-size:12px}
+ .sunset button{font-size:12px}
+ .globeActions button,.globeActions .cta{font-size:13px;padding:7px 10px}
+}
 </style>
 
 <div id=sky></div><header><b>✦ &nbsp; Ellen’s Village</b><button id=music>♫ Play music</button></header><main id=page></main><nav></nav><dialog id=modal><div style="text-align:right"><button onclick="modal.close()" aria-label="Close">Close ×</button></div><div id=inside></div></dialog>
@@ -71,7 +116,7 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 const photos=[["images/gallery/01-IMG_7712.jpg","Nick and Ellen taking a playful nighttime selfie in Las Vegas","Vegas energy ✨"],["images/gallery/02-IMG_5483.jpg","Nick and Ellen laughing together in a flower garden","Garden party laughs"],["images/gallery/03-IMG_5362.jpg","Nick and Ellen smiling together outdoors","Blue skies &amp; big smiles"],["images/gallery/04-IMG_6395.jpg","Nick and Ellen standing together on dramatic ocean cliffs in Hawaii","Hawaii adventures"],["images/gallery/05-IMG_6305.jpg","Nick and Ellen smiling inside an open-top Jeep","Jeep exploring"],["images/gallery/06-IMG_9248.jpg","Nick and Ellen reflected together in a glowing honeycomb mirror","Sweet as honey"],["images/gallery/07-FullSizeRender.jpg","Nick and Ellen taking a selfie at a Colorado Rockies baseball game","Ballpark silliness"],["images/gallery/08-FullSizeRender.jpg","Nick and Ellen skiing together at Mt. Hood","Mt. Hood snow day"],["images/gallery/09-IMG_4436.jpg","Nick and Ellen sitting on a bench made of skis in a winter scene","Winter wonderland"],["images/gallery/10-7934.jpg","Nick and Ellen wearing loaded backpacks at the trailhead","Packs on, here we go"],["images/gallery/11-6197.jpg","Nick and Ellen leaning together in an elevator mirror","Going up ♥"],["images/gallery/12-5931.jpg","Nick and Ellen beside a giant glowing panda","Our third wheel"],["images/gallery/13-6017.jpg","Nick and Ellen dressed for a night out in black","We clean up nicely"],["images/gallery/14-7719.jpg","Nick and Ellen making faces under pink lights","Neon nonsense"],["images/gallery/15-8323.jpg","Nick and Ellen smiling in a bubbling hot tub","Send more bubbles"],["images/gallery/16-5114.jpg","Nick and Ellen curled up together on the couch","Our favorite seat"],["images/gallery/17-6020.jpg","Nick and Ellen hugging beneath a glowing red heart","Right here ♥"],["images/gallery/18-5828.jpg","Nick and Ellen making silly faces in the car","Very serious people"]]
 const $=id=>document.getElementById(id),page=$('page'),modal=$('modal'),inside=$('inside')
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
-$('sky').innerHTML=repeat(65,i=>`<i style="left:${Math.random()*110-10}%;width:${1+i%4}px;aspect-ratio:1;opacity:.52;animation-duration:${7+i%13}s;animation-delay:-${i}s"></i>`)
+$('sky').innerHTML=repeat(65,i=>`<i style="--star-y:${(i*37)%100}%;left:${Math.random()*110-10}%;width:${1+i%4}px;aspect-ratio:1;opacity:.52;animation-duration:${7+i%13}s;animation-delay:-${i}s"></i>`)
 const forest=(x,y,s)=>`<use href="#fir" transform="translate(${x} ${y}) scale(${s})"/>`
 function house(x,y,s,color){
 return `<g transform="translate(${x} ${y}) scale(${s})">
@@ -225,7 +270,7 @@ function carols(){
  for(const x of samples)peak=Math.max(peak,Math.abs(x))
  const scale=19000/Math.max(peak,.01)
  samples.forEach((x,i)=>v.setInt16(44+i*2,Math.round(x*scale),true))
- return URL.createObjectURL(new Blob([buffer],{type:'audio/wav'}))
+ return new Blob([buffer],{type:'audio/wav'})
 }
 const tune=new Audio(),music=$('music')
 tune.loop=true
@@ -233,19 +278,65 @@ function soundLabel(on,label){
  music.textContent='♫ '+label
  music.setAttribute('aria-pressed',String(on))
 }
+let autoplay=true,renderer
+try{autoplay=localStorage.ellenMusic!=='off'}catch{}
+function rememberMusic(enabled){
+ try{localStorage.ellenMusic=enabled?'on':'off'}catch{}
+}
 soundLabel(false,'Play music')
-tune.onplaying=()=>soundLabel(true,'Pause music')
+tune.onplaying=()=>{
+ autoplay=false
+ soundLabel(true,'Pause music')
+}
 tune.onpause=()=>soundLabel(false,'Play music')
-music.onclick=async()=>{
- if(!tune.paused){tune.pause();soundLabel(false,'Play music');return}
+async function startMusic(manual=false){
+ if(!manual&&!autoplay)return
  try{
-  if(!tune.src||tune.error)tune.src=carols()
-  await tune.play()
+   if(!tune.src||tune.error){
+     // A tap during rendering must still call play() in the same gesture.
+     renderer?.terminate()
+     if(tune.src)URL.revokeObjectURL(tune.src)
+     tune.src=URL.createObjectURL(carols())
+   }
+   await tune.play()
  }catch(e){
-  if(e.name==='AbortError')return
-  soundLabel(false,'Try music')
-  show('<h2>Music couldn’t start</h2><p>Try opening the village in Safari and tapping Play music again.</p>')
+   if(e.name==='AbortError'||!tune.paused)return
+   soundLabel(false,'Play music')
+   if(manual)show('<h2>Music couldn’t start</h2><p>Try opening the village in Safari and tapping Play music again.</p>')
  }
+}
+music.onclick=()=>{
+ autoplay=false
+ if(!tune.paused){
+   rememberMusic(false)
+   tune.pause()
+   soundLabel(false,'Play music')
+ }else{
+   rememberMusic(true)
+   startMusic(true)
+ }
+}
+function unlockMusic(e){
+ if(autoplay&&!music.contains(e.target)&&!e.repeat)startMusic()
+}
+document.addEventListener('click',unlockMusic,true)
+document.addEventListener('touchend',unlockMusic,{capture:true,passive:true})
+document.addEventListener('keydown',unlockMusic,true)
+function prepareMusic(){
+ if(!autoplay||tune.src)return
+ // Synthesizing the whole medley on the UI thread would stall the globe.
+ const source=URL.createObjectURL(new Blob([carols.toString(),'\npostMessage(carols())'],{type:'text/javascript'}))
+ try{
+   renderer=new Worker(source)
+   renderer.onmessage=({data})=>{
+     renderer.terminate()
+     if(!autoplay||tune.src)return
+     tune.src=URL.createObjectURL(data)
+     startMusic()
+   }
+   renderer.onerror=()=>{renderer.terminate();if(!tune.src)startMusic()}
+ }catch{startMusic()}
+ finally{URL.revokeObjectURL(source)}
 }
 function show(s){inside.innerHTML=s;if(!modal.open)modal.showModal()}
 let slide,idx=0
@@ -826,6 +917,7 @@ function village(c,degrees,mode){
      fir(c,x,y,127+i*30+side*16,mode,i%2===0)
    }
  }
+ trailside(c,mode,north)
  return chimney
 }
 // A wooded shoulder supports the lift in the south-side views.
@@ -916,9 +1008,102 @@ function weather(c,time,chimney,mode,burst){
    c.restore()
  }
 }
+// Tiny trailside lanterns cast a pool of light across the snow.
+function trailside(c,mode,north){
+ c.save()
+ for(const side of [-1,1]){
+   c.save()
+   c.translate(450+side*322,584+side*7)
+   const warm=mode!==1
+   if(warm){
+     c.save();c.scale(1,.22)
+     const pool=c.createRadialGradient(0,0,0,0,0,83)
+     pool.addColorStop(0,'#ffe38ee8');pool.addColorStop(1,'#ffd05600')
+     c.fillStyle=pool;c.fillRect(-83,-83,166,166);c.restore()
+   }
+   c.fillStyle='#37283a';c.fillRect(-4,-70,8,70);c.fillRect(-9,-9,18,9)
+   c.fillRect(-14,-76,28,35)
+   c.fillStyle=warm?'#fff3a3':'#bfe5ef'
+   c.fillRect(-10,-72,9,26);c.fillRect(2,-72,8,26)
+   c.fillStyle='#532b37'
+   c.beginPath();c.moveTo(-20,-75);c.lineTo(0,-94);c.lineTo(20,-75);c.fill()
+   c.strokeStyle='#fff';c.lineWidth=5;c.lineCap='round';c.stroke()
+   if(warm){
+     const glow=c.createRadialGradient(0,-59,2,0,-59,65)
+     glow.addColorStop(0,'#ffdd79ca');glow.addColorStop(1,'#ffa82000')
+     c.fillStyle=glow;c.fillRect(-65,-124,130,130)
+   }
+   c.restore()
+ }
+ if(north>.25){c.restore();return}
+ c.translate(421,587)
+ function oval(x,y,w,h,color){
+   c.fillStyle=color;c.beginPath();c.ellipse(x,y,w,h,0,0,7);c.fill()
+ }
+ oval(-6,0,49,7,'#36589255')
+ c.strokeStyle='#613932';c.lineWidth=4;c.lineCap='round'
+ for(const d of [-1,1]){
+   c.beginPath();c.moveTo(17*d,-27);c.lineTo(41*d,-47)
+   c.moveTo(34*d,-41);c.lineTo(35*d,-51);c.stroke()
+ }
+ for(const [y,r] of [[-23,27],[-59,21]]){
+   const ice=c.createRadialGradient(-9,y-8,2,0,y,r)
+   ice.addColorStop(0,'#fffef6');ice.addColorStop(.65,'#eaf7ff');ice.addColorStop(1,'#95b2d6')
+   oval(0,y,r,r,ice)
+ }
+ for(const y of [-28,-16])oval(-2,y,3,3,'#26263b')
+ for(const x of [-11,5])oval(x,-60,2.6,3,'#26263b')
+ for(let i=-2;i<=2;i++)oval(i*4-3,-48-i*i,1.25,1.25,'#26263b')
+ c.fillStyle='#ed6621';c.beginPath();c.moveTo(-5,-58);c.lineTo(-24,-53);c.lineTo(-4,-52);c.fill()
+ c.strokeStyle='#ad2142';c.lineWidth=10;c.beginPath()
+ c.moveTo(-19,-43);c.quadraticCurveTo(0,-38,18,-44);c.moveTo(10,-41);c.lineTo(19,-18);c.stroke()
+ c.rotate(-.09)
+ oval(0,-76,20,15,'#ce2040')
+ oval(5,-93,7,7,'#fff9df')
+ c.strokeStyle='#fdf2ce';c.lineWidth=8;c.beginPath();c.moveTo(-19,-71);c.lineTo(19,-71);c.stroke()
+ c.restore()
+}
+// Project gravity onto the screen, compensating for portrait/landscape rotation.
+function snowGravity(beta,gamma,angle){
+ const rad=Math.PI/180,b=beta*rad,a=angle*rad
+ const x=Math.cos(b)*Math.sin(gamma*rad),y=Math.sin(b)
+ return {x:x*Math.cos(a)+y*Math.sin(a),y:y*Math.cos(a)-x*Math.sin(a)}
+}
+function crystal(c,x,y,r,spin){
+ c.save();c.translate(x,y);c.rotate(spin)
+ c.strokeStyle='#fff9df';c.lineWidth=1.7;c.lineCap='round'
+ c.beginPath()
+ for(let i=0;i<6;i++){
+   c.moveTo(0,0);c.lineTo(0,r)
+   c.moveTo(-r*.28,r*.74);c.lineTo(0,r*.48);c.lineTo(r*.28,r*.74)
+   c.rotate(Math.PI/3)
+ }
+ c.stroke();c.restore()
+}
+function sparkShow(c,elapsed,mode){
+ if(elapsed<0||elapsed>4600)return
+ c.save()
+ for(const [x,y,delay,color] of [[252,278,0,'#ffbb55'],[656,248,680,'#5fffe5'],[443,153,1460,'#ff7298'],[305,214,2220,'#ffea78'],[617,275,2740,'#ff9ab4']]){
+   const t=(elapsed-delay)/1650
+   if(t<0||t>1)continue
+   const radius=(1-(1-t)**3)*119
+   c.globalAlpha=Math.min(1,(1-t)*1.65)
+   c.strokeStyle=color;c.lineWidth=4
+   for(let i=0;i<32;i++){
+     const a=i*Math.PI/16,k=i%2?.65:1
+     const dx=Math.cos(a)*radius*k,dy=Math.sin(a)*radius*k
+     const px=x+dx,py=y+dy+90*t*t
+     c.beginPath();c.moveTo(px,py);c.lineTo(px-dx*.2,py-dy*.2-13*t);c.stroke()
+     c.fillStyle=mode===1?'#ffec84':'#fffdea'
+     c.beginPath();c.arc(px,py,3.3,0,7);c.fill()
+   }
+ }
+ c.restore()
+}
+let leaveGlobe,tiltEnabled=true,tiltGranted=false
 function globe(){
  page.innerHTML=`<small>Mount Hood • Oregon</small><h1 id="globeTitle">Our snow globe</h1>
- <div style="margin:0 -18px"><div id="orb" role="img" aria-label="Mount Hood with Ellen snowboarding and Nick and both dogs skiing. Swipe to rotate.">
+ <div class="displayCase" style="margin:0 -18px"><div id="orb" role="group" aria-label="Mount Hood with Ellen snowboarding and Nick and both dogs skiing. Swipe to rotate.">
  <canvas id="horizon" width="900" height="900"></canvas><div id="veil" hidden>
  <svg viewBox="0 0 900 450"><defs><linearGradient id="ribbon" x1=".6" x2=".49" y2="1">
  <stop stop-color="#9164ff" stop-opacity="0"/><stop offset=".54" stop-color="#7f73ff" stop-opacity=".4"/>
@@ -931,18 +1116,28 @@ function globe(){
  <canvas id="chairs" width="320" height="510" style="width:35.556%;height:56.667%"></canvas>
  <canvas id="resort" width="900" height="900"></canvas>
  ${sleigh()}${skiParty()}<canvas id="snow" width="900" height="900"></canvas>
- <svg class="glass" viewBox="0 0 900 900" aria-hidden="true"><path d="M81 284Q145 132 310 70Q150 151 81 284M816 283Q870 423 823 564Q897 419 816 283" fill="#fff" opacity=".42"/><path d="M57 315Q103 138 300 47M592 61Q791 128 837 318" fill="none" stroke="#fff" stroke-width="5" opacity=".34"/></svg></div>
+ <svg class="glass" viewBox="0 0 900 900" aria-hidden="true"><path d="M81 284Q145 132 310 70Q150 151 81 284M816 283Q870 423 823 564Q897 419 816 283" fill="#fff" opacity=".42"/><path d="M57 315Q103 138 300 47M592 61Q791 128 837 318" fill="none" stroke="#fff" stroke-width="5" opacity=".34"/></svg>
+ <button id="huntStar" aria-label="Catch the golden star">
+ <svg viewBox="-50 -50 100 100" aria-hidden="true">
+ <defs><radialGradient id="goldDust"><stop stop-color="#fffde6"/><stop offset=".5" stop-color="#ffcb51" stop-opacity=".62"/><stop offset="1" stop-color="#ffb43c" stop-opacity="0"/></radialGradient></defs>
+ <circle r="50" fill="url(#goldDust)"/>
+ <path d="M0-30 8-10 30-9 13 5 18 26 0 14-18 26-13 5-30-9-8-10Z" fill="#ffcc48" stroke="#894219" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M0-24 0 0-24-7-7-8ZM24-7 0 0 14 21 10 4ZM0 0-14 21 0 11Z" fill="#fff9c3"/>
+ <path d="M-30-24v13m-6-7h12M29 10v18m-8-9h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+ </svg></button>
+ </div>
  <button class="plinth" id="memory" aria-label="Open our Mount Hood ski photo"><span>❧</span> Nick <b>♥</b> Ellen <span style="transform:scaleX(-1)">❧</span></button></div>
  <div id="dial"><button class="pill" id="left" aria-label="Rotate left">←</button>
  <div class="direction"><strong id="vista"></strong><span id="bearing"></span></div>
  <button class="pill" id="right" aria-label="Rotate right">→</button></div>
  <div class="sunset" role="group" aria-label="Mountain light">
- <button data-mode="1">Daylight</button><button data-mode="0">Alpenglow</button><button data-mode="2">Night</button></div>
+ <button data-mode="1">Daylight</button><button data-mode="0">Alpenglow</button><button data-mode="2">Night</button>
+ <button id="lights" aria-pressed="true" hidden>Aurora on</button></div>
  <div class="globeActions"><button class="cta" id="shakeSnow">Shake it up</button>
- <button class="pill" id="lights" aria-pressed="true" hidden>Aurora on</button>
+ <button class="pill" id="tiltSnow" aria-pressed="false" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="1" width="12" height="18" rx="3"/><path d="M10 6v8m-3-3 3 3 3-3"/></svg><span>Enable tilt</span></button>
  <button class="pill" id="pauseSnow">Pause</button></div>
- <p id="wish" aria-live="polite">Swipe for a 360° view · Tap the heart for a memory</p>
- <a href="#Home">Back home</a>
+ <div id="hunt"><span aria-hidden="true"></span><output></output><button class="pill" hidden>Play again</button></div>
+ <p id="wish" aria-live="polite">Swipe to turn · Tap the heart for a memory</p>
  <a id="terrainCredit" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Elevation by USGS via Mapzen Terrain Tiles</a>`
  const orb=$('orb'),ctx=$('snow').getContext('2d'),rand=Math.random
  const mountain=$('terrain').getContext('2d'),resort=$('resort').getContext('2d'),chairs=$('chairs').getContext('2d')
@@ -950,6 +1145,85 @@ function globe(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let heartTimer,last=0,paused=reduced.matches,drag,turn=0,clock=0,heartAt=-Infinity
  let angle=160,pendingAngle=0,rotating=false,mode=0,aurora=true,heights,shade,chimney,showLift
+ const tilt=$('tiltSnow'),label=tilt.querySelector('span'),sensor=window.DeviceOrientationEvent
+ const needsTap=typeof sensor?.requestPermission==='function'
+ let gravity={x:0,y:1},target=gravity,listening=false,received=false,timeout
+ let sample
+ function remap(){
+   if(!sample)return
+   target=snowGravity(sample.beta,sample.gamma,screen.orientation?.angle??window.orientation??0)
+ }
+ function orient(e){
+   if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
+   if(!received){
+     received=true
+     clearTimeout(timeout)
+     label.textContent='Tilt on'
+     tilt.setAttribute('aria-pressed','true')
+   }
+   sample={beta:e.beta,gamma:e.gamma}
+   remap()
+ }
+ function disconnect(){
+   clearTimeout(timeout)
+   window.removeEventListener('deviceorientation',orient)
+   window.removeEventListener('orientationchange',remap)
+   screen.orientation?.removeEventListener('change',remap)
+   listening=received=false
+   sample=null
+   target={x:0,y:1}
+   label.textContent='Enable tilt'
+   tilt.setAttribute('aria-pressed','false')
+   tilt.style.removeProperty('--down')
+ }
+ function unavailable(message){
+   disconnect()
+   if(needsTap||userRequested){tiltGranted=false;$('wish').textContent=message}
+   else tilt.hidden=true
+ }
+ let userRequested=false
+ function listen(){
+   listening=true
+   label.textContent='Starting…'
+   window.addEventListener('deviceorientation',orient)
+   window.addEventListener('orientationchange',remap)
+   screen.orientation?.addEventListener('change',remap)
+   timeout=setTimeout(()=>unavailable('No motion data. Try tilting your phone or tap Shake it up.'),4500)
+ }
+ leaveGlobe=()=>{
+   disconnect()
+   clearTimeout(heartTimer)
+ }
+ if(sensor&&window.isSecureContext){
+   tilt.hidden=false
+   if(tiltEnabled&&(!needsTap||tiltGranted))listen()
+   tilt.onclick=async()=>{
+     if(listening){
+       tiltEnabled=false
+       disconnect()
+       $('wish').textContent='Tilt off · Snow falls straight down.'
+       return
+     }
+     userRequested=true
+     tilt.disabled=true
+     try{
+       if(needsTap){
+         const result=await sensor.requestPermission()
+         if(!orb.isConnected)return
+         if(result!=='granted'){
+           unavailable('Motion access is off. Allow it in browser settings or tap Shake it up.')
+           return
+         }
+         tiltGranted=true
+       }
+       tiltEnabled=true
+       listen()
+       $('wish').textContent=paused?'Tap Play to see the snow follow your phone.':'Tilt left or right to steer the snow.'
+     }catch{
+       if(orb.isConnected)unavailable('Tilt is unavailable. You can still shake the globe.')
+     }finally{tilt.disabled=false}
+   }
+ }
  function rotate(delta){
    angle=((angle+delta)%360+360)%360
    mountain.clearRect(0,0,900,900)
@@ -983,7 +1257,7 @@ function globe(){
  function frame(t){
    pending=false
    if(!orb.isConnected||paused)return
-   const dt=Math.min(2,(t-last)/16.67)
+   const dt=Math.max(0,Math.min(2,(t-last)/16.67))
    last=t
    clock+=dt*16.67
    paint(dt)
@@ -994,28 +1268,82 @@ function globe(){
    if(showLift){chairs.globalAlpha=showLift;lift(chairs,clock)}
    ctx.clearRect(0,0,900,900)
    weather(ctx,clock,chimney,mode,(clock-heartAt)/3800)
+   sparkShow(ctx,clock-finaleAt,mode)
+   const ease=1-Math.exp(-dt*.12)
+   gravity={x:gravity.x+(target.x-gravity.x)*ease,y:gravity.y+(target.y-gravity.y)*ease}
+   const down=Math.atan2(-gravity.x,gravity.y)
+   if(received&&Math.hypot(gravity.x,gravity.y)>.08)tilt.style.setProperty('--down',down+'rad')
+   // The projected force fades as the phone lies flat. Keep a little eddy in the glass.
    for(const f of flakes){
-     if(!paused){
-       f.x=(900+f.x+dt*(f.vx+Math.sin(clock/840+f.y/120)*.6))%900
-       f.y=(900+f.y+dt*(f.vy+.33*f.r))%900
-       f.vx*=.966**dt
-       f.vy*=.966**dt
+     const fall=.26+.41*f.r,drift=Math.sin(clock/840+f.y/120)*.36
+     f.x=(900+f.x+dt*(f.vx+gravity.x*fall+drift))%900
+     f.y=(900+f.y+dt*(f.vy+gravity.y*fall+Math.cos(clock/1300+f.x/96)*.17))%900
+     f.vx*=.966**dt
+     f.vy*=.966**dt
+     ctx.globalAlpha=.26+.12*f.r
+     if(f.r>4.15)crystal(ctx,f.x,f.y,f.r*2.35,clock*.00048+f.r*31)
+     else{
+       ctx.fillStyle=f.r>3.8?'#ffdf93':'white'
+       ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill()
      }
-     ctx.fillStyle=f.r>4.3?'#ffdf93':'white'
-     ctx.globalAlpha=.24+.12*f.r
-     ctx.beginPath()
-     ctx.arc(f.x,f.y,f.r,0,Math.PI*2)
-     ctx.fill()
    }
-
+   // A crescent of loose powder follows the low rim of the glass.
+   ctx.save();ctx.translate(450,450);ctx.rotate(down)
+   ctx.globalAlpha=.75*Math.hypot(gravity.x,gravity.y)
+   ctx.fillStyle=mode===2?'#d8f4ff':'#fffaf4'
+   ctx.beginPath()
+   for(let i=0;i<97;i++){
+     const a=(i-48)*.019,depth=Math.cos(a*1.7)**2
+     const r=444-depth*(12+10*Math.sin(i*41+clock*.001))
+     ctx.moveTo(r*Math.sin(a)+8,r*Math.cos(a))
+     ctx.arc(r*Math.sin(a),r*Math.cos(a),4+depth*6,0,7)
+   }
+   ctx.fill();ctx.restore()
    ctx.globalAlpha=1
  }
  function pause(value){
    paused=value
    $('pauseSnow').textContent=paused?'Play':'Pause'
    orb.classList.toggle('still',paused)
-   if(!paused&&!pending){pending=true;requestAnimationFrame(frame)}
+   if(!paused&&!pending){last=performance.now();pending=true;requestAnimationFrame(frame)}
  }
+ const star=$('huntStar'),hunt=$('hunt'),again=hunt.querySelector('button')
+ const spots=[[26,24],[76,32],[48,18]]
+ let caught=0,finaleAt=-Infinity
+ function huntStatus(){
+   const done=caught===spots.length
+   hunt.querySelector('span').innerHTML='<b>'+'★'.repeat(caught)+'</b>'+'☆'.repeat(3-caught)
+   hunt.querySelector('output').textContent=done?'All three, Ellen!':caught?caught+' of 3 stars · Catch the next one':'Tap the gold star in the sky'
+   again.hidden=!done
+   star.hidden=done
+   if(!done){
+     const [x,y]=spots[caught]
+     star.style.left=x+'%';star.style.top=y+'%'
+     star.setAttribute('aria-label','Catch golden star '+(caught+1)+' of 3')
+   }
+ }
+ star.onclick=e=>{
+   if(e.detail&&moved)return
+   if(caught>=3)return
+   const [x,y]=spots[caught++]
+   if(!paused)swirl(x*9,y*9,12)
+   huntStatus()
+   if(caught===3){
+     finaleAt=clock-(paused?1200:0)
+     heartAt=clock-(paused?1400:0)
+     $('wish').textContent='A little starlight for Nick, Ellen, Blaze & Tucker ♥'
+     if(paused)paint(0)
+     again.focus({preventScroll:true})
+   }
+ }
+ again.onclick=()=>{
+   caught=0;finaleAt=heartAt=-Infinity
+   huntStatus()
+   $('wish').textContent='Swipe to turn · Tap the heart for a memory'
+   if(paused)paint(0)
+   star.focus({preventScroll:true})
+ }
+ huntStatus()
  lighting(0)
  pause(paused)
  loadRelief().then(h=>{
@@ -1037,9 +1365,15 @@ function globe(){
      f.vy=dx*k-rand()*8
    }
  }
- orb.onpointerdown=e=>{drag=e.clientX;e.target.setPointerCapture(e.pointerId)}
+ let moved=false
+ orb.onpointerdown=e=>{
+   moved=false
+   drag=e.clientX
+   e.target.setPointerCapture(e.pointerId)
+ }
  orb.onpointermove=e=>{
-   if(drag==null||Math.abs(e.clientX-drag)<2)return
+   if(drag==null||Math.abs(e.clientX-drag)<(moved?2:7))return
+   moved=true
    const box=orb.getBoundingClientRect()
    pendingAngle+=(drag-e.clientX)*180/box.width
    if(!rotating){
@@ -1052,7 +1386,21 @@ function globe(){
    }
    drag=e.clientX
  }
- orb.onpointercancel=orb.onpointerup=()=>drag=null
+ orb.onpointercancel=()=>drag=null
+ orb.onpointerup=e=>{
+   if(drag!=null&&!moved&&!paused&&e.target===orb){
+     const box=orb.getBoundingClientRect()
+     const x=(e.clientX-box.left)*900/box.width,y=(e.clientY-box.top)*900/box.height
+     for(const f of flakes){
+       const dx=f.x-x,dy=f.y-y,d=Math.hypot(dx,dy)
+       if(d<220){
+         const k=(1-d/220)*16/(d+5)
+         f.vx+=dx*k;f.vy+=dy*k
+       }
+     }
+   }
+   drag=null
+ }
  const wishes=['A kiss under the village lights ♥','One slow dance in the kitchen ♫','A snow day with the pups ❄','Two mugs of cocoa, one blanket ♥']
  $('shakeSnow').onclick=()=>{
    heartAt=clock
@@ -1068,6 +1416,6 @@ function globe(){
    if(!paused&&!reduced.matches)orb.animate([0,-5,5,-3,3,0].map(a=>({transform:'rotate('+a+'deg)'})),{duration:490})
  }
 }
-function render(){modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
-onhashchange=render;render()
+function render(){leaveGlobe?.();leaveGlobe=null;modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
+onhashchange=render;render();prepareMusic()
 </script></html>
