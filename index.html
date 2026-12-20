@@ -439,7 +439,14 @@ function picks(){return ideas.map((_,i)=>i).filter(i=>filter==='All'||filter===i
 function draw(){let a=picks();if(a.length>1)a=a.filter(i=>i!==last);last=a[Math.floor(Math.random()*a.length)];show(dateCard(last))}
 function dates(){page.innerHTML=`<small>Portland • Just us</small><h1>Date night</h1><a class="cta" href="events.html">Explore Portland events ↗</a><p>Check official listings for dates and closures.</p><h2>Our date jar</h2><div>${['All','Cozy','Outside','Saved'].map(x=>`<button class="${filter===x?'pill saved':''}" onclick="filter='${x}';dates()">${x}</button>`).join('')}</div>${picks().length?' <button onclick="draw()">✦ Surprise me</button>':'<p>Tap ♡ on a date to save it here.</p>'}${picks().map(dateCard).join('')}<small>Saved on this device</small>`}
 function openChristmasLetter(){
-  show(`<section class="post"><b>✉ CHRISTMAS MAIL · FROM NICK</b><div class="message">Hiiiii Ellenor! I’m so lucky I get to wake up next to you on Christmas Day. You bring me holiday cheer more than Santa, presents, peppermint hot cocoa, and Excel! I’ve had an amazing year with you that is about to get even more amazing as we take this next step in our relationship and move in together. I know I’m a nervous boy sometimes, but you should know that I love you and am sincerely looking forward to waking up next to you everyday. Merry Christmas sweetie ❤️ 🎄!</div></section>`)
+  show(`<section class="post"><b>✉ CHRISTMAS MAIL · FROM NICK</b><div class="message">Hiiiii Ellenor! I’m so lucky I get to wake up next to you on Christmas Day. You bring me holiday cheer more than Santa, presents, peppermint hot cocoa, and Excel! I’ve had an amazing year with you that is about to get even more amazing as we take this next step in our relationship and move in together. I know I’m a nervous boy sometimes, but you should know that I love you and am sincerely looking forward to waking up next to you everyday. Merry Christmas sweetie ❤️ 🎄!</div><div style="display:flex;align-items:center;justify-content:center;gap:9px;color:#922538;font:italic 16px Georgia">
+    <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/>
+      <text x="24" y="31" text-anchor="middle" fill="#512635" font-family="Georgia,serif" font-weight="bold" font-size="21">AI</text>
+      <path d="M9 9L39 39" stroke="#fff5df" stroke-width="5"/>
+      <path d="M9 9L39 39" stroke="currentColor" stroke-width="3"/>
+    </svg>Written by Nick, without AI
+  </div></section>`)
   modal.scrollTop=0
 }
 const mailEnabled=false
