@@ -905,7 +905,13 @@ function buildHood(){
  return rows
 }
 let hoodMesh
-function hood(c,degrees){
+function hood(c,degrees,mode){
+ // Match the sky even before the elevation image is available.
+ const palette=[
+   ['#363151','#765272','#514e88','#65659e','#8279a3','#9886a7','#b39bb2','#ffd1b1'],
+   ['#303752','#655c72','#384b71','#5473a0','#85a6ce','#bed5ed','#edf6ff','#ffe2cc'],
+   ['#151d3c','#32385a','#263965','#2f4477','#49669a','#7193bd','#a3c5e9','#c8e8ff']
+ ][mode]
  const {sin,cos,PI}=Math, rad=PI/180
  c.clearRect(0,0,900,900)
  function poly(color,...points){
@@ -925,7 +931,7 @@ function hood(c,degrees){
    const area=(b[0]-a[0])*(d[2]-a[2])-(d[0]-a[0])*(b[2]-a[2])
    const rise=(b[0]-a[0])*(d[1]-a[1])-(d[0]-a[0])*(b[1]-a[1])
    const light=(slope+.31*rise)/(area||1)-.17
-   const tint=a[3]&&light>-1.25?(light>.7?'#303752':'#655c72'):light>1.25?'#384b71':light>.65?'#5473a0':light>.25?'#85a6ce':light>0?'#bed5ed':light>-.55?'#edf6ff':'#ffe2cc'
+   const tint=palette[a[3]&&light>-1.25?(light>.7?0:1):light>1.25?2:light>.65?3:light>.25?4:light>0?5:light>-.55?6:7]
    faces.push([(a[2]+b[2]+d[2])/3,tint,a,b,d])
  }
  for(let j=1;j<rings.length;j++)for(let i=0;i<144;i++){
@@ -939,7 +945,7 @@ function hood(c,degrees){
 // Cache the elevation image separately so returning visits can still show the
 // real summit on a weak connection. Only memoize successful decodes.
 const elevationURL='hood-elevation.png'
-let relief
+let relief,readyHeights
 async function readElevation(){
  let cache,saved,blob,url
  try{
@@ -966,6 +972,7 @@ async function readElevation(){
    const h=new Uint16Array(n*n)
    for(let i=0;i<h.length;i++)h[i]=256*data[4*i]+data[4*i+1]
    if(!saved)cache?.put(elevationURL,new Response(blob)).catch(()=>{})
+   readyHeights=h
    return h
  }catch(error){
    if(saved)await cache.delete(elevationURL).catch(()=>{})
@@ -1436,12 +1443,12 @@ function globe(){
  const flakes=Array.from({length:maxSnow},()=>({x:rand()*900,y:rand()*900,r:.6+rand()**2*4,vx:0,vy:0}))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let heartTimer,last=0,paused=reduced.matches,drag,turn=0,clock=0,heartAt=-Infinity
- let angle=160,pendingAngle=0,rotating=false,mode=0,aurora=true,heights,shade,chimney,showLift
+ let angle=160,pendingAngle=0,rotating=false,mode=0,aurora=true,heights=readyHeights,shade,chimney,showLift
  function rotate(delta){
    angle=((angle+delta)%360+360)%360
    mountain.clearRect(0,0,900,900)
    if(heights)drawRelief(mountain,heights,shade,angle*Math.PI/180)
-   else hood(mountain,angle)
+   else hood(mountain,angle,mode)
    showLift=Math.max(0,Math.min(1,(angle-90)/24,(242-angle)/24))
    if(showLift){mountain.globalAlpha=showLift;shoulder(mountain,mode);mountain.globalAlpha=1}
    resort.clearRect(0,0,900,900)
@@ -1554,7 +1561,7 @@ function globe(){
    }
  }
  huntStatus()
- lighting(0)
+ lighting(mode) // Start in Alpenglow.
  pause(paused)
  let retryTimer
  async function restoreTerrain(retry=true){
@@ -1576,7 +1583,7 @@ function globe(){
    clearTimeout(replayTimer)
    clearTimeout(heartTimer)
  }
- restoreTerrain()
+ if(!heights)restoreTerrain()
 
  function updateAurora(){
    $('veil').hidden=mode!==2||!aurora
@@ -1652,6 +1659,6 @@ function globe(){
  }
 }
 function render(){villageSize.disconnect();leaveGlobe?.();leaveGlobe=null;modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));[home,globe,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
-onhashchange=render;render();prepareMusic()
+onhashchange=render;render();loadRelief();prepareMusic()
 </script></html>
 
