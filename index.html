@@ -577,7 +577,7 @@ function adventureMap(){
   const [name,,,id,idea]=stops[i]
   const dest=$('destination')
   if(id===null){dest.innerHTML=`<strong>Dreaming of ${name}</strong><p>${idea}</p>`;return}
-  const ids=id===7?[7,20]:[id]
+  const ids=id===7?[7,20]:id===6?[6,5]:[id]
   dest.innerHTML=ids.map(photoId=>{
    const [src,alt,title]=photos[photoId]
    return `<button style="padding:0;width:${100/ids.length}%"><img style="display:block;max-height:26dvh;margin:auto" src="${src}" alt="${alt}">${title} ↗</button>`
