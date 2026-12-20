@@ -68,21 +68,19 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .sunset{width:min(99%,389px);border:1px solid #ffffff35;background:#071a2e99;border-radius:28px;gap:0;overflow:hidden;margin:10px auto}
 .sunset button{flex:1;padding:6px 0;border-radius:28px;font-size:14px}
 .sunset button[aria-pressed=true]{background:#ffda96;color:#331b2b;font-weight:bold}
-#wish{font-size:14px;margin:4px auto 0;color:#c8dce5}
 
 #dial .direction{width:186px}
 #dial #bearing{display:block}
 @media(max-width:375px){
  .globeActions{gap:4px}
  .sunset button{font-size:12px}
- #wish{font-size:12px}
 }
 
 /* Keep the stars outside the glass still. */
 body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;scale:.7}
 #page:has(#orb){padding-top:0}
 .globeActions button,.globeActions .cta{font-size:14px;white-space:nowrap;padding:8px 15px}
-#hunt[hidden],#huntStar[hidden],#veil[hidden],#globeTitle .hiddenStar[hidden]{display:none}
+#huntStar[hidden],#veil[hidden],#globeTitle .hiddenStar[hidden]{display:none}
 #nightSky span{display:block;font:11px/1.25 system-ui}
 .globeActions{width:min(99%,389px);background:#071a2e99;border:1px solid #ffffff35;border-radius:28px;padding:3px;box-sizing:border-box}
  .snowLevel{display:flex;align-items:center;flex:1;min-width:0;height:44px;color:#ffda96}
@@ -98,10 +96,6 @@ body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;sca
 #huntStar svg{pointer-events:none;width:100%;overflow:visible;animation:starlight 1.65s ease-in-out infinite alternate}
 #huntStar:focus-visible{outline:2px solid white;border-radius:50%}
 @keyframes starlight{from{opacity:.78}to{opacity:1}}
-#hunt{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:#ffe1a2;margin:9px auto 0}
-#hunt span{letter-spacing:3px;font-size:17px}
-#hunt span b{color:#ffe186;text-shadow:0 0 7px #ff9e22}
-#hunt button{padding:7px 14px}
 @media(max-width:389px){
  .globeActions button,.globeActions .cta{font-size:13px;padding:8px}
 }
@@ -115,13 +109,9 @@ body:has(#orb) header{padding-block:4px}
 #orb{width:min(100cqw,calc(100cqh - 32px),560px);margin:0;flex:none}
 .plinth{width:min(73cqw,73cqh,380px);margin:max(-6cqh,-30px) auto 0;min-height:38px;padding:5px 0;letter-spacing:1px;font-size:16px;flex:none}
 #globeTitle{font-size:clamp(24px,4dvh,40px)}
-#hunt{gap:6px;line-height:1.2}
-#hunt button{padding:5px 9px}
-#wish{line-height:1.25}
 .snowLevel{margin-right:10px}
 @media(max-height:760px),(max-width:360px){
  #page:has(#orb)>small{display:none}
- #wish,#hunt{font-size:12px}
 
  #globeTitle{font-size:25px}
 }
@@ -142,7 +132,6 @@ body:has(#orb) header{padding-block:4px}
  #page:has(#orb){gap:0}
  #globeTitle .hiddenStar{height:30px;font-size:18px}
  #dial button,.sunset button{min-height:36px;padding-block:3px}
- #hunt button{padding-block:2px}
 }
 /* Reserve the actual header and navigation heights; let the village fill the rest. */
 body:has(#page>.hero){display:grid;height:100dvh;grid-template-rows:auto minmax(min-content,1fr) auto;grid-template-columns:100%;padding-top:env(safe-area-inset-top)}
@@ -1258,8 +1247,7 @@ function globe(){
    <b id="snowPercent" aria-hidden="true"></b>
  </div>
 </div>
- <div id="hunt"><span aria-hidden="true"></span><output></output><button class="pill" hidden>Play again</button></div>
- <p id="wish" aria-live="polite">Swipe to turn · Tap the heart for a memory</p>`
+`
  const orb=$('orb'),ctx=$('snow').getContext('2d'),rand=Math.random
  const mountain=$('terrain').getContext('2d'),resort=$('resort').getContext('2d'),chairs=$('chairs').getContext('2d')
  const snowfall=$('snowfall')
@@ -1365,15 +1353,12 @@ function globe(){
    orb.classList.toggle('still',paused)
    if(!paused&&!pending){last=performance.now();pending=true;requestAnimationFrame(frame)}
  }
- const star=$('huntStar'),hunt=$('hunt'),again=hunt.querySelector('button')
+ const star=$('huntStar')
+ let replayTimer
  const spots=[[26,24],[76,30],[45,10]]
  let caught=0,finaleAt=-Infinity
  function huntStatus(){
    const done=caught===spots.length
-   hunt.hidden=mode===1||caught===0
-   hunt.querySelector('span').innerHTML='<b>'+'★'.repeat(caught)+'</b>'+'☆'.repeat(3-caught)
-   hunt.querySelector('output').textContent=done?'All three, Ellen!':caught?caught+' of 3 stars · Catch the next one':''
-   again.hidden=!done
    star.hidden=done||mode===1
    if(!done){
      const [x,y]=spots[caught]
@@ -1390,114 +1375,14 @@ function globe(){
    if(caught===3){
      finaleAt=clock-(paused?1200:0)
      heartAt=clock-(paused?1400:0)
-     $('wish').textContent='A little starlight for Nick, Ellen, Blaze & Tucker ♥'
      if(paused)paint(0)
-     again.focus({preventScroll:true})
+     replayTimer=setTimeout(()=>{
+       caught=0
+       finaleAt=heartAt=-Infinity
+       huntStatus()
+       if(paused)paint(0)
+     },5000)
    }
- }
- again.onclick=()=>{
-   caught=0;finaleAt=heartAt=-Infinity
-   huntStatus()
-   $('wish').textContent='Swipe to turn · Tap the heart for a memory'
-   if(paused)paint(0)
-   star.focus({preventScroll:true})
- }
- huntStatus()
- lighting(0)
- pause(paused)
- let retryTimer
- async function restoreTerrain(retry=true){
-   const h=await loadRelief()
-   if(!orb.isConnected||heights)return
-   if(h){
-     heights=h
-     shade=hillshade(h,mode)
-     rotate(0)
-   }else{
-     if(retry)retryTimer=setTimeout(()=>restoreTerrain(false),1200)
-   }
- }
- function reconnect(){if(!heights)restoreTerrain()}
- window.addEventListener('online',reconnect)
- leaveGlobe=()=>{
-   window.removeEventListener('online',reconnect)
-   clearTimeout(retryTimer)
-   clearTimeout(heartTimer)
- }
- restoreTerrain()
-
- function updateAurora(){
-   $('veil').hidden=mode!==2||!aurora
-   const night=$('nightSky')
-   night.querySelector('span').textContent=mode===2?(aurora?'Aurora on':'Aurora off'):''
-   night.setAttribute('aria-label',mode===2?'Night, aurora '+(aurora?'on':'off')+'. Tap to toggle aurora':'Night')
- }
- $('snowToggle').onclick=()=>{
-   snowfall.value=snowCount?0:lastSnow
-   snowfall.oninput()
- }
- snowfall.oninput=()=>{
-   updateSnowfall()
-   if(paused)paint(0)
- }
- function swirl(x,y,power){
-   for(let index=0;index<snowCount;index++){
-     const f=flakes[index]
-     const dx=f.x-x,dy=f.y-y,k=power/(200+Math.hypot(dx,dy))
-     f.vx=-dy*k+(rand()-.5)*6
-     f.vy=dx*k-rand()*8
-   }
- }
- let moved=false
- orb.onpointerdown=e=>{
-   moved=false
-   drag=e.clientX
-   e.target.setPointerCapture(e.pointerId)
- }
- orb.onpointermove=e=>{
-   if(drag==null||Math.abs(e.clientX-drag)<(moved?2:7))return
-   moved=true
-   const box=orb.getBoundingClientRect()
-   pendingAngle+=(e.clientX-drag)*180/box.width
-   if(!rotating){
-     rotating=true
-     requestAnimationFrame(()=>{
-       if(orb.isConnected)rotate(pendingAngle)
-       pendingAngle=0
-       rotating=false
-     })
-   }
-   drag=e.clientX
- }
- orb.onpointercancel=()=>drag=null
- orb.onpointerup=e=>{
-   if(drag!=null&&!moved&&!paused&&e.target===orb){
-     const box=orb.getBoundingClientRect()
-     const x=(e.clientX-box.left)*900/box.width,y=(e.clientY-box.top)*900/box.height
-     for(let index=0;index<snowCount;index++){
-     const f=flakes[index]
-       const dx=f.x-x,dy=f.y-y,d=Math.hypot(dx,dy)
-       if(d<220){
-         const k=(1-d/220)*16/(d+5)
-         f.vx+=dx*k;f.vy+=dy*k
-       }
-     }
-   }
-   drag=null
- }
- const wishes=['One slow dance in the kitchen ♫','A snow day with the pups ❄','Two mugs of cocoa, one blanket ♥']
- $('shakeSnow').onclick=()=>{
-   heartAt=clock
-   clearTimeout(heartTimer)
-   if(paused){
-     heartAt-=1300;paint(0)
-     heartTimer=setTimeout(()=>{
-       if(paused&&orb.isConnected){heartAt=-Infinity;paint(0)}
-     },3600)
-   }
-   else swirl(450,450,turn%2?-46:46)
-   $('wish').textContent=wishes[turn++%wishes.length]
-   if(!paused&&!reduced.matches)orb.animate([0,-5,5,-3,3,0].map(a=>({transform:'rotate('+a+'deg)'})),{duration:490})
  }
 }
 function render(){leaveGlobe?.();leaveGlobe=null;modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
