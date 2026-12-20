@@ -401,7 +401,10 @@ function dateCard(i){let [type,title,desc]=ideas[i];return `<article class="card
 function picks(){return ideas.map((_,i)=>i).filter(i=>filter==='All'||filter===ideas[i][0]||filter==='Saved'&&saved.includes(i))}
 function draw(){let a=picks();if(a.length>1)a=a.filter(i=>i!==last);last=a[Math.floor(Math.random()*a.length)];show(dateCard(last))}
 function dates(){page.innerHTML=`<small>Portland • Just us</small><h1>Date night</h1><a class="cta" href="events.html">Explore Portland events ↗</a><p>Check official listings for dates and closures.</p><h2>Our date jar</h2><div>${['All','Cozy','Outside','Saved'].map(x=>`<button class="${filter===x?'pill saved':''}" onclick="filter='${x}';dates()">${x}</button>`).join('')}</div>${picks().length?' <button onclick="draw()">✦ Surprise me</button>':'<p>Tap ♡ on a date to save it here.</p>'}${picks().map(dateCard).join('')}<small>Saved on this device</small>`}
-// Add Nick's letters as [photo index, title, message] before enabling.
+function openChristmasLetter(){
+  show(`<section class="post"><b>✉ CHRISTMAS MAIL · FROM NICK</b><div class="message">Hiiiii Ellenor! I’m so lucky I get to wake up next to you on Christmas Day. You bring me holiday cheer more than Santa, presents, peppermint hot cocoa, and Excel! I’ve had an amazing year with you that is about to get even more amazing as we take this next step in our relationship and move in together. I know I’m a nervous boy sometimes, but you should know that I love you and am sincerely looking forward to waking up next to you everyday. Merry Christmas sweetie ❤️ 🎄!</div></section>`)
+  modal.scrollTop=0
+}
 const mailEnabled=false
 const postcards=[]
 const mailGift=''
@@ -450,7 +453,7 @@ function home(){
 page.classList.remove('illuminated')
 let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date.UTC(year,d.getMonth(),d.getDate()))/86400000)
 page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<button id="moonHint" onclick="lightVillage()">☾ Tap the moon to light up Portland</button><br><a class="cta" href="#Globe">❄ Enter our snow globe</a>
-${mailEnabled && postcards.length===9 ? '<button class="mailhome" onclick="mailbox()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>Nine letters for Ellen</strong>Open your Christmas mail →</button>' : ''}<div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
+<button class="mailhome" onclick="openChristmasLetter()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>A Christmas letter for Ellen</strong>Open your letter →</button><div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
 <a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Five festive games</h2>Visit the arcade →</a></div>`}
 function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div>`}
 const winterGames=[
