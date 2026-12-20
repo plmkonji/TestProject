@@ -69,7 +69,6 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .sunset button{flex:1;padding:6px 0;border-radius:28px;font-size:14px}
 .sunset button[aria-pressed=true]{background:#ffda96;color:#331b2b;font-weight:bold}
 #wish{font-size:14px;margin:4px auto 0;color:#c8dce5}
-#terrainCredit:not([hidden]){display:block;font:11px/1.5 system-ui;color:#b6c7d0;margin-top:5px;padding:4px}
 
 #dial .direction{width:186px}
 #dial #bearing{display:block}
@@ -86,10 +85,13 @@ body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;sca
 #hunt[hidden],#huntStar[hidden],#veil[hidden],#globeTitle .hiddenStar[hidden]{display:none}
 #nightSky span{display:block;font:11px/1.25 system-ui}
 .globeActions{width:min(99%,389px);background:#071a2e99;border:1px solid #ffffff35;border-radius:28px;padding:3px;box-sizing:border-box}
-.snowLevel{flex:1;min-width:0;position:relative;height:44px;margin:0 5px;color:#fff1d7;font:600 12px/17px system-ui}
-.snowLevel span{position:absolute;inset:1px 1px auto;display:flex;justify-content:space-between;pointer-events:none}
-#snowPercent{color:#ffda96;font-variant-numeric:tabular-nums}
-#snowfall{display:block;box-sizing:border-box;width:100%;height:44px;margin:0;padding:16px 0 0;background:none;border:0;accent-color:#ffda96;cursor:pointer;touch-action:pan-y}
+ .snowLevel{display:flex;align-items:center;flex:1;min-width:0;height:44px;color:#ffda96}
+.globeActions #snowToggle{background:none;border:none;padding:0;font:23px system-ui;color:inherit}
+#snowToggle[aria-pressed=false]{opacity:.55}
+#snowPercent{font:600 11px system-ui;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+#snowfall{appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:0;height:44px;margin:0;padding:0;border:none;background:linear-gradient(to right,#ffda96 var(--fill),#ffffff42 var(--fill)) center/100% 4px no-repeat;cursor:pointer;touch-action:pan-y}
+#snowfall::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:0;border-radius:50%;background:#fff2cf;box-shadow:0 0 8px #ffc770aa}
+#snowfall::-moz-range-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:0;border-radius:50%;background:#fff2cf;box-shadow:0 0 8px #ffc770aa}
 #snowfall:focus-visible{outline:2px solid #ffda96;outline-offset:2px}
 @media(max-width:380px),(max-height:500px){.globeActions #shakeSnow,.globeActions #pauseSnow{padding-inline:9px}.snowLevel{margin:0 2px}}
 #huntStar{position:absolute;left:22%;top:31%;width:max(44px,14%);aspect-ratio:1;padding:0;translate:-50% -50%;touch-action:pan-y}
@@ -1204,27 +1206,31 @@ function globe(){
  <div class="sunset" role="group" aria-label="Mountain light">
  <button data-mode="1">Daylight</button><button data-mode="0">Alpenglow</button><button data-mode="2" id="nightSky">Night<span></span></button></div>
  <div class="globeActions"><button class="cta" id="shakeSnow">Shake it up</button>
- <label class="snowLevel">
-   <span aria-hidden="true">❄︎ Snow <b id="snowPercent"></b></span>
+ <div class="snowLevel">
+   <button id="snowToggle" aria-label="Snowfall" aria-pressed="true">❄︎</button>
    <input id="snowfall" type="range" min="0" max="100" step="1" value="50" aria-label="Snowfall intensity">
- </label>
+   <b id="snowPercent" aria-hidden="true"></b>
+ </div>
  <button class="pill" id="pauseSnow">Pause</button></div>
  <div id="hunt"><span aria-hidden="true"></span><output></output><button class="pill" hidden>Play again</button></div>
- <p id="wish" aria-live="polite">Swipe to turn · Tap the heart for a memory</p>
- <a id="terrainCredit" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Elevation by USGS via Mapzen Terrain Tiles</a>`
+ <p id="wish" aria-live="polite">Swipe to turn · Tap the heart for a memory</p>`
  const orb=$('orb'),ctx=$('snow').getContext('2d'),rand=Math.random
  const mountain=$('terrain').getContext('2d'),resort=$('resort').getContext('2d'),chairs=$('chairs').getContext('2d')
  const snowfall=$('snowfall')
- let snowCount
+ const maxSnow=1800
+ let snowCount,lastSnow=50
  function updateSnowfall(){
    const level=Number(snowfall.value)
    // Keep the original steady snowfall at the midpoint and heavy snow at maximum.
-   snowCount=Math.round(level<=50?level*4.5:225+(level-50)*3.9)
+   snowCount=Math.round(level<=50?level*4.5:225+(maxSnow-225)*((level-50)/50)**2)
+   if(level)lastSnow=level
+   $('snowToggle').setAttribute('aria-pressed',String(level>0))
+   snowfall.style.setProperty('--fill',level+'%')
    $('snowPercent').textContent=level+'%'
    snowfall.setAttribute('aria-valuetext',level+'%')
  }
  updateSnowfall()
- const flakes=Array.from({length:420},()=>({x:rand()*900,y:rand()*900,r:.6+rand()**2*4,vx:0,vy:0}))
+ const flakes=Array.from({length:maxSnow},()=>({x:rand()*900,y:rand()*900,r:.6+rand()**2*4,vx:0,vy:0}))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let heartTimer,last=0,paused=reduced.matches,drag,turn=0,clock=0,heartAt=-Infinity
  let angle=160,pendingAngle=0,rotating=false,mode=0,aurora=true,heights,shade,chimney,showLift
@@ -1289,9 +1295,9 @@ function globe(){
      // Keep the high ridges readable through the foreground snowfall.
      const ridge=Math.max(0,Math.min(1,(f.y-125)/65,(460-f.y)/75,(f.y*.99+46-Math.abs(f.x-450))/80))
      ctx.globalAlpha=(.24+.12*f.r)*(1-.62*ridge)
-     if(f.r>4.15)crystal(ctx,f.x,f.y,f.r*(2.35-1.35*ridge),clock*.00048+f.r*31)
+     if(index<420&&f.r>4.15)crystal(ctx,f.x,f.y,f.r*(2.35-1.35*ridge),clock*.00048+f.r*31)
      else{
-       ctx.fillStyle=f.r>3.8?'#ffdf93':'white'
+       ctx.fillStyle=index<420&&f.r>3.8?'#ffdf93':'white'
        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill()
      }
    }
@@ -1361,9 +1367,7 @@ function globe(){
      heights=h
      shade=hillshade(h,mode)
      rotate(0)
-     $('terrainCredit').hidden=false
    }else{
-     $('terrainCredit').hidden=true
      if(retry)retryTimer=setTimeout(()=>restoreTerrain(false),1200)
    }
  }
@@ -1381,6 +1385,10 @@ function globe(){
    const night=$('nightSky')
    night.querySelector('span').textContent=mode===2?(aurora?'Aurora on':'Aurora off'):''
    night.setAttribute('aria-label',mode===2?'Night, aurora '+(aurora?'on':'off')+'. Tap to toggle aurora':'Night')
+ }
+ $('snowToggle').onclick=()=>{
+   snowfall.value=snowCount?0:lastSnow
+   snowfall.oninput()
  }
  snowfall.oninput=()=>{
    updateSnowfall()
@@ -1404,7 +1412,7 @@ function globe(){
    if(drag==null||Math.abs(e.clientX-drag)<(moved?2:7))return
    moved=true
    const box=orb.getBoundingClientRect()
-   pendingAngle+=(drag-e.clientX)*180/box.width
+   pendingAngle+=(e.clientX-drag)*180/box.width
    if(!rotating){
      rotating=true
      requestAnimationFrame(()=>{
