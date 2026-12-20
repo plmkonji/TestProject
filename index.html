@@ -40,6 +40,17 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .cottage>*{pointer-events:none}
 .cottage .doorHit{pointer-events:all}
 #villageMagic{pointer-events:none}
+
+.keepsake{text-align:center;color:#502635}
+.keepsake p{margin:10px 0}
+#destination{min-height:calc(26dvh + 36px)}
+.atlas{position:relative;background:#87bfca;border-radius:14px;overflow:hidden}
+.atlas svg{display:block}
+.atlas button{position:absolute;transform:translate(-12px,-50%);font:bold clamp(12px,3.5vw,16px) Georgia;color:#203e38;white-space:nowrap;padding:0 7px;height:36px;background:#fffae9;border-radius:18px;box-shadow:0 2px 5px #16384244}
+.atlas button[aria-pressed=true]{background:#ffda84;outline:2px solid #963a31}
+.pane{width:min(100%,41dvh);aspect-ratio:4/5;position:relative;margin:auto;border:5px solid #ad764a;background:#263d42;border-radius:48% 48% 9px 9px / 25% 25% 9px 9px;overflow:hidden}
+.pane canvas,.pane img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;touch-action:none;user-select:none}
+.pane canvas{cursor:crosshair}
 </style><style>
 #orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
 #orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -432,7 +443,7 @@ modal.onclose=()=>clearInterval(slide)
 function view(i){idx=(i+photos.length)%photos.length;let [src,alt,title]=(page.querySelector(".photo")?galleryOrder:photos)[idx];show(`<img src="${src}" alt="${alt}"><h3>${title}</h3><div class=row><button onclick="view(idx-1)">← Prev</button><button onclick="play()">${slide?'Pause':'Play'} · ${idx+1}/${photos.length}</button><button onclick="view(idx+1)">Next →</button></div>`)}
 function play(){if(slide){clearInterval(slide);slide=null}else slide=setInterval(()=>view(idx+1),4000);view(idx)}
 modal.addEventListener('close',()=>slide=null)
-modal.onkeydown=e=>{if(inside.querySelector('img')&&['ArrowLeft','ArrowRight'].includes(e.key))view(idx+(e.key==='ArrowLeft'?-1:1))}
+modal.onkeydown=e=>{if(!inside.querySelector('.keepsake')&&inside.querySelector('img')&&['ArrowLeft','ArrowRight'].includes(e.key))view(idx+(e.key==='ArrowLeft'?-1:1))}
 
 const ideas=[
 ['Cozy','The living room cinema','Each pick a Christmas movie. Flip a coin for the first feature. Loser makes popcorn with crushed peppermint on the side.'],
@@ -540,12 +551,92 @@ page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?
 <button class="mailhome" onclick="openChristmasLetter()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>A Christmas letter for Ellen</strong>Open your letter →</button>`
  villageSize.observe(page.querySelector('.scene'))
 }
+function adventureMap(){
+ const stops=[
+  ['Mt. Hood',148,51,7],['Las Vegas',229,225,0],['Hawaii',52,251,3],['Colorado',242,120,6],
+  ['Bend',149,104,null,'Bike the trails, then split a giant plate of fries.'],
+  ['Lake Tahoe',170,165,null,'One snowboard, two skis and a lake view.']
+ ]
+ show(`<section class="keepsake"><h2>Our adventure map</h2>
+ <div class="atlas">
+ <svg viewBox="0 0 360 300" width="100%" aria-hidden="true">
+ <defs><pattern id="waves" width="30" height="22" patternUnits="userSpaceOnUse"><path d="M0 10q5 5 10 0t10 0" fill="none" stroke="#fff" opacity=".26"/></pattern>
+ <g id="peak"><path fill="#568473" d="M0 0l15-26L30 0"/><path fill="white" d="M8-14l7-12 7 12-7-3Z"/></g></defs>
+ <rect width="360" height="300" fill="url(#waves)"/>
+ <path d="M99 0L105 34 92 80 72 129 90 166 89 191 109 229 141 251 161 282 360 300V0Z" fill="#d8e6c7" stroke="#628e81" stroke-width="3"/>
+ <path d="M76 121H360M147 121V160L249 239 270 121M105 34L148 42H360" stroke="#93b29b" fill="none"/>
+ <use href="#peak" x="111" y="51"/><use href="#peak" x="127" y="56"/><use href="#peak" x="115" y="149"/><use href="#peak" x="131" y="156"/>
+ <path d="M148 51Q95 176 229 225Q127 193 52 251M229 225Q310 202 242 120" stroke="#ac5646" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+ <path d="M17 225l6 4m7 3 6 3m9 9 9 11" stroke="#d8e6c7" stroke-width="8" stroke-linecap="round"/>
+ <g fill="#215462" text-anchor="middle"><text x="43" y="45">N</text><path d="M43 49L52 80 43 71 34 80Z"/><text x="51" y="191" font-style="italic">Pacific</text></g></svg>
+ ${stops.map(([name,x,y,id],i)=>`<button style="left:${x/3.6}%;top:${y/3}%" aria-pressed="false"><b style="color:${id===null?'#126353':'#ae233b'}">${id===null?'⚑':'♥'}</b> ${name}</button>`).join('')}</div>
+ <p>♥ Memories · ⚑ Trip ideas</p><div id="destination" aria-live="polite"></div></section>`)
+ const pins=[...inside.querySelectorAll('.atlas button')]
+ pins.forEach((pin,i)=>pin.onclick=()=>{
+  pins.forEach(p=>p.setAttribute('aria-pressed',p===pin))
+  const [name,,,id,idea]=stops[i]
+  const dest=$('destination')
+  if(id===null){dest.innerHTML=`<strong>Dreaming of ${name}</strong><p>${idea}</p>`;return}
+  const ids=id===7?[7,20]:[id]
+  dest.innerHTML=ids.map(photoId=>{
+   const [src,alt,title]=photos[photoId]
+   return `<button style="padding:0;width:${100/ids.length}%"><img style="display:block;max-height:26dvh;margin:auto" src="${src}" alt="${alt}">${title} ↗</button>`
+  }).join('')
+  dest.querySelectorAll('button').forEach((button,n)=>button.onclick=()=>view(galleryOrder.indexOf(photos[ids[n]])))
+ })
+ pins[0].click()
+ modal.scrollTop=0
+}
+function frostedWindow(i=0){
+ const [src,alt,title]=galleryOrder[i]
+ show(`<section class="keepsake"><h2>Frosted window</h2><p>Wipe the glass to uncover a memory.</p>
+ <div class="pane"><img src="${src}" alt="${alt}"><canvas width="600" height="750" aria-hidden="true"></canvas></div>
+ <p id="winterCaption" aria-live="polite">❄　✦　❄</p>
+ <button class="cta" id="clearGlass">Reveal</button><button id="nextGlass">Next window →</button></section>`)
+ const glass=inside.querySelector('canvas'),c=glass.getContext('2d')
+ const mist=c.createRadialGradient(300,375,0,300,375,475)
+ mist.addColorStop(0,'#b0dae8dc');mist.addColorStop(1,'#f3fcff')
+ c.fillStyle=mist;c.fillRect(0,0,600,750)
+ c.fillStyle='#ffffff66'
+ for(let j=0;j<19000;j++)c.fillRect(Math.random()*600,Math.random()*750,2,2)
+ for(let j=0;j<90;j++){
+  c.font=(14+Math.random()*54)+'px serif'
+  c.fillText('❄',Math.random()*630-20,Math.random()*810)
+ }
+ c.globalCompositeOperation='destination-out'
+ c.lineWidth=106;c.lineCap='round'
+ let last,active
+ function reveal(){
+  c.clearRect(0,0,600,750)
+  $('winterCaption').innerHTML=title
+  $('clearGlass').hidden=true
+ }
+ function wipe(e){
+  const r=glass.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*750/r.height
+  c.beginPath();c.moveTo(...(last||[x+.1,y]));c.lineTo(x,y);c.stroke();last=[x,y]
+ }
+ glass.onpointerdown=e=>{
+  if(!e.isPrimary)return
+  active=e.pointerId;glass.setPointerCapture(active);wipe(e)
+ }
+ glass.onpointermove=e=>{if(e.pointerId===active)wipe(e)}
+ glass.onpointerup=glass.onpointercancel=()=>{
+  active=last=null
+  const pixels=c.getImageData(0,0,600,750).data
+  let clear=0
+  for(let j=3;j<pixels.length;j+=388)if(!pixels[j])clear++
+  if(clear>0.56*pixels.length/388)reveal()
+ }
+ $('clearGlass').onclick=reveal
+ $('nextGlass').onclick=()=>frostedWindow((i+1)%galleryOrder.length)
+ modal.scrollTop=0
+}
 let galleryOrder=photos
 function gallery(){
  const previous=galleryOrder[0]
  galleryOrder=shuffle(photos.slice())
  if(galleryOrder[0]===previous) [galleryOrder[0],galleryOrder[1]]=[galleryOrder[1],galleryOrder[0]]
- page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${galleryOrder.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div>`}
+ page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div style="margin:16px auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="pill" onclick="adventureMap()">⚑ Adventure map</button><button class="pill" onclick="frostedWindow()">❄ Frosted window</button></div><div class="grid">${galleryOrder.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div>`}
 const winterGames=[
  ['Cookie Dash','Tap 15 cookies as fast as you can. Each wrong tap adds a second.','🍪'],
  ['Light the Tree','Light all nine bulbs. Each tap flips a bulb and its neighbors above, below and beside it.','🎄'],
