@@ -131,6 +131,31 @@ body:has(#orb) #sky i{animation:none;top:var(--star-y);opacity:.32!important;sca
  .sunset button{font-size:12px}
  .globeActions button,.globeActions .cta{font-size:13px;padding:7px 10px}
 }
+
+/* Reserve the actual header and navigation heights; let the village fill the rest. */
+body:has(#page>.hero){display:grid;height:100dvh;grid-template-rows:auto minmax(min-content,1fr) auto;grid-template-columns:100%;padding-top:env(safe-area-inset-top)}
+body:has(.hero) :is(header,nav){position:relative;width:100%;margin:0 auto;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+body:has(.hero) header{padding-block:4px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#page:has(>.hero){width:100%;margin:0 auto;display:grid;grid-template-columns:100%;grid-template-rows:auto auto minmax(60px,1fr) auto auto auto;justify-items:center;padding:clamp(28px,6dvh,62px) 18px 8px;gap:clamp(2px,0.7dvh,8px)}
+.hero{margin:0;font-size:min(9vw,5dvh,46px)}
+.hero .hiddenStar{margin-right:-44px}
+.hero~.scene{contain:size;height:100%;min-height:0;min-width:0;margin:0;overflow:hidden}
+.hero~#moonHint{margin:0;padding:4px 0;min-height:40px;font-size:clamp(14px,4vw,17px)}
+.hero~.cta{padding:9px 22px}
+.hero~.mailhome{margin:0;max-width:420px;padding:8px;font-size:14px}
+.hero~.mailhome strong{font-size:clamp(18px,5vw,23px);margin:2px}
+#page:has(.hero) .polar{max-height:100%}
+@media(max-height:550px) and (orientation:landscape){
+ #page:has(>.hero){grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto;padding:2px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));align-items:center;gap:3px}
+ #page:has(.hero) .bough,.hero~.mailhome b{display:none}
+ .hero{font-size:clamp(18px,6dvh,30px)}
+ .hero~.scene{grid-area:1/1/4/2;width:100%}
+ .hero~#moonHint{grid-area:4/1;font-size:14px}
+ .hero~.mailhome{font-size:0;padding:8px}
+ .hero~.mailhome strong{font-size:18px}
+ .hero~.cta{padding:8px;font-size:15px}
+ body:has(.hero) nav a{padding:3px}
+}
 </style>
 
 <div id=sky></div><header><b>✦ &nbsp; Ellen’s Village</b><button id=music>♫ Play music</button></header><main id=page></main><nav></nav><dialog id=modal><div style="text-align:right"><button onclick="modal.close()" aria-label="Close">Close ×</button></div><div id=inside></div></dialog>
@@ -452,9 +477,8 @@ function lightVillage(){
 function home(){
 page.classList.remove('illuminated')
 let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date.UTC(year,d.getMonth(),d.getDate()))/86400000)
-page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<button id="moonHint" onclick="lightVillage()">☾ Tap the moon to light up Portland</button><br><a class="cta" href="#Globe">❄ Enter our snow globe</a>
-<button class="mailhome" onclick="openChristmasLetter()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>A Christmas letter for Ellen</strong>Open your letter →</button><div class="grid"><button class="photo" onclick="view(7)"><img src="${photos[7][0]}" alt="${photos[7][1]}">Our snow day ♥</button><button class="card" onclick="filter='All';draw()"><small>✦ Surprise</small><h3>Pick a date</h3>Shake the jar →</button>
-<a class="card wide" href="#Games"><small>Christmas arcade</small><h2>Five festive games</h2>Visit the arcade →</a></div>`}
+page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<button id="moonHint" onclick="lightVillage()">☾ Tap the moon to light up Portland</button><a class="cta" href="#Globe">❄ Enter our snow globe</a>
+<button class="mailhome" onclick="openChristmasLetter()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>A Christmas letter for Ellen</strong>Open your letter →</button>`}
 function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div>`}
 const winterGames=[
  ['Cookie Dash','Tap 15 cookies as fast as you can. Each wrong tap adds a second.','🍪'],
