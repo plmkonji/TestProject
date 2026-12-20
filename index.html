@@ -554,8 +554,6 @@ page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?
 function adventureMap(){
  const stops=[
   ['Mt. Hood',148,51,7],['Las Vegas',229,225,0],['Hawaii',52,251,3],['Colorado',242,120,6],
-  ['Bend',149,104,null,'Bike the trails, then split a giant plate of fries.'],
-  ['Lake Tahoe',170,165,null,'One snowboard, two skis and a lake view.']
  ]
  show(`<section class="keepsake"><h2>Our adventure map</h2>
  <div class="atlas">
@@ -569,14 +567,13 @@ function adventureMap(){
  <path d="M148 51Q95 176 229 225Q127 193 52 251M229 225Q310 202 242 120" stroke="#ac5646" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
  <path d="M17 225l6 4m7 3 6 3m9 9 9 11" stroke="#d8e6c7" stroke-width="8" stroke-linecap="round"/>
  <g fill="#215462" text-anchor="middle"><text x="43" y="45">N</text><path d="M43 49L52 80 43 71 34 80Z"/><text x="51" y="191" font-style="italic">Pacific</text></g></svg>
- ${stops.map(([name,x,y,id],i)=>`<button style="left:${x/3.6}%;top:${y/3}%" aria-pressed="false"><b style="color:${id===null?'#126353':'#ae233b'}">${id===null?'⚑':'♥'}</b> ${name}</button>`).join('')}</div>
- <p>♥ Memories · ⚑ Trip ideas</p><div id="destination" aria-live="polite"></div></section>`)
+ ${stops.map(([name,x,y])=>`<button style="left:${x/3.6}%;top:${y/3}%" aria-pressed="false"><b style="color:#ae233b">♥</b> ${name}</button>`).join('')}</div>
+ <p>♥ Memories</p><div id="destination" aria-live="polite"></div></section>`)
  const pins=[...inside.querySelectorAll('.atlas button')]
  pins.forEach((pin,i)=>pin.onclick=()=>{
   pins.forEach(p=>p.setAttribute('aria-pressed',p===pin))
-  const [name,,,id,idea]=stops[i]
+  const [,,,id]=stops[i]
   const dest=$('destination')
-  if(id===null){dest.innerHTML=`<strong>Dreaming of ${name}</strong><p>${idea}</p>`;return}
   const ids=id===7?[7,20]:id===6?[6,5]:[id]
   dest.innerHTML=ids.map(photoId=>{
    const [src,alt,title]=photos[photoId]
