@@ -553,7 +553,8 @@ page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?
 }
 function adventureMap(){
  const stops=[
-  ['Mt. Hood',148,51,7],['Las Vegas',229,225,0],['Hawaii',52,251,3],['Colorado',242,120,6],
+  ['Mt. Hood',148,87,7],['Las Vegas',229,225,0],['Hawaii',52,251,3],['Colorado',242,120,6],
+  ['Gifford Pinchot',148,29,9],
  ]
  show(`<section class="keepsake"><h2>Our adventure map</h2>
  <div class="atlas">
@@ -564,17 +565,18 @@ function adventureMap(){
  <path d="M99 0L105 34 92 80 72 129 90 166 89 191 109 229 141 251 161 282 360 300V0Z" fill="#d8e6c7" stroke="#628e81" stroke-width="3"/>
  <path d="M76 121H360M147 121V160L249 239 270 121M105 34L148 42H360" stroke="#93b29b" fill="none"/>
  <use href="#peak" x="111" y="51"/><use href="#peak" x="127" y="56"/><use href="#peak" x="115" y="149"/><use href="#peak" x="131" y="156"/>
- <path d="M148 51Q95 176 229 225Q127 193 52 251M229 225Q310 202 242 120" stroke="#ac5646" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+ <path d="M148 29V87Q95 176 229 225Q127 193 52 251M229 225Q310 202 242 120" stroke="#ac5646" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
  <path d="M17 225l6 4m7 3 6 3m9 9 9 11" stroke="#d8e6c7" stroke-width="8" stroke-linecap="round"/>
  <g fill="#215462" text-anchor="middle"><text x="43" y="45">N</text><path d="M43 49L52 80 43 71 34 80Z"/><text x="51" y="191" font-style="italic">Pacific</text></g></svg>
  ${stops.map(([name,x,y])=>`<button style="left:${x/3.6}%;top:${y/3}%" aria-pressed="false"><b style="color:#ae233b">♥</b> ${name}</button>`).join('')}</div>
- <p>♥ Memories</p><div id="destination" aria-live="polite"></div></section>`)
+ <p id="mapPlace">♥ Memories</p><div id="destination" aria-live="polite"></div></section>`)
  const pins=[...inside.querySelectorAll('.atlas button')]
  pins.forEach((pin,i)=>pin.onclick=()=>{
   pins.forEach(p=>p.setAttribute('aria-pressed',p===pin))
   const [,,,id]=stops[i]
+  $('mapPlace').textContent=id===9?'Gifford Pinchot National Forest, Washington':'♥ Memories'
   const dest=$('destination')
-  const ids=id===7?[7,20]:id===6?[6,5]:id===0?[0,12]:[id]
+  const ids=id===7?[7,20]:id===6?[6,5]:id===0?[0,12]:id===9?[9,19]:[id]
   dest.innerHTML=ids.map(photoId=>{
    const [src,alt,title]=photos[photoId]
    return `<button style="padding:0;width:${100/ids.length}%"><img style="display:block;max-height:26dvh;margin:auto" src="${src}" alt="${alt}">${title} ↗</button>`
