@@ -36,7 +36,6 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 .illuminated .treeBulb{fill:var(--jewel)}
 .illuminated .treeGlow{r:18px}
 .illuminated .hero em{color:#ffecaf;text-shadow:0 0 18px #ffc157}
-#moonHint{font:italic 17px Georgia;color:#ffda96;padding:12px 4px;margin:12px 0 4px}
 </style><style>
 #orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
 #orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -137,24 +136,20 @@ body:has(#orb) header{padding-block:4px}
 body:has(#page>.hero){display:grid;height:100dvh;grid-template-rows:auto minmax(min-content,1fr) auto;grid-template-columns:100%;padding-top:env(safe-area-inset-top)}
 body:has(.hero) :is(header,nav){position:relative;width:100%;margin:0 auto;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
 body:has(.hero) header{padding-block:4px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
-#page:has(>.hero){width:100%;margin:0 auto;display:grid;grid-template-columns:100%;grid-template-rows:auto auto minmax(60px,1fr) auto auto auto;justify-items:center;padding:clamp(28px,6dvh,62px) 18px 8px;gap:clamp(2px,0.7dvh,8px)}
+#page:has(>.hero){width:100%;margin:0 auto;display:grid;grid-template-columns:100%;grid-template-rows:auto auto minmax(60px,1fr) auto;justify-items:center;padding:clamp(28px,6dvh,62px) 18px 8px;gap:clamp(2px,0.7dvh,8px)}
 .hero{margin:0;font-size:min(9vw,5dvh,46px)}
 .hero .hiddenStar{margin-right:-44px}
 .hero~.scene{contain:size;height:100%;min-height:0;min-width:0;margin:0;overflow:hidden}
-.hero~#moonHint{margin:0;padding:4px 0;min-height:40px;font-size:clamp(14px,4vw,17px)}
-.hero~.cta{padding:9px 22px}
 .hero~.mailhome{margin:0;max-width:420px;padding:8px;font-size:14px}
 .hero~.mailhome strong{font-size:clamp(18px,5vw,23px);margin:2px}
 #page:has(.hero) .polar{max-height:100%}
 @media(max-height:550px) and (orientation:landscape){
- #page:has(>.hero){grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto;padding:2px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));align-items:center;gap:3px}
+ #page:has(>.hero){grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;padding:2px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left));align-items:center;gap:3px}
  #page:has(.hero) .bough,.hero~.mailhome b{display:none}
  .hero{font-size:clamp(18px,6dvh,30px)}
  .hero~.scene{grid-area:1/1/4/2;width:100%}
- .hero~#moonHint{grid-area:4/1;font-size:14px}
  .hero~.mailhome{font-size:0;padding:8px}
  .hero~.mailhome strong{font-size:18px}
- .hero~.cta{padding:8px;font-size:15px}
 
 }
 </style>
@@ -242,10 +237,10 @@ ${house(115,232,.85,'#be5545')}${house(470,226,.96,'#956146')}${house(210,248,.6
 <path fill="#fff4dc" d="M330 248Q420 257 325 281Q265 293 350 322L235 322Q188 289 314 271Q395 260 330 248"/>
 ${forest(320,259,1.55)}${forest(19,269,1.38)}${forest(580,268,1.43)}${forest(523,292,.82)}${forest(78,290,.72)}
 ${repeat(42,i=>{let w=13+i*1.1,x=320+Math.sin(i*2.4)*w,y=128+2.94*i;return `<g class="twinkle" style="animation-delay:-${i*.14}s"><circle cx="${x}" cy="${y}" class="treeGlow" r="12" fill="url(#light)"/><circle cx="${x}" cy="${y}" class="treeBulb" style="--jewel:${['#ff668b','#67ffea','#ffd267','#bfa0ff'][i%4]}" r="3.6" fill="${i%3?'#ffe184':'#fe5454'}"/></g>`})}
-<circle cx="320" cy="90" r="48" fill="url(#light)"/><path fill="#ffdb69" d="M320 68L326 83L343 84L330 95L334 111L320 102L306 111L310 95L297 84L314 83Z"/><rect role="button" aria-label="Open the star’s secret" tabindex="0" onclick="secret()" onkeydown="if(event.key==='Enter')secret()" x="275" y="50" width="90" height="100" fill="transparent"/>${family}<circle class="moonTap" cx="470" cy="65" r="42" fill="transparent" tabindex="0" role="button" aria-label="Northern lights" aria-pressed="false" onclick="lightVillage()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();lightVillage()}"/></svg>`
+<circle cx="320" cy="90" r="48" fill="url(#light)"/><path fill="#ffdb69" d="M320 68L326 83L343 84L330 95L334 111L320 102L306 111L310 95L297 84L314 83Z"/><rect role="button" aria-label="Open the star’s secret" tabindex="0" onclick="secret()" onkeydown="if(event.key==='Enter')secret()" x="275" y="50" width="90" height="100" fill="transparent"/><g id="skaters">${family}</g><circle class="moonTap" cx="470" cy="65" r="42" fill="transparent" tabindex="0" role="button" aria-label="Northern lights" aria-pressed="false" onclick="lightVillage()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();lightVillage()}"/></svg>`
 function secret(){show(`<h2>✦ You found my star!</h2><p>This little ticket is good for one Christmas lights walk, hand in hand, with a hot chocolate stop. ♥</p><button class="cta" onclick="view(8)">One more snowy memory →</button>`)}
-const routes=['Home','Photos','Dates','Games']
-document.querySelector('nav').innerHTML=routes.map((r,i)=>`<a href="#${r}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${['M2 11L12 2L22 11V22H15V15H9V22H2Z','M2 3H22V21H2ZM2 17L9 10L15 16L18 13L22 17M16 8h2','M2 5H22V22H2ZM7 2V8M17 2V8M2 10H22M8 15L12 19L16 15','M7 6H17Q21 6 23 18Q23 22 17 16H7Q1 22 1 18Q3 6 7 6ZM7 9V14M4.5 11.5H9.5M15 12h2M18 10h2'][i]}"/></svg>${r}</a>`).join('')
+const routes=['Home','Photos','Dates','Games','Globe']
+document.querySelector('nav').innerHTML=routes.map((r,i)=>`<a href="#${r}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="${['M2 11L12 2L22 11V22H15V15H9V22H2Z','M2 3H22V21H2ZM2 17L9 10L15 16L18 13L22 17M16 8h2','M2 5H22V22H2ZM7 2V8M17 2V8M2 10H22M8 15L12 19L16 15','M7 6H17Q21 6 23 18Q23 22 17 16H7Q1 22 1 18Q3 6 7 6ZM7 9V14M4.5 11.5H9.5M15 12h2M18 10h2','M7 17a8.5 8.5 0 1 1 10 0ZM7 17l-2 5h14l-2-5M6 14l5-7 3 4 2-2 3 5M15 5h1'][i]}"/></svg>${r}</a>`).join('')
 // Render a continuous piano medley once for native mobile audio playback.
 function carols(){
  const rate=22050, score=[]
@@ -476,17 +471,31 @@ function garland(){
 }
 function lightVillage(){
  const lit=page.classList.toggle('illuminated')
- document.getElementById('moonHint').textContent=lit?'✦ Northern lights • Tap for candlelight':'☾ Tap the moon to light up Portland'
  document.querySelector('.moonTap').setAttribute('aria-pressed',lit)
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  page.querySelectorAll('.treeBulb').forEach((el,i)=>el.animate([{opacity:.1},{opacity:1}],{duration:450,delay:i*24,fill:'backwards'}))
  page.querySelectorAll('.comet').forEach(el=>el.getAnimations().forEach(a=>a.currentTime=0))
 }
+const villageSize=new ResizeObserver(([entry])=>{
+ const svg=entry.target
+ const {width,height}=entry.contentRect
+ if(!width||!svg.isConnected)return
+ const w=Math.max(518,Math.min(600,408*width/height))
+ const extra=Math.max(0,Math.min(166,height*w/width-408))
+ svg.setAttribute('viewBox',[(600-w)/2,0,w,408+extra].join(' '))
+ const group=svg.querySelector('#skaters')
+ group.setAttribute('transform','translate(0 '+extra+')')
+ const ice=group.firstElementChild
+ ice.setAttribute('cy',323-extra/2)
+ ice.setAttribute('ry',48+extra/2)
+})
 function home(){
 page.classList.remove('illuminated')
 let d=new Date(),year=d.getFullYear(),diff=Math.round((Date.UTC(year,11,25)-Date.UTC(year,d.getMonth(),d.getDate()))/86400000)
-page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}<button id="moonHint" onclick="lightVillage()">☾ Tap the moon to light up Portland</button><a class="cta" href="#Globe">❄ Enter our snow globe</a>
-<button class="mailhome" onclick="openChristmasLetter()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>A Christmas letter for Ellen</strong>Open your letter →</button>`}
+page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?diff+' sleep'+(diff===1?'':'s')+' until Christmas':'Christmas magic • '+year}</small><h1 class="hero">Merry Christmas,<br><em>Ellen</em></h1>${scene}
+<button class="mailhome" onclick="openChristmasLetter()"><b>✉ SPECIAL DELIVERY · FROM NICK</b><strong>A Christmas letter for Ellen</strong>Open your letter →</button>`
+ villageSize.observe(page.querySelector('.scene'))
+}
 function gallery(){page.innerHTML=`<small>Nick & Ellen • ${photos.length} photographs</small><h1>Us, so far</h1><button class="cta" onclick="view(0);play()">▷ Play our slideshow</button><div class="grid">${photos.map(([src,alt,title],i)=>`<button class="photo" onclick="view(${i})"><img loading="lazy" src="${src}" alt="${alt}">${title}</button>`).join('')}</div>`}
 const winterGames=[
  ['Cookie Dash','Tap 15 cookies as fast as you can. Each wrong tap adds a second.','🍪'],
@@ -1385,6 +1394,6 @@ function globe(){
    }
  }
 }
-function render(){leaveGlobe?.();leaveGlobe=null;modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
+function render(){villageSize.disconnect();leaveGlobe?.();leaveGlobe=null;modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));if(location.hash==='#Globe')globe();else [home,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
 onhashchange=render;render();prepareMusic()
 </script></html>
