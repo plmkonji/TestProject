@@ -46,7 +46,16 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
 #destination{min-height:calc(26dvh + 36px)}
 .atlas{position:relative;background:#87bfca;border-radius:14px;overflow:hidden}
 .atlas svg{display:block}
-.atlas button{position:absolute;transform:translate(-12px,-50%);font:bold clamp(12px,3.5vw,16px) Georgia;color:#203e38;white-space:nowrap;padding:0 7px;height:36px;background:#fffae9;border-radius:18px;box-shadow:0 2px 5px #16384244}
+.atlas{container-type:inline-size}
+.marker{cursor:pointer}
+.atlas button{position:absolute;transform:translate(-50%,-50%);font:bold 4.5cqw Georgia;color:#203e38;white-space:nowrap;padding:0 3cqw;height:11cqw;background:#fffae9;border-radius:24px;box-shadow:0 2px 5px #16384244}
+#destination{display:flex;justify-content:center;align-items:flex-start;gap:10px}
+#destination button{width:calc(50% - 5px);padding:0;font:bold 14px/1.3 Georgia}
+#destination img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 40%;margin-bottom:6px}
+#destination img[src$="08-FullSizeRender.jpg"]{object-position:left center}
+#destination img[src$="/20.jpg"]{object-position:right center}
+#destination img[src$="07-FullSizeRender.jpg"]{object-position:center top}
+#mapPlace{font-size:15px}
 .atlas button[aria-pressed=true]{background:#ffda84;outline:2px solid #963a31}
 .pane{width:min(100%,41dvh);aspect-ratio:4/5;position:relative;margin:auto;border:5px solid #ad764a;background:#263d42;border-radius:48% 48% 9px 9px / 25% 25% 9px 9px;overflow:hidden}
 .pane canvas,.pane img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;touch-action:none;user-select:none}
@@ -552,34 +561,45 @@ page.innerHTML=`<div class="polar"><div></div></div>${garland()}<small>${diff>0?
  villageSize.observe(page.querySelector('.scene'))
 }
 function adventureMap(){
+ // Equirectangular western US, simplified borders. Hawaii has its own scale.
+ const project=(lat,lon)=>[65+(lon+125)*12,18+(49-lat)*17]
  const stops=[
-  ['Mt. Hood',148,87,7],['Las Vegas',229,225,0],['Hawaii',52,251,3],['Colorado',242,120,6],
-  ['Gifford Pinchot',148,29,9],['Seattle',32,29,23],
+  ['Mt. Hood',project(45.374,-121.695),175,126,[7,20],'Mount Hood, Oregon'],
+  ['Las Vegas',project(36.17,-115.14),254,276,[0,12],'Las Vegas, Nevada'],
+  ['Hawaii',[54,244],53,287,[3],'Hawaii'],
+  ['Colorado',project(39,-105.55),297,147,[6,5],'Colorado'],
+  ['Gifford Pinchot',project(46.16,-121.9),207,74,[9,19],'Gifford Pinchot National Forest, Washington'],
+  ['Seattle',project(47.606,-122.332),173,24,[23],'Seattle, Washington']
  ]
  show(`<section class="keepsake"><h2>Our adventure map</h2>
  <div class="atlas">
- <svg viewBox="0 0 360 300" width="100%" aria-hidden="true">
- <defs><pattern id="waves" width="30" height="22" patternUnits="userSpaceOnUse"><path d="M0 10q5 5 10 0t10 0" fill="none" stroke="#fff" opacity=".26"/></pattern>
- <g id="peak"><path fill="#568473" d="M0 0l15-26L30 0"/><path fill="white" d="M8-14l7-12 7 12-7-3Z"/></g></defs>
- <rect width="360" height="300" fill="url(#waves)"/>
- <path d="M99 0L105 34 92 80 72 129 90 166 89 191 109 229 141 251 161 282 360 300V0Z" fill="#d8e6c7" stroke="#628e81" stroke-width="3"/>
- <path d="M76 121H360M147 121V160L249 239 270 121M105 34L148 42H360" stroke="#93b29b" fill="none"/>
- <use href="#peak" x="111" y="51"/><use href="#peak" x="127" y="56"/><use href="#peak" x="115" y="149"/><use href="#peak" x="131" y="156"/>
- <path d="M32 29H148V87Q95 176 229 225Q127 193 52 251M229 225Q310 202 242 120" stroke="#ac5646" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
- <path d="M17 225l6 4m7 3 6 3m9 9 9 11" stroke="#d8e6c7" stroke-width="8" stroke-linecap="round"/>
- <g fill="#215462" text-anchor="middle"><g transform="translate(0 50)"><text x="43" y="45">N</text><path d="M43 49L52 80 43 71 34 80Z"/></g><text x="51" y="191" font-style="italic">Pacific</text></g></svg>
- ${stops.map(([name,x,y])=>`<button style="left:${x/3.6}%;top:${y/3}%" aria-pressed="false"><b style="color:#ae233b">♥</b> ${name}</button>`).join('')}</div>
- <p id="mapPlace">♥ Memories</p><div id="destination" aria-live="polite"></div></section>`)
+ <svg viewBox="0 0 360 320" width="100%" aria-hidden="true">
+ <defs><pattern id="waves" width="30" height="22" patternUnits="userSpaceOnUse"><path d="M0 10q5 5 10 0t10 0" fill="none" stroke="#fff" opacity=".26"/></pattern></defs>
+ <rect width="360" height="320" fill="url(#waves)"/>
+ <g fill="#d8e6c7" stroke="#527f76" stroke-width="1.6" stroke-linejoin="round">
+ <path d="M0 0H360V320H165L157 296 143 279 129 275 126 263 114 253 107 249 102 232 96 223 90 209 94 202 89 194 87 183 80 171 85 158 77 151 70 137 74 122 72 111 77 93 79 77 82 65 76 61 79 56 74 55 73 44 70 35 84 42 91 40 86 55 92 51 95 39 92 29 87 18 74 13Z"/>
+ <path d="M45 0H65L87 25 85 36 70 29Z"/>
+ <rect x="7" y="210" width="92" height="104" rx="12" fill="#a4d2d9" stroke="#ecf9ed"/>
+ <path d="M15 227l6-5 6 3-3 6-7 1Z M35 235l5-4 5 8-6 1Z M49 240l9 1-1 3-9-1Z M62 244l5 3 6 1-4 6-8-6Z M78 255l11 5 5 7-13 8-6-5Z"/>
+ </g>
+ <path d="M87 18H360 M79 60L88 62 91 73 102 77 121 74H145L159 75 160 84 165 90 157 103 161 109V137H72 M159 75V18 M174 18V39L186 58 182 69 189 66 194 80 213 81V95H360 M213 95V137H157V171L183 230 185 239 192 240 198 256V137H213V154H360 M234 154V222H360 M198 222H234V320 M192 240L189 253 193 263 186 274 188 284 177 296 181 302 157 296 M318 154V222 M318 171H360 M306 95V154" fill="none" stroke="#91ad93" stroke-width="1.3"/>
+ <g fill="#426a5b" font-size="11" text-anchor="middle" font-weight="bold">
+ <text x="121" y="54">WA</text><text x="97" y="117">OR</text><text x="113" y="181">CA</text><text x="178" y="179">NV</text><text x="214" y="196">UT</text><text x="272" y="116">WY</text><text x="219" y="239">AZ</text><text x="278" y="242">NM</text><text x="279" y="59">MT</text></g>
+ <g fill="#215462" text-anchor="middle"><text x="31" y="46">N</text><path d="M31 50L39 76 31 70 23 76Z"/><text x="36" y="145" font-style="italic">Pacific</text><text x="36" y="162" font-style="italic">Ocean</text></g>
+ ${stops.map(([, [x,y],lx,ly])=>`<g class="marker"><path d="M${x} ${y}L${lx} ${ly}" stroke="#823e38" stroke-width="1.7"/><circle cx="${x}" cy="${y}" r="6" stroke="white" stroke-width="2" fill="#ae233b"/></g>`).join('')}
+ </svg>
+ ${stops.map(([name,,x,y])=>`<button style="left:${x/3.6}%;top:${y/3.2}%" aria-pressed="false">${name}</button>`).join('')}</div>
+ <p id="mapPlace"></p><div id="destination" aria-live="polite"></div></section>`)
  const pins=[...inside.querySelectorAll('.atlas button')]
+ inside.querySelectorAll('.marker').forEach((mark,i)=>mark.onclick=()=>pins[i].click())
  pins.forEach((pin,i)=>pin.onclick=()=>{
   pins.forEach(p=>p.setAttribute('aria-pressed',p===pin))
-  const [,,,id]=stops[i]
-  $('mapPlace').textContent=id===9?'Gifford Pinchot National Forest, Washington':'♥ Memories'
+  const [,,,,ids,place]=stops[i]
+  $('mapPlace').textContent='♥ '+place
   const dest=$('destination')
-  const ids=id===7?[7,20]:id===6?[6,5]:id===0?[0,12]:id===9?[9,19]:[id]
   dest.innerHTML=ids.map(photoId=>{
    const [src,alt,title]=photos[photoId]
-   return `<button style="padding:0;width:${100/ids.length}%"><img style="display:block;max-height:26dvh;margin:auto" src="${src}" alt="${alt}">${title} ↗</button>`
+   return `<button><img src="${src}" alt="${alt}">${title} ↗</button>`
   }).join('')
   dest.querySelectorAll('button').forEach((button,n)=>button.onclick=()=>view(galleryOrder.indexOf(photos[ids[n]])))
  })
@@ -1633,3 +1653,4 @@ function globe(){
 function render(){villageSize.disconnect();leaveGlobe?.();leaveGlobe=null;modal.close();let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));[home,globe,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
 onhashchange=render;render();prepareMusic()
 </script></html>
+
