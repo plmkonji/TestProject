@@ -1299,7 +1299,7 @@ function globe(){
  function lighting(next){
    mode=next
    for(const button of orb.closest('main').querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',Number(button.dataset.mode)===mode)
-   hunt.hidden=mode===1
+   
    const secret=$('globeTitle').querySelector('.hiddenStar')
    if(secret)secret.hidden=mode===1
    huntStatus()
@@ -1370,8 +1370,9 @@ function globe(){
  let caught=0,finaleAt=-Infinity
  function huntStatus(){
    const done=caught===spots.length
+   hunt.hidden=mode===1||caught===0
    hunt.querySelector('span').innerHTML='<b>'+'★'.repeat(caught)+'</b>'+'☆'.repeat(3-caught)
-   hunt.querySelector('output').textContent=done?'All three, Ellen!':caught?caught+' of 3 stars · Catch the next one':'Tap the gold star in the sky'
+   hunt.querySelector('output').textContent=done?'All three, Ellen!':caught?caught+' of 3 stars · Catch the next one':''
    again.hidden=!done
    star.hidden=done||mode===1
    if(!done){
@@ -1484,7 +1485,7 @@ function globe(){
    }
    drag=null
  }
- const wishes=['A kiss under the village lights ♥','One slow dance in the kitchen ♫','A snow day with the pups ❄','Two mugs of cocoa, one blanket ♥']
+ const wishes=['One slow dance in the kitchen ♫','A snow day with the pups ❄','Two mugs of cocoa, one blanket ♥']
  $('shakeSnow').onclick=()=>{
    heartAt=clock
    clearTimeout(heartTimer)
