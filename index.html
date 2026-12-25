@@ -79,6 +79,30 @@ dialog .card{color:#fff4db}.scene{overflow:visible}.scene [role=button]{pointer-
  .hero~.scene{grid-row:1/5}
  #enterTown{font-size:15px;padding:8px}
 }
+#townTop #pass{color:#ffda91;letter-spacing:.3px;background:#193e43;font-size:13px}
+#townTools #visit{font-size:clamp(14px,4vw,19px);min-height:48px}
+#townTools #extra{flex:1.16;font:bold clamp(14px,4vw,19px) Georgia;background:#105449;border:2px solid #ffdda4;padding:6px 3px;min-height:48px}
+#townTools{gap:4px;width:min(97%,545px)}
+#townTop button,#townTop a{padding:7px 10px}
+#townHint{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 66px);font-weight:500}
+#town.playing #townTools button:not(#extra){display:none}
+#town.playing #townTools{width:min(60%,240px)}
+#town.playing #townHint{display:block}
+#town.playing #townTitle{display:none}
+#passList{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#passList button{border:1px dashed #966b45;border-radius:12px;background:#f5e6c8;font:16px Georgia;padding:13px 3px}
+#passList b{display:block;color:#a12940;font:700 11px system-ui;text-transform:uppercase;margin-bottom:5px}
+#passList button.done{background:#dcead9;color:#154e47;border-color:#36786d}
+#passList button.done b{color:#136052}
+#pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#pairs button{padding:0;background:#144b48;color:#ffde94;border-radius:9px;font:32px Georgia;aspect-ratio:1;overflow:hidden}
+#pairs img{width:100%;height:100%;object-fit:cover;display:block}
+#pairs button:disabled{outline:3px solid #dcac4c}
+#notes{display:flex;justify-content:center;gap:4px}
+#notes button{flex:1;min-height:86px;padding:5px 0;border-radius:30px 30px 8px 8px;color:white;background:#174c49;font-weight:700}
+#notes button.next{background:#a2243b;box-shadow:0 0 0 3px #edbf62}
+#inside .stamp{color:#176358;font:700 12px system-ui;letter-spacing:2px}
+@media(max-width:355px){#townTop :is(button,a){font-size:12px;padding:6px}#townTools button{min-width:38px}}
 </style><style>
 #orb{width:min(94vw,56vh,560px);aspect-ratio:1;position:relative;margin:8px auto 0;isolation:isolate;overflow:hidden;border-radius:50%;background:radial-gradient(ellipse at 50% 78%,#91cad5,#185274 40%,#071632 76%);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;border:1px solid #d4ffffcc;box-shadow:0 0 44px #6cf3ff40}
 #orb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -1683,9 +1707,9 @@ function exploreTown(){
  const names=['Evergreen Rink','Cocoa Corner','North Star Lift','Hood Lodge','Christmas Market','Wishing Tree']
  const actions=['Go skating','Make cocoa','Ride the lift','Enter lodge','Open a gift','Light the sky']
  page.innerHTML=`<section id="town"><canvas aria-label="Snowy mountain village. Swipe to turn or use the arrows to explore."></canvas>
- <div id="townTop"><a href="#Home">‹ Home</a><button id="directory">Village map</button></div>
+ <div id="townTop"><a href="#Home">‹ Home</a><button id="pass"></button><button id="directory">Village map</button></div>
  <div id="townTitle"><small>Mount Hood · Oregon</small><span aria-live="polite"></span></div>
- <div id="townHint"></div><div id="townTools"><button aria-label="Previous stop">‹</button><button id="visit"></button><button aria-label="Next stop">›</button></div></section>`
+ <div id="townHint"></div><div id="townTools"><button aria-label="Previous stop">‹</button><button id="visit"></button><button id="extra"></button><button aria-label="Next stop">›</button></div></section>`
  const canvas=$('town').querySelector('canvas'),c=canvas.getContext('2d'),visit=$('visit'),hint=$('townHint')
  const {sin,cos,PI,abs,round,atan2,hypot}=Math,step=PI/3,quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
  const mod=(n,m)=>((n%m)+m)%m
@@ -1697,6 +1721,262 @@ function exploreTown(){
  }
  const party=[pup(false),person(true),person(false),pup(true)].map(a=>sprite(a,'-65 -180 130 185',260,370))
  const santa=sprite(sleigh().split('scale(.8)">')[1].split('</svg>')[0].slice(0,-4),'-20 -90 410 132',820,264)
+ const games=['Rink rally','Build a snowman','Snowboard run','Photo pairs','Play the bells','Trim the tree']
+ const pals=['Tucker','Ellen','Nick','Blaze']
+ const hats=['#cb3047','#137567','#8654a4','#2475bb']
+ const palettes=[["#ffdb83",'#ff6479','#fffce0'],['#aaffed','#8cd8ff','#fffaff'],['#ff99c5','#ffe073','#cb9bff'],['#ff465b','#9cffe2','#ffe5a1']]
+ const saveKey='ellen.village.pass.1'
+ let accessory=0,stamps=0,hat=-1,lights=0,mode='',roundStart=0,order=[],score=0,board=0,gate=0,finale=-40,ctx
+ try{
+  const data=JSON.parse(localStorage.getItem(saveKey))
+  if(data){stamps=data.stamps&63;accessory=(data.accessory|0)%3;hat=Number.isInteger(data.hat)&&hats[data.hat]?data.hat:-1;lights=data.lights&3}
+ }catch{}
+ const count=()=>stamps.toString(2).split('1').length-1
+ function storePass(){
+  $('pass').textContent=stamps===63?'★ Parade':'★ '+count()+'/6 · Pass'
+  try{localStorage.setItem(saveKey,JSON.stringify({stamps,hat,lights,accessory}))}catch{}
+ }
+ function sound(n){
+  try{
+   ctx??=new (window.AudioContext||window.webkitAudioContext)()
+   if(ctx.state==='suspended')ctx.resume()
+   const a=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain()
+   o.frequency.value=[523.25,587.33,659.25,698.46,784,880,987.77,1046.5][n]
+   g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.07,a+.015);g.gain.exponentialRampToValueAtTime(.0001,a+.85)
+   o.connect(g).connect(ctx.destination);o.start();o.stop(a+.9)
+  }catch{}
+ }
+ function shuffle(items){
+  for(let j=items.length-1;j>0;j--){
+   const k=Math.floor(Math.random()*(j+1))
+   ;[items[j],items[k]]=[items[k],items[j]]
+  }
+  return items
+ }
+ function stopPlay(){
+  if(mode==='rally')skate=false
+  mode='';finale=-40;drag=null
+  $('town').classList.remove('playing')
+  $('extra').textContent=games[stop]
+ }
+ function jump(i){
+  modal.close();select(i+6*round((yaw/step-i)/6))
+ }
+ function parade(){
+  jump(0);skate=false;visit.textContent=actions[0];yaw=target
+  finale=burst=t;mode='parade';$('town').classList.add('playing')
+  $('extra').textContent='End parade';hint.textContent='Merry Christmas, Ellen!  ♥  Tap for fireworks'
+ }
+ function finish(i,msg){
+  const fresh=!(stamps&(1<<i))
+  stamps|=1<<i;storePass();select(round(target/step))
+  let next=i
+  if(stamps!==63)do{next=(next+1)%6}while(stamps&(1<<next))
+  show(`<div class="stamp">★ &nbsp; ${count()} / 6 · ${fresh?'STAMP EARNED':'COMPLETE'}</div><h2>${stamps===63?'The parade is ready!':games[i]}</h2><p>${msg}</p><button class="cta" id="nextGame">${stamps===63?'Watch the Christmas parade':'Next · '+games[next]+' →'}</button>`)
+  $('nextGame').onclick=stamps===63?parade:()=>{jump(next);playAtStop()}
+ }
+ $('pass').onclick=()=>{
+  show(`<div class="stamp">MOUNT HOOD · ${count()} OF 6</div><h2>Ellen’s Christmas pass</h2><p>Play at each stop to unlock the Christmas parade.</p><div id="passList">${games.map((v,i)=>`<button class="${stamps&(1<<i)?'done':''}"><b>${stamps&(1<<i)?'★ ':''}${names[i]}</b>${v}</button>`).join('')}</div>${stamps===63?'<button id="replay" class="cta">Watch the parade</button>':''}`)
+  inside.querySelectorAll('#passList button').forEach((b,i)=>b.onclick=()=>{jump(i);playAtStop()})
+  if($('replay'))$('replay').onclick=parade
+ }
+ function pairs(){
+  const deck=shuffle([0,5,7,8,2,6,0,5,7,8,2,6])
+  show('<h2>Photo pairs</h2><p id="pairCount">Find six matching memories.</p><div id="pairs">'+deck.map((_,i)=>`<button aria-label="Card ${i+1}">✦</button>`).join('')+'</div>')
+  const grid=$('pairs'),cards=[...grid.children]
+  let open=[],found=0
+  cards.forEach((b,i)=>b.onclick=()=>{
+   if(open.includes(i)||open.length===2)return
+   const [src,alt]=photos[deck[i]],img=new Image()
+   img.alt=alt;img.src=src;b.replaceChildren(img);b.setAttribute('aria-label',alt)
+   open.push(i)
+   if(open.length<2)return
+   const j=open[0]
+   if(deck[j]===deck[i]){
+    cards[j].disabled=b.disabled=true;open=[]
+    $('pairCount').textContent=++found+' / 6 pairs'
+    if(found===6)setTimeout(()=>{if(grid.isConnected&&modal.open)finish(3,'Six memories, all matched. ♥')},550)
+   }else setTimeout(()=>{
+    for(const k of open){cards[k].textContent='✦';cards[k].setAttribute('aria-label','Card '+(k+1))}
+    open=[]
+   },850)
+  })
+ }
+ function bells(){
+  const tune=[2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,2,1,1,2,1,4]
+  let n=0
+  show('<h2>Jingle Bells</h2><p>Tap the glowing bells to play the chorus.</p><div id="notes">'+[...'CDEFG'].map(v=>'<button>♬<br>'+v+'</button>').join('')+'</div><p id="beat"></p>')
+  const buttons=[...$('notes').children]
+  function cue(){
+   buttons.forEach((b,i)=>b.classList.toggle('next',i===tune[n]))
+   $('beat').textContent=n+' / '+tune.length+'   ·   Next notes  '+tune.slice(n,n+5).map(i=>'CDEFG'[i]).join('  ')
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{
+   sound(i)
+   if(i===tune[n])n++
+   if(n===tune.length)finish(4,'The village bells are ringing for you, Ellen!')
+   else cue()
+  })
+  cue()
+ }
+ function playAtStop(){
+  if(mode){select(round(target/step));return}
+  if(ride!==null)select(2)
+  walk=0;approach=0;yaw=target
+  if(stop===3)return pairs()
+  if(stop===4)return bells()
+  if(stop===1||stop===5){
+   const snowman=stop===1
+   choices(snowman?'Choose a hat & scarf':'Pick a light display',snowman?['Cranberry red','Evergreen','Sugar plum','Glacier blue']:['Candlelight','Northern lights','Sugarplum sparkle','Classic Christmas'],i=>{
+    if(snowman){
+     choices('One finishing touch',['A pair of mittens','A golden heart','Ski goggles'],j=>{accessory=j;hat=i;preview()})
+    }else{lights=i;preview()}
+    function preview(){
+    modal.close();mode='decorate';storePass()
+    $('town').classList.add('playing');$('extra').textContent=snowman?'Keep this snowman':'Save these lights'
+    hint.textContent='Tap the scene to change colors'
+    }
+   })
+   return
+  }
+  $('town').classList.add('playing');$('extra').textContent='Back to village'
+  if(stop===0){
+   mode='rally';skate=true;score=0;order=shuffle([0,1,2,3]);hint.textContent='Tap '+pals[order[0]]+' on the ice · 1 of 4'
+  }else{
+   mode='run';board=0;gate=0;score=0;roundStart=t
+   hint.textContent='Drag Ellen between the flags'
+  }
+ }
+ $('extra').onclick=()=>{
+  if(mode==='decorate')finish(stop,stop===1?'Your snowman is keeping watch at Cocoa Corner.':'Your lights are glowing on both village trees.')
+  else playAtStop()
+ }
+ function cheer(id){
+  if(mode!=='rally')return show('<h2>'+pals[id]+'</h2><p>'+['First lap done. Who brought the treats?','Snowboard parked. Race you to the cocoa stand!','I made a spreadsheet for our skate date.','Official golden retriever of lost mittens.'][id]+'</p>')
+  if(id!==order[score]){hint.textContent='That’s '+pals[id]+'! Find '+pals[order[score]];return}
+  if(++score===4){skate=false;finish(0,'Everyone made it around the rink!');return}
+  hint.textContent='Tap '+pals[order[score]]+' · '+(score+1)+' of 4'
+ }
+
+ function ribbons(){
+  c.save()
+  c.globalCompositeOperation='screen'
+  const time=quiet?0:t*.34
+  for(let k=0;k<3;k++){
+   const g=c.createLinearGradient(0,h*.035,0,h*.35)
+   const color=['#61ffcb','#55ccff','#cc89ff'][k]
+   g.addColorStop(0,color+'00');g.addColorStop(.7,color+'50');g.addColorStop(1,color+'09')
+   c.fillStyle=g;c.beginPath();c.moveTo(0,0)
+   for(let x=0;x<=w+8;x+=6){
+    let u=x/w*6+time+k*.7
+    c.lineTo(x,h*(.23+.044*sin(u)+.024*sin(2*u+time)+k*.024))
+   }
+   c.lineTo(w,0);c.fill()
+  }
+  c.restore()
+ }
+ function garland(){
+  const span=Math.min(w*.42,230),y=h*.28
+  for(const side of [-1,1]){
+   const at=u=>[w/2+side*(w/2-span*(1-u)),y+h*(.115*(1-u)+.05*sin(u*PI))]
+   for(let j=0;j<15;j++){
+    const [x,v]=at(j/15)
+    if(j===0)line('#354764',3,x,v,x,v+h*.14)
+    line('#254855',2,x,v,...at((j+1)/15))
+    const col=palettes[lights][j%3]
+    glow(x,v+4,10,col+'88');dot(x,v+4,2.6+sin(j+t*2)*.55,col,1.32)
+   }
+  }
+ }
+ function snowFriend(x,y,s){
+  c.save();c.translate(x,y);c.scale(s,s)
+  const col=hats[hat]
+  dot(0,0,42,'#33507544',.18)
+  for(let k of [-1,1]){
+   line('#653731',4,0,-44,k*47,-68,k*49,-79)
+   line('#653731',3,k*47,-68,k*57,-70)
+  }
+  for(const [v,r] of [[-28,33],[-65,24],[-94,19]]){
+   dot(0,v,r,'#c8e3fa');dot(-3,v-2,r*.9,snow)
+  }
+  for(let j=0;j<3;j++)dot(0,-57+j*16,2.8,dark)
+  for(let k of [-1,1])dot(k*7,-97,2.3,dark)
+  poly('#fa8b33',-2,-93,17,-90,-2,-87)
+  line(col,9,-17,-80,16,-80,20,-55)
+  dot(0,-109,19,col,.55);rect(-22,-108,44,5,col);dot(0,-122,6,snow)
+  if(accessory===0)for(let k of [-1,1]){
+   dot(k*51,-74,10,col,1.2);dot(k*42,-73,5,col)
+   line(snow,4,k*41,-62,k*51,-67)
+  }
+  if(accessory===1){
+   c.fillStyle=gold;c.font='bold 27px Georgia';c.textAlign='center';c.fillText('♥',0,-46)
+  }
+  if(accessory===2){
+   line(dark,4,-19,-97,19,-97)
+   for(let k of [-1,1]){
+    dot(k*8,-97,9,dark,.75);dot(k*8,-97,7,'#42a0bc',.71);dot(k*8-2,-99,2,snow)
+   }
+  }
+  c.restore()
+ }
+ const gates=[-.42,.32,.56,-.21,-.57,.14,.48,-.32,0]
+ const steer=x=>board=Math.max(-.86,Math.min(.86,(x/w-.5)*2))
+ function downhill(){
+  const start=h*.31,base=h*.72,now=(t-roundStart)/(quiet?2.6:1.72)
+  const lane=u=>w/2+u*w*.5
+  poly('#f3f8ff',w*.44,start,w*.56,start,w*1.32,h,-w*.32,h)
+  for(let j=0;j<16;j++){
+   let z=mod(j/16+now*.37,1)**2
+   for(let k of [-1,1])tree(w/2+k*(.092+z*.85)*w,start+z*h*.71,9+z*w*.45,false)
+  }
+  for(let i=gates.length-1;i>=gate;i--){
+   let d=now-i
+   if(d<-.5)continue
+   let z=((d+.5)/1.5)**2,x=lane(gates[i]*z),y=start+z*(base-start),r=w*(.021+.124*z)
+   for(let k of [-1,1]){
+    let u=x+k*r
+    line(dark,2,u,y,u,y-r*1.12)
+    poly(i%2?'#00757d':'#c72848',u,y-r*1.12,u+k*r*.55,y-r*.89,u,y-r*.67)
+   }
+   if(i===gate)line('#d6a04a',3,x-r,y,x+r,y)
+  }
+  let x=lane(board),s=Math.min(h*.16,w*.29)
+  dot(x,base,s*.38,'#274b7d55',.19)
+  dot(x,base-3,s*.39,'#ad274a',.11)
+  if(party[1].naturalWidth)c.drawImage(party[1],x-s*.35,base-s-4,s*.7,s)
+  if(now>=gate+1){
+   if(abs(board-gates[gate])<=.29)score++
+   hint.textContent='Flags passed · '+score+' / '+(++gate)
+   if(gate===gates.length)finish(2,'Ellen made it down Mount Hood! '+score+' of 9 gates cleared. Play again to beat your score.')
+  }
+ }
+ function express(age){
+  const s=Math.min(w/380,h/700,1.28),y=h*.786
+  c.save();c.translate(0,y);c.scale(s,s)
+  const end=w/s
+  for(let j=0;j<end;j+=18)rect(j,0,10,10,'#774738')
+  rect(0,1,end,3,dark);rect(0,8,end,2,dark)
+  c.translate(-85+age/14*(end+590),0)
+  for(let j=0;j<=4;j++){
+   const x=-99*j,col=j%2?'#0c6152':'#b42942'
+   rect(x-53,-19,105,5,dark)
+   if(j){
+    if(party[j-1].naturalWidth)c.drawImage(party[j-1],x-35,-124+sin(t*4+j)*2,70,100)
+    rect(x-44,-44,88,32,col);rect(x-46,-46,92,5,gold)
+    c.font='bold 14px Georgia';c.textAlign='center';c.fillStyle=snow;c.fillText(pals[j-1],x,-23)
+   }else{
+    rect(-43,-81,43,65,col);rect(-48,-86,54,7,gold);rect(-35,-73,26,29,gold)
+    rect(0,-51,45,35,'#126052');rect(23,-77,13,30,dark);rect(18,-80,23,8,gold)
+    glow(46,-35,34,'#ffdc71');dot(46,-35,7,gold)
+    for(let j=0;j<8;j++){let v=mod(t*2+j,8);dot(29-v*9,-86-v*8,5+v,'#ffffff80')}
+   }
+   for(let k of [-1,1]){
+    let u=x+25*k;dot(u,-9,12,dark);dot(u,-9,8,gold);dot(u+4*sin(age*8),-9+4*cos(age*8),3,col)
+   }
+  }
+  c.restore()
+ }
+
  function resize(){
   w=canvas.clientWidth;h=canvas.clientHeight;f=Math.min(w*.94,h*.81)
   const d=Math.min(devicePixelRatio,2)
@@ -1704,15 +1984,15 @@ function exploreTown(){
  }
  resize();window.addEventListener('resize',resize)
  function select(i){
-  stop=mod(i,6);target=i*step;ride=null;walk=0
+  stop=mod(i,6);target=i*step;ride=null;walk=0;stopPlay()
   $('townTitle').lastElementChild.textContent=names[stop]
   visit.textContent=stop===0&&skate?'Stop skating':actions[stop]
   hint.textContent=['Swipe to turn · Tap a friend','Tap the chalet for a warm drink','See the village from above','A snowy memory awaits','Choose a parcel at the stall','Tap the star for a secret'][stop]
  }
- select(0)
+ storePass();select(0)
  function change(dir){select(round(target/step)+dir)}
  visit.previousElementSibling.onclick=()=>change(-1)
- visit.nextElementSibling.onclick=()=>change(1)
+ $('townTools').lastElementChild.onclick=()=>change(1)
  $('directory').onclick=()=>{
   show(`<h2>Village map</h2><svg viewBox="-145 -110 290 220" width="100%" style="max-height:24dvh"><circle r="82" fill="#91bbce33" stroke="#c8a36c" stroke-dasharray="4 5"/><text y="6" fill="currentColor" text-anchor="middle">✦</text>${names.map((n,i)=>`<g transform="translate(${86*sin(i*step)},${-82*cos(i*step)})"><circle r="9" fill="${i===stop?'#df4451':'#639889'}"/><text y="4" text-anchor="middle" fill="white" font-size="11">${i+1}</text><text y="23" text-anchor="middle" fill="currentColor" font-size="12">${n}</text></g>`).join('')}</svg><p>Follow the lanterns around the square.</p>`+names.map((name,i)=>`<button class="tourChoice">${i+1} · ${stop===i?'✦ ':''}${name}</button>`).join(''))
   inside.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{modal.close();select(i+6*round((yaw/step-i)/6))})
@@ -1739,17 +2019,22 @@ function exploreTown(){
  }
  visit.onclick=activate
  canvas.onpointerdown=e=>{
+  if(mode==='run'){canvas.setPointerCapture(e.pointerId);steer(e.clientX);return}
+  if(mode==='decorate'){if(stop===1)hat=(hat+1)%4;else lights=(lights+1)%4;return}
+  if(mode==='parade'){burst=t;return}
   if(ride!==null||drag)return
   canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:yaw}
  }
  canvas.onpointermove=e=>{
-  if(!drag)return
+  if(mode==="run"&&e.buttons){steer(e.clientX);return}
+  if(!drag||mode)return
   yaw=drag.a+(drag.x-e.clientX)/f
  }
  canvas.onpointercancel=()=>{drag=null;select(round(yaw/step))}
  canvas.onpointerup=e=>{
   if(!drag)return
   const dx=drag.x-e.clientX,dy=drag.y-e.clientY;drag=null
+  if(mode==="rally"){const pal=hits.filter(a=>a[4]).sort((a,b)=>hypot(e.clientX-a[0],e.clientY-a[1])-hypot(e.clientX-b[0],e.clientY-b[1]))[0];if(pal&&hypot(e.clientX-pal[0],e.clientY-pal[1])<pal[2]+15)pal[3]();return}
   if(hypot(dx,dy)>8){
    select(round(yaw/step+Math.sign(dx)*Math.min(.4,abs(dx)/125)));return
   }
@@ -1760,6 +2045,7 @@ function exploreTown(){
  }
  function keys(e){
   if(modal.open)return
+  if(mode==='run'&&['ArrowLeft','ArrowRight'].includes(e.key)){steer(w*(.5+board/2+(e.key==='ArrowRight'?.08:-.08)));return}
   if(e.key==='ArrowRight')change(1)
   if(e.key==='ArrowLeft')change(-1)
   if(e.key==='Escape')location.hash='Home'
@@ -1787,7 +2073,7 @@ function exploreTown(){
    poly('#b7d8eb',x-r*.88,b-s*.04,x,b-s*.31,x+r*.88,b-s*.04,x+r*.35,b-s*.08,x,b-s*.025,x-r*.4,b-s*.09)
    if(lit)for(let k=-2;k<=2;k++){
     let u=x+r*k*.38,v=b-abs(k)*s*.012
-    dot(u,v,s*.014,[gold,'#ff6479','#fffce0'][mod(j+k+Math.floor(t*2),3)])
+    dot(u,v,s*.014,palettes[lights][mod(j+k+Math.floor(t*2),3)])
    }
   }
   if(lit){
@@ -1830,6 +2116,11 @@ function exploreTown(){
   const wall=['#954134','#a23041','#256467','#7f443b','#ae3744','#1c595d'][mod(id,6)]
   const k=(cx-x)*cos(a)-(cz-z)*sin(a)>0?1:-1
   const scale=project(x,z)[2]*s
+  if(o.kind==='main'&&ride===null)for(let j=0;j<7;j++){
+   const u=mod(j+(quiet?0:t*1.5),7)
+   const [px,py]=pt(1.44+u*.11+.1*sin(u),4.2+u*.21)
+   dot(px,py,scale*(.09+u*.045),'#ffffff40')
+  }
   face('#482b37',[k*2,0],[k*2,0,3],[k*2,2.4,3],[k*2,2.4])
   panel(wall,-2,0,2,2.4)
   for(let j=0;j<10;j++)panel('#34152833',-2,j*.24,2,j*.24+.03)
@@ -1856,7 +2147,7 @@ function exploreTown(){
   let horizon=h*(.58-.25*Math.min(1,pitch))
   const g=c.createLinearGradient(0,0,0,horizon)
   ;['#071534','#243f71','#936698','#ffb397'].forEach((col,i)=>g.addColorStop(i/3,col))
-  rect(0,0,w,h,g)
+  rect(0,0,w,h,g);ribbons()
   for(let i=1;i<=90;i++)dot(mod(i*317-sin(yaw)*45,w),mod(i*137,horizon),.5+i%3*.32,'#fff6d8cc')
   const mx=w*.81,my=h*.242
   glow(mx,my,70,'#fff2bb77');dot(mx,my,Math.min(h,w)*.048,'#fff2c9')
@@ -1865,6 +2156,17 @@ function exploreTown(){
    poly('#536298',x-s,horizon,x-s*.35,y+h*.09,x,y,x+s*.18,y+h*.058,x+s*.36,y+h*.08,x+s,horizon)
    poly('#fff0e9',x-s*.59,y+h*.15,x,y,x+s*.18,y+h*.058,x+s*.36,y+h*.08,x+s*.6,y+h*.15,x+s*.11,y+h*.065,x+s*.21,y+h*.12,x,y+h*.04,x-s*.28,y+h*.13,x-s*.15,y+h*.06)
    poly('#9cb2db',x,y,x+s*.24,y+h*.12,x+s*.11,y+h*.065,x+s*.65,horizon,x+s*.04,y+h*.103,x-s*.27,horizon)
+  }
+  if(mode==='parade'){
+   const age=mod(t-finale,3.5)
+   const r=Math.min(w,h)*.0039*(1-Math.exp(-age*3))
+   c.globalAlpha=Math.min(1,3.5-age)
+   for(let j=0;j<64;j++){
+    const a=j*PI/32
+    const x=w*.5+16*r*sin(a)**3,y=h*.2-r*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a))
+    dot(x,y,2,j%2?'#ff9cbb':gold)
+   }
+   c.globalAlpha=1
   }
   if(santa.naturalWidth)c.drawImage(santa,mod(t*26+w*.45,w+190)-170,h*.225+8*sin(t),164,53)
   for(let j=0;j<4;j++){
@@ -1893,10 +2195,13 @@ function exploreTown(){
    yaw=target+(quiet?PI:2*PI*p*p*(3-2*p))
    if(p>=1){yaw=target;select(2)}
   }
+  if(mode==='parade'&&t-finale>14){select(0);hint.textContent='Tap your pass to replay the parade'}
+  if(mode==='parade'&&t-burst>4.4)burst=t
   sky()
+  if(mode==='run'){downhill();return}
   const list=objects.slice()
-  for(let i=0;i<4;i++){
-   const a=i*PI/2+t*.9
+  if(mode!=="parade")for(let i=0;i<4;i++){
+   const a=i*PI/2+(quiet?0:t*(mode==="rally"?.48:.9))
    list.push({x:skate?sin(a)*1.55:(i-1.5)*.91,z:skate?5.45+cos(a)*.85:5.45+abs(i-1.5)*.22,kind:'pal',id:i})
   }
   for(const o of list)o.d=(o.x-cx)*sin(yaw)+(o.z-cz)*cos(yaw)
@@ -1970,7 +2275,7 @@ function exploreTown(){
      for(const j of [-1,1])line('#f8ffff',2,x+j*b*.115-7,y+2,x+j*b*.115+7,y+2,x+j*b*.115+10,y)
     }
     if(party[id].naturalWidth)c.drawImage(party[id],x-b*.35,y-b+sin(t*3+id)*2,b*.7,b)
-    hits.push([x,y-b*(id===0||id===3?.28:.46),Math.max(22,b*.32),()=>show('<h2>'+['Tucker','Ellen','Nick','Blaze'][id]+'</h2><p>'+['First lap done. Who brought the treats?','Snowboard parked. Race you to the cocoa stand!','I made a spreadsheet for our skate date.','Official golden retriever of lost mittens.'][id]+'</p>')])
+    hits.push([x,y-b*(id===0||id===3?.28:.46),Math.max(22,b*.32),()=>cheer(id),true])
    }
   }
   if(ride!==null||stop===2){
@@ -1987,10 +2292,15 @@ function exploreTown(){
     }
    }
   }
+  if(ride===null){
+   garland()
+   if(stop===1&&hat>=0&&abs(yaw-target)<.28)snowFriend(w*.41,h*.736,Math.min(w/330,h/630))
+   if(mode==='parade')express(t-finale)
+  }
   for(let i=1;i<110;i++)dot(mod(i*237+sin(t+i)*14,w),mod(i*179+t*(15+i%32),h),.6+i%4*.44,'#ffffffac')
  }
  frame=requestAnimationFrame(draw)
- leaveTown=()=>{cancelAnimationFrame(frame);removeEventListener('resize',resize);removeEventListener('keydown',keys)}
+ leaveTown=()=>{ctx?.close();cancelAnimationFrame(frame);removeEventListener('resize',resize);removeEventListener('keydown',keys)}
 }
 
 function render(){leaveTown?.();leaveTown=null;villageSize.disconnect();leaveGlobe?.();leaveGlobe=null;modal.close();if(location.hash==="#Village"){exploreTown();return}let n=Math.max(0,routes.indexOf(location.hash.slice(1)));document.querySelectorAll('nav a').forEach((el,i)=>i===n?el.setAttribute('aria-current','page'):el.removeAttribute('aria-current'));[home,globe,gallery,dates,games][n]();hideStar(location.hash==="#Globe"?"Globe":routes[n]);scrollTo(0,0)}
